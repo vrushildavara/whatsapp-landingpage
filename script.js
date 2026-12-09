@@ -1715,7 +1715,7 @@
   var prxFollow = null;
   var prxCalc = document.querySelector("[data-prx-calc]");
   if (prxCalc) {
-    var PRX_RATE = { ai: 1, mkt: 0.1, util: 0.05 }; // rupees per message, before GST
+    var PRX_RATE = { ai: 0.8, mkt: 0.1, util: 0.05 }; // rupees per message, before GST
     var PRX_META = { mkt: 0.8631, util: 0.115, service: 0.115, freeService: 1000 };
     var PRX_CREDIT = 0.05;
     var PRX_TIERS = [[1000000, 8, "Platinum"], [400000, 6, "Gold"], [100000, 4, "Silver"], [20000, 2, "Bronze"]];

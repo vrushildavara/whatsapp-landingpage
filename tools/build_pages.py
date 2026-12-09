@@ -806,6 +806,11 @@ def pricing_page():
          "offers": {"@type": "Offer", "price": "0.80", "priceCurrency": "INR", "url": url,
                     "availability": "https://schema.org/InStock",
                     "description": "Per AI reply, from a prepaid wallet on pay as you go. Excludes 18% GST and Meta's own message charges."}},
+        {"@type": "Product", "@id": f"{url}#ai-voice-reply", "name": "Wogent AI voice-note reply on WhatsApp",
+         "brand": {"@id": f"{SITE}/#organization"},
+         "offers": {"@type": "Offer", "price": "2.00", "priceCurrency": "INR", "url": url,
+                    "availability": "https://schema.org/InStock",
+                    "description": "Per AI voice-note reply, replacing the ₹0.80 text charge for that reply. Excludes 18% GST and Meta's own message charges."}},
         ORG,
         {"@type": "FAQPage", "@id": f"{url}#faq", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in PRICING_FAQ]},

@@ -302,7 +302,7 @@ function cleanReply(text) {
    An earlier version used [\d,]+, which matches a bare comma, so the "rs,"
    inside "customers," read as a price and silently rejected good replies. */
 const ALLOWED_PRICE_FIGURES = new Set([
-  /* rate card, rupees */ 0.05, 0.1, 0.15, 0.25, 0.8, 4,
+  /* rate card, rupees */ 0.05, 0.1, 0.15, 0.25, 0.8, 2,
   /* plans: monthly, yearly, yearly per month */ 999, 2499, 5999, 9990, 24990, 59990, 833, 2083, 4999,
   /* Meta's India rates */ 0.115, 0.8631,
   /* recharge minimum and packs */ 500, 2000, 5000, 10000,

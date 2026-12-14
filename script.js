@@ -1807,19 +1807,30 @@
        into the lines the browser actually laid out, so a heading can rise
        line by line. The text is in the HTML, so it reads fine without JS. */
     var splitWords = function (el) {
-      var text = el.textContent.trim();
-      var words = text.split(/\s+/);
       // Hidden words (autoAlpha 0 until revealed) leave the heading nameless to screen readers.
-      el.setAttribute("aria-label", text);
-      el.textContent = "";
-      return words.map(function (w, i) {
-        var s = document.createElement("span");
-        s.className = "w";
-        s.textContent = w;
-        el.appendChild(s);
-        if (i < words.length - 1) el.appendChild(document.createTextNode(" "));
-        return s;
-      });
+      el.setAttribute("aria-label", el.textContent.replace(/\s+/g, " ").trim());
+      var spans = [];
+      // Walks the text nodes so inline highlights (<em class="hl-…">) keep
+      // wrapping their words.
+      var walk = function (node) {
+        Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+          if (n.nodeType === 1) return walk(n);
+          if (n.nodeType !== 3) return;
+          var frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(function (part) {
+            if (!part) return;
+            if (/^\s+$/.test(part)) return frag.appendChild(document.createTextNode(" "));
+            var s = document.createElement("span");
+            s.className = "w";
+            s.textContent = part;
+            frag.appendChild(s);
+            spans.push(s);
+          });
+          node.replaceChild(frag, n);
+        });
+      };
+      walk(el);
+      return spans;
     };
     var groupLines = function (spans) {
       var lines = [];
@@ -1844,8 +1855,14 @@
         start: "top 88%",
         once: true,
         onEnter: function () {
-          groupLines(words).forEach(function (line, i) {
+          var lines = groupLines(words);
+          lines.forEach(function (line, i) {
             gsap.fromTo(line, revealFrom(), revealTo({ delay: i * 0.1 }));
+          });
+          // The highlight (underline, mark, light sweep) plays once the
+          // words have landed (styles.css, "highlights").
+          gsap.delayedCall(0.45 + lines.length * 0.1, function () {
+            h.classList.add("is-in");
           });
         }
       });
@@ -2007,6 +2024,9 @@
     /* -- section headlines rise line by line, like the hero. The showcase
           title is split here too but animated by the showcase below. -- */
 
+    // From here on highlights wait for their heading's .is-in; without this
+    // class (no script, reduced motion) they simply show.
+    document.documentElement.classList.add("hl-armed");
     gsap.utils.toArray("[data-split]").forEach(function (h) {
       var words = splitWords(h);
       if (!h.classList.contains("show-title")) revealHeading(h, words);
@@ -3280,7 +3300,7 @@
     setLeadBusy(true);
     var payload = Object.assign({}, lead, PAGE_PARAMS);
 
-    fetch("/api/lead", {
+    fetch("/api/lead/", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload)
@@ -3545,7 +3565,7 @@
     setChatBusy(true);
     showTyping();
 
-    fetch("/api/chat", {
+    fetch("/api/chat/", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ messages: chatHistory.slice(-CHAT_HISTORY_TURNS) })

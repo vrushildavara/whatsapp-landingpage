@@ -18,4 +18,4 @@ User-agent: Bingbot
 Allow: /
 Disallow: /api/
 
-Sitemap: https://web.wogent.in/sitemap.xml
+Sitemap: https://www.wogent.in/sitemap.xml

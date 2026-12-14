@@ -1,5 +1,5 @@
 /* ==========================================================================
-   wo-track.js — first-party analytics for web.wogent.in (and Google Tag Manager)
+   wo-track.js — first-party analytics for www.wogent.in (and Google Tag Manager)
 
    Loaded on every page with one tag:  <script src="/wo-track.js" defer></script>
    Configure it in DEFAULTS just below (one place for every page); window.WA_TRACKING,
@@ -13,10 +13,10 @@
    What it records, posted to the Wogent backend and read in admin.wogent.in → Marketing:
      page_view    every page
      page_exit    leaving a page, with time it was visible and furthest scroll
-     cta_click    a click through to wogent.in (log in / sign up)
+     cta_click    a click through to web.wogent.in (log in / sign up)
      demo_open, demo_request, chat_open — sent by script.js through window.woTrack()
 
-   Identity lives in first-party cookies on .wogent.in, so the sign-up page on wogent.in
+   Identity lives in first-party cookies on .wogent.in, so the sign-up page on web.wogent.in
    reads the same visitor and credits the account to the campaign that brought it:
      wo_vid    random visitor id (1 year)            wo_visits  visit counter (1 year)
      wo_sess   session id + the touch that started it (expires after 30 idle minutes)
@@ -44,7 +44,7 @@
   window.WO_GTM_ENABLED = !!GTM_ID; // read by script.js to stop loading GA4 directly
   var SESSION_IDLE_S = 30 * 60;
   var YEAR_S = 365 * 24 * 60 * 60;
-  // Shared across web.wogent.in and wogent.in; host-only on previews and localhost.
+  // Shared across www.wogent.in and web.wogent.in; host-only on previews and localhost.
   var DOMAIN = /(^|\.)wogent\.in$/.test(location.hostname) ? "; Domain=.wogent.in" : "";
   var GPC = navigator.globalPrivacyControl === true;
 

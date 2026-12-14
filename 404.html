@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Page not found | Wogent</title>
+  <link rel="icon" href="/favicon.ico">
+<!-- Theme before first paint (light/dark, the bulb in the nav): the stored
+     choice, else the system appearance. Switching lives in /site.js. -->
+<script>
+  (function () {
+    var t;
+    try { t = localStorage.getItem("wo-theme"); } catch (e) {}
+    if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<script src="/site.js?v=f659f5be" defer></script>
+  <link rel="stylesheet" href="/styles.css?v=7ae9666c">
+  <style>
+    body { min-height: 100vh; display: grid; align-items: center; }
+    main { width: min(38rem, 100%); margin: auto; padding: 2rem; }
+    .wordmark { display: inline-flex; align-items: center; gap: .6rem; font-weight: 700; }
+    h1 { font: 700 clamp(2.5rem, 8vw, 4rem)/1.1 var(--font-display); margin: 2rem 0 .75rem; }
+    nav { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 2rem; }
+    .theme-bulb { position: fixed; top: 20px; right: 20px; }
+    nav a { color: var(--accent-text); text-decoration: underline; text-underline-offset: .2em; }
+  </style>
+</head>
+<body>
+  <button type="button" class="theme-bulb" data-theme-toggle aria-pressed="false" aria-label="Dark theme">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <g class="bulb-rays"><line x1="6.8" y1="12.5" x2="4.4" y2="12.5" style="--i:0"/><line x1="9.5" y1="6" x2="7.8" y2="4.3" style="--i:1"/><line x1="16" y1="3.3" x2="16" y2="0.9" style="--i:2"/><line x1="22.5" y1="6" x2="24.2" y2="4.3" style="--i:3"/><line x1="25.2" y1="12.5" x2="27.6" y2="12.5" style="--i:4"/></g>
+          <g class="bulb-body"><path class="bulb-glass" d="M16 6a6.5 6.5 0 0 0-3.9 11.7c.6.5 1 1.2 1 2v1.1h5.8v-1.1c0-.8.4-1.5 1-2A6.5 6.5 0 0 0 16 6Z"/><path class="bulb-filament" d="M14.2 16.6 15 14l1 1.4 1-1.4.8 2.6"/><path class="bulb-base" d="M13.4 23.3h5.2M14 25.6h4M15.2 27.8h1.6"/></g>
+        </svg>
+      </button>
+  <main>
+    <a class="wordmark" href="/"><img src="/assets/icon.svg" width="32" height="32" alt="">Wogent</a>
+    <h1>Page not found</h1>
+    <p>Check the address or choose a page below.</p>
+    <nav aria-label="Explore Wogent">
+      <a href="/">Home</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="/blog/">Blog</a>
+    </nav>
+  </main>
+</body>
+</html>

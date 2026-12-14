@@ -1,25 +1,15 @@
 {
+  "trailingSlash": true,
   "redirects": [
     {
-      "source": "/",
+      "source": "/:path(.*)",
       "has": [
         {
           "type": "host",
           "value": "(whatsagent-ai-landing|watsagent-ai-landing|whatsagent-landing|landing-page-ivory-six-32|woai-ai)\\.vercel\\.app"
         }
       ],
-      "destination": "https://web.wogent.in/",
-      "permanent": true
-    },
-    {
-      "source": "/:path*",
-      "has": [
-        {
-          "type": "host",
-          "value": "(whatsagent-ai-landing|watsagent-ai-landing|whatsagent-landing|landing-page-ivory-six-32|woai-ai)\\.vercel\\.app"
-        }
-      ],
-      "destination": "https://web.wogent.in/:path*",
+      "destination": "https://www.wogent.in/:path",
       "permanent": true
     }
   ],

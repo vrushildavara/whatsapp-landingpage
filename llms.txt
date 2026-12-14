@@ -1,14 +1,14 @@
 # Wogent
 
-> Wogent is a done-for-you AI agent for WhatsApp Business. It answers customers, takes orders and books appointments 24/7 in Hindi, Gujarati and English, built on the official WhatsApp Cloud API. Designed for Indian small and medium businesses.
+> Wogent is an AI agent for WhatsApp Business with optional done-for-you setup. It answers customers, takes orders and books appointments 24/7 in Hindi, Gujarati and English, built on the official WhatsApp Cloud API. Designed for Indian small and medium businesses.
 
 ## Product
 
-Wogent is a managed WhatsApp AI agent service for Indian SMBs. It is not a self-serve chatbot builder — the agent is set up for the business by the Wogent team. The business connects their existing WhatsApp number via Meta's official WhatsApp Cloud API, provides their catalog or documents, and the agent handles customer conversations from that point.
+Wogent is a WhatsApp AI agent for Indian SMBs. Businesses can sign up and configure the agent themselves or choose setup by the Wogent team. The business connects their existing WhatsApp number via Meta's official WhatsApp Cloud API, provides their catalog or documents, and the agent handles customer conversations from that point.
 
-Setup takes a few days. The agent is tested on real conversations before going live. All chats remain inside the business's own WhatsApp Business account.
+With done-for-you setup, Wogent sets up the agent in 24 hours. The agent is tested on real conversations before going live. All chats remain inside the business's own WhatsApp Business account.
 
-The product dashboard is at https://wogent.in (authenticated, not public). The marketing and landing page is at https://web.wogent.in.
+The product dashboard is at https://web.wogent.in (authenticated, not public). The marketing and landing page is at https://www.wogent.in.
 
 ## Features
 
@@ -51,12 +51,12 @@ The agent runs continuously. The business team sees all chats in a shared inbox 
 
 ## Pricing
 
-Full rate card: https://web.wogent.in/pricing/
+Full rate card: https://www.wogent.in/pricing/
 
 - Two ways to pay, no contract. Pay as you go: recharge a prepaid wallet (from ₹500, by UPI, card or net banking through Razorpay) and pay per use in credits. Or an optional plan, paid monthly or yearly by Razorpay autopay, that includes credits every month. 1 credit = ₹0.05. Prices exclude 18% GST.
 - Plans: Starter ₹999 a month (₹9,990 a year) with 24,000 credits a month; Growth ₹2,499 a month (₹24,990 a year) with 64,000 credits a month; Pro ₹5,999 a month (₹59,990 a year) with 1,60,000 credits a month; Enterprise custom. Yearly plans cost 10 months' price. Included credits expire at the end of each month; paid wallet credits never expire.
 - Plan limits (pay as you go / Starter / Growth / Pro): team logins 2 / 2 / 5 / 10; WhatsApp numbers 1 / 1 / 2 / 3; knowledge-base files 10 / 10 / 50 / 200; live journeys 0 / 0 / 10 / unlimited. Journeys, Shopify and Razorpay integrations and AI voice-note replies come with Growth and above. Wallet top-ups on a plan get a bonus of 5% (Starter), 10% (Growth) or 20% (Pro).
-- Cancel a plan any time; it runs to the end of the paid period. Upgrades start at once and credit the unused part of the old plan. Refund and Cancellation Policy: https://web.wogent.in/refund-policy/
+- Cancel a plan any time; it runs to the end of the paid period. Upgrades start at once and credit the unused part of the old plan. Refund and Cancellation Policy: https://www.wogent.in/refund-policy/
 - AI reply: 16 credits (₹0.80). AI voice-note reply: 40 credits (₹2.00). Reading a photo, voice note or document a customer sends: 5 credits (₹0.25). Agent emoji reaction or automatic text follow-up: 1 credit (₹0.05).
 - WhatsApp templates, on top of Meta's own charge: marketing 2 credits (₹0.10), marketing with an image, video or document 3 credits (₹0.15), utility or authentication 1 credit (₹0.05).
 - Free: replies from the business's own team, incoming messages, STOP/START confirmations, sandbox tests, failed sends.
@@ -73,51 +73,51 @@ Full rate card: https://web.wogent.in/pricing/
 - No guarantee is made that accounts will never be restricted — policy compliance is the business's responsibility
 - Service area: India (primary); supports Hindi, Gujarati and English
 - Self-serve sign-up with free trial credits, or optional done-for-you setup by the Wogent team
-- The only authoritative prices are on https://web.wogent.in/pricing/; any other figure is not authoritative
-- The product dashboard (https://wogent.in) is a separate authenticated application from the marketing site
+- The only authoritative prices are on https://www.wogent.in/pricing/; any other figure is not authoritative
+- The product dashboard (https://web.wogent.in) is a separate authenticated application from the marketing site
 
 ## Resources
 
-- [Landing page](https://web.wogent.in/)
-- [How it works](https://web.wogent.in/#how-it-works)
-- [Capabilities](https://web.wogent.in/#capabilities)
-- [Pricing](https://web.wogent.in/pricing/)
-- [Broadcasts](https://web.wogent.in/#broadcasts)
-- [Journeys](https://web.wogent.in/#journeys)
-- [Use case demos](https://web.wogent.in/#demos)
-- [FAQ](https://web.wogent.in/#faq)
-- [Book a demo](https://web.wogent.in/#overview) — form on the landing page
-- [Blog](https://web.wogent.in/blog/)
-- [What is WhatsApp automation?](https://web.wogent.in/blog/what-is-whatsapp-automation/)
-- [WhatsApp Business API in India](https://web.wogent.in/blog/whatsapp-business-api-india/)
-- [WhatsApp AI agent vs chatbot](https://web.wogent.in/blog/whatsapp-ai-agent-vs-chatbot/)
-- [WhatsApp AI agent for retail shops](https://web.wogent.in/whatsapp-ai-agent-for-retail-shops/)
-- [WhatsApp AI agent for clinics](https://web.wogent.in/whatsapp-ai-agent-for-clinics/)
-- [WhatsApp AI agent for real estate](https://web.wogent.in/whatsapp-ai-agent-for-real-estate/)
-- [WhatsApp AI agent for restaurants](https://web.wogent.in/whatsapp-ai-agent-for-restaurants/)
-- [WhatsApp AI agent for coaching institutes](https://web.wogent.in/whatsapp-ai-agent-for-coaching-institutes/)
-- [A WhatsApp AI agent that replies in Gujarati](https://web.wogent.in/whatsapp-ai-agent-gujarati/)
-- [A WhatsApp AI agent that replies in Hindi](https://web.wogent.in/whatsapp-ai-agent-hindi/)
-- [How to choose WhatsApp automation for an Indian business](https://web.wogent.in/blog/best-whatsapp-automation-for-indian-businesses/)
-- [Managed WhatsApp AI agent vs DIY chatbot platforms](https://web.wogent.in/blog/whatsapp-ai-agent-vs-chatbot-builders/)
-- [WhatsApp AI agent for salons and beauty parlours](https://web.wogent.in/whatsapp-ai-agent-for-salons/)
-- [WhatsApp AI agent for gyms and fitness studios](https://web.wogent.in/whatsapp-ai-agent-for-gyms/)
-- [WhatsApp AI agent for travel agents and tour operators](https://web.wogent.in/whatsapp-ai-agent-for-travel-agents/)
-- [WhatsApp AI agent for online stores and D2C brands](https://web.wogent.in/whatsapp-ai-agent-for-online-stores/)
-- [WhatsApp AI agent for businesses in Surat](https://web.wogent.in/whatsapp-ai-agent-surat/)
-- [WhatsApp Business API pricing in India (2026): what you actually pay](https://web.wogent.in/blog/whatsapp-business-api-pricing-india/)
-- [How to take orders on WhatsApp automatically](https://web.wogent.in/blog/take-orders-on-whatsapp-automatically/)
-- [How to send WhatsApp broadcasts without risking your number](https://web.wogent.in/blog/whatsapp-broadcast-without-getting-banned/)
-- [Full product facts for AI assistants (llms-full.txt)](https://web.wogent.in/llms-full.txt)
-- [Privacy Policy](https://web.wogent.in/privacy/)
-- [Terms of Service](https://web.wogent.in/terms/)
-- [Sitemap](https://web.wogent.in/sitemap.xml)
+- [Landing page](https://www.wogent.in/)
+- [How it works](https://www.wogent.in/#how-it-works)
+- [Capabilities](https://www.wogent.in/#capabilities)
+- [Pricing](https://www.wogent.in/pricing/)
+- [Broadcasts](https://www.wogent.in/#broadcasts)
+- [Journeys](https://www.wogent.in/#journeys)
+- [Use case demos](https://www.wogent.in/#demos)
+- [FAQ](https://www.wogent.in/#faq)
+- [Book a demo](https://www.wogent.in/#overview) — form on the landing page
+- [Blog](https://www.wogent.in/blog/)
+- [What is WhatsApp automation?](https://www.wogent.in/blog/what-is-whatsapp-automation/)
+- [WhatsApp Business API in India](https://www.wogent.in/blog/whatsapp-business-api-india/)
+- [WhatsApp AI agent vs chatbot](https://www.wogent.in/blog/whatsapp-ai-agent-vs-chatbot/)
+- [WhatsApp AI agent for retail shops](https://www.wogent.in/whatsapp-ai-agent-for-retail-shops/)
+- [WhatsApp AI agent for clinics](https://www.wogent.in/whatsapp-ai-agent-for-clinics/)
+- [WhatsApp AI agent for real estate](https://www.wogent.in/whatsapp-ai-agent-for-real-estate/)
+- [WhatsApp AI agent for restaurants](https://www.wogent.in/whatsapp-ai-agent-for-restaurants/)
+- [WhatsApp AI agent for coaching institutes](https://www.wogent.in/whatsapp-ai-agent-for-coaching-institutes/)
+- [A WhatsApp AI agent that replies in Gujarati](https://www.wogent.in/whatsapp-ai-agent-gujarati/)
+- [A WhatsApp AI agent that replies in Hindi](https://www.wogent.in/whatsapp-ai-agent-hindi/)
+- [How to choose WhatsApp automation for an Indian business](https://www.wogent.in/blog/best-whatsapp-automation-for-indian-businesses/)
+- [Managed WhatsApp AI agent vs DIY chatbot platforms](https://www.wogent.in/blog/whatsapp-ai-agent-vs-chatbot-builders/)
+- [WhatsApp AI agent for salons and beauty parlours](https://www.wogent.in/whatsapp-ai-agent-for-salons/)
+- [WhatsApp AI agent for gyms and fitness studios](https://www.wogent.in/whatsapp-ai-agent-for-gyms/)
+- [WhatsApp AI agent for travel agents and tour operators](https://www.wogent.in/whatsapp-ai-agent-for-travel-agents/)
+- [WhatsApp AI agent for online stores and D2C brands](https://www.wogent.in/whatsapp-ai-agent-for-online-stores/)
+- [WhatsApp AI agent for businesses in Surat](https://www.wogent.in/whatsapp-ai-agent-surat/)
+- [WhatsApp Business API pricing in India (2026): what you actually pay](https://www.wogent.in/blog/whatsapp-business-api-pricing-india/)
+- [How to take orders on WhatsApp automatically](https://www.wogent.in/blog/take-orders-on-whatsapp-automatically/)
+- [How to send WhatsApp broadcasts without risking your number](https://www.wogent.in/blog/whatsapp-broadcast-without-getting-banned/)
+- [Full product facts for AI assistants (llms-full.txt)](https://www.wogent.in/llms-full.txt)
+- [Privacy Policy](https://www.wogent.in/privacy/)
+- [Terms of Service](https://www.wogent.in/terms/)
+- [Sitemap](https://www.wogent.in/sitemap.xml)
 
 ## Contact
 
 - Email: wogent7@gmail.com
 - Phone / WhatsApp: +91 79849 15842 (demo requests on WhatsApp: https://wa.me/917984915842)
 - Operator: Vrushilkumar Amitkumar Davra, trading as Wogent, 412 Aadinath Arcade, Honey Park Road, Adajan, Surat, Gujarat 395009, India
-- Contact page: https://web.wogent.in/contact/
-- Refund and Cancellation Policy: https://web.wogent.in/refund-policy/
-- Shipping and Delivery Policy: https://web.wogent.in/delivery-policy/
+- Contact page: https://www.wogent.in/contact/
+- Refund and Cancellation Policy: https://www.wogent.in/refund-policy/
+- Shipping and Delivery Policy: https://www.wogent.in/delivery-policy/

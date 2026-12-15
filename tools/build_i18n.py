@@ -29,7 +29,7 @@ import sys
 from html.parser import HTMLParser
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SITE = "https://web.wogent.in"
+SITE = "https://www.wogent.in"
 
 # code, name in its own script, name in English
 LANGS = [
@@ -364,7 +364,8 @@ def localise_schema(page_html, code, table):
 
 
 def build():
-    src = read("index.html")
+    # Drop the ?v= cache stamps (tools/bust_cache.py adds them back last).
+    src = re.sub(r'\?v=\w+(?=")', "", read("index.html"))
     nl = "\r\n" if "\r\n" in src else "\n"
     codes = "|".join(c for c, _, _ in LANGS if c != "en")
 

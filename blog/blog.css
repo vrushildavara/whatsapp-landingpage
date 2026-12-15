@@ -38,7 +38,7 @@
   color: var(--ink-faint);
 }
 .breadcrumb a {
-  color: var(--accent-hover);
+  color: var(--accent-text);
   text-decoration: none;
 }
 .breadcrumb a:hover { text-decoration: underline; }
@@ -49,7 +49,7 @@
   margin-bottom: 3rem;
 }
 .blog-header h1 {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-display);
   font-size: clamp(1.6rem, 4vw, 2.4rem);
   font-weight: 700;
   line-height: 1.2;
@@ -140,7 +140,7 @@
 
 .blog-tag {
   background: var(--accent-tint, #eaf6f0);
-  color: var(--accent-hover);
+  color: var(--accent-text);
   padding: .2rem .65rem;
   border-radius: 20px;
   font-size: .75rem;
@@ -148,7 +148,7 @@
 }
 
 .blog-card h2 {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-display);
   font-size: 1.15rem;
   font-weight: 600;
   line-height: 1.35;
@@ -159,7 +159,7 @@
   color: var(--ink);
   text-decoration: none;
 }
-.blog-card h2 a:hover { color: var(--accent-hover); }
+.blog-card h2 a:hover { color: var(--accent-text); }
 
 .blog-card p {
   font-size: .95rem;
@@ -170,7 +170,7 @@
 
 .blog-read-more {
   font-size: .875rem;
-  color: var(--accent-hover);
+  color: var(--accent-text);
   text-decoration: none;
   font-weight: 600;
 }
@@ -186,7 +186,7 @@
   margin-bottom: .75rem;
 }
 .article-header h1 {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-display);
   font-size: clamp(1.5rem, 4vw, 2.2rem);
   font-weight: 700;
   line-height: 1.2;
@@ -210,7 +210,7 @@
 }
 
 .article-body h2 {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-display);
   font-size: 1.3rem;
   font-weight: 700;
   margin: 2.75rem 0 .75rem;
@@ -219,7 +219,7 @@
 }
 
 .article-body h3 {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-display);
   font-size: 1.05rem;
   font-weight: 600;
   margin: 2rem 0 .5rem;
@@ -243,7 +243,7 @@
 
 /* Links: green + underline on hover, clear focus ring */
 .article-body a {
-  color: var(--accent-hover);
+  color: var(--accent-text);
   text-decoration: underline;
   text-decoration-color: rgba(38,122,76,.35);
   text-underline-offset: 3px;
@@ -296,7 +296,7 @@
   line-height: 1.65;
 }
 .article-body .callout strong {
-  color: var(--accent-hover);
+  color: var(--accent-text);
 }
 
 /* ---- Article CTA box ---- */
@@ -310,7 +310,7 @@
   text-align: center;
 }
 .article-cta h3 {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-display);
   font-size: 1.15rem;
   font-weight: 700;
   margin-bottom: .5rem;
@@ -331,7 +331,7 @@
   border-top: 1px solid var(--line-strong);
 }
 .related-articles h2 {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-display);
   font-size: 1.05rem;
   font-weight: 700;
   margin-bottom: 1.25rem;
@@ -344,7 +344,7 @@
   padding: 0;
 }
 .related-list li a {
-  color: var(--accent-hover);
+  color: var(--accent-text);
   text-decoration: underline;
   text-decoration-color: rgba(38,122,76,.35);
   text-underline-offset: 3px;
@@ -460,7 +460,7 @@
   font-size: .72rem;
   letter-spacing: .04em;
   text-transform: uppercase;
-  color: var(--accent-hover);
+  color: var(--accent-text);
   background: var(--accent-tint, #eaf6f0);
   padding: .3rem .7rem;
   border-radius: 9px;
@@ -493,7 +493,7 @@
   gap: 1rem;
 }
 .faq-list summary::-webkit-details-marker { display: none; }
-.faq-list summary::after { content: "+"; color: var(--accent-hover); font-weight: 500; }
+.faq-list summary::after { content: "+"; color: var(--accent-text); font-weight: 500; }
 .faq-list details[open] summary::after { content: "−"; }
 .faq-list summary:focus-visible { outline: 2px solid var(--accent-hover); outline-offset: 3px; border-radius: 4px; }
 .faq-list details p { margin: .6rem 0 0; }
@@ -553,7 +553,7 @@
   justify-content: space-between;
   min-height: 48px;
   padding: .75rem 1.25rem;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-display);
   font-weight: 600;
   font-size: 1rem;
   color: var(--ink);
@@ -592,7 +592,7 @@
   color: var(--ink-dim);
   text-decoration: none;
 }
-.legal-toc a:hover { color: var(--accent-hover); text-decoration: underline; }
+.legal-toc a:hover { color: var(--accent-text); text-decoration: underline; }
 
 /* Unfilled legal details stand out until they are replaced */
 .article-body mark {
@@ -620,4 +620,9 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .legal-toc summary::after { transition: none; }
+}
+
+/* Dark theme (the bulb in the nav; tokens live in styles.css) */
+[data-theme="dark"] .article-body mark {
+  background: rgba(242, 184, 75, 0.24);
 }

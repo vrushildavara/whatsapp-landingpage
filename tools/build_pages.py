@@ -15,7 +15,7 @@ import os
 import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SITE = "https://web.wogent.in"
+SITE = "https://www.wogent.in"
 TODAY = "2026-10-13"  # default dates; a page sets "published"/"modified" when it is newer
 MONTHS = "January February March April May June July August September October November December".split()
 
@@ -42,6 +42,19 @@ ICONS = """<link rel="icon" href="/favicon.ico" sizes="any" />
 <link rel="manifest" href="/site.webmanifest" />
 <meta name="theme-color" content="#2f8f5b" />"""
 
+# Theme before first paint + the shared bulb/menu script (same as index.html).
+THEME_HEAD = """<!-- Theme before first paint (light/dark, the bulb in the nav): the stored
+     choice, else the system appearance. Switching lives in /site.js. -->
+<script>
+  (function () {
+    var t;
+    try { t = localStorage.getItem("wo-theme"); } catch (e) {}
+    if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<script src="/site.js" defer></script>"""
+
 NAV = """<nav class="nav">
   <div class="container">
     <a href="/" class="nav-brand">
@@ -53,19 +66,30 @@ NAV = """<nav class="nav">
       </span>
       <span>Wo<span class="brand-ai">gent</span></span>
     </a>
-    <ul class="nav-links">
+    <ul class="nav-links" id="navLinks">
       <li><a href="/#how-it-works">How it works</a></li>
       <li><a href="/#capabilities">What it does</a></li>
       <li><a href="/#demos">See it in action</a></li>
       <li><a href="/pricing/">Pricing</a></li>
       <li><a href="/blog/">Blog</a></li>
+      <li class="nav-sheet-cta">
+        <a href="https://web.wogent.in/login" class="btn btn-ghost">Log in</a>
+        <a href="/#overview" class="btn btn-primary">Book a demo</a>
+      </li>
     </ul>
     <div class="nav-actions">
-      <a href="https://wogent.in/login" class="btn btn-ghost btn-sm nav-login">
+      <button type="button" class="theme-bulb" data-theme-toggle aria-pressed="false" aria-label="Dark theme">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <g class="bulb-rays"><line x1="7" y1="11.3" x2="4.8" y2="11.3" style="--i:0"/><line x1="8.2" y1="6.8" x2="6.3" y2="5.7" style="--i:1"/><line x1="11.5" y1="3.5" x2="10.4" y2="1.6" style="--i:2"/><line x1="16" y1="2.3" x2="16" y2="0.1" style="--i:3"/><line x1="20.5" y1="3.5" x2="21.6" y2="1.6" style="--i:4"/><line x1="23.8" y1="6.8" x2="25.7" y2="5.7" style="--i:5"/><line x1="25" y1="11.3" x2="27.2" y2="11.3" style="--i:6"/></g>
+          <g class="bulb-body"><path class="bulb-glass" d="M16 4.2c-4 0-7.2 3.2-7.2 7.1 0 2.4 1.1 4.2 2.6 5.6.9.9 1.4 1.8 1.5 3v1.1h6.2v-1.1c.1-1.2.6-2.1 1.5-3 1.5-1.4 2.6-3.2 2.6-5.6 0-3.9-3.2-7.1-7.2-7.1Z"/><path class="bulb-shine" d="M11.4 10a4.9 4.9 0 0 1 2.9-3.1"/><path class="bulb-wires" d="M14.3 20.9v-3.4M17.7 20.9v-3.4"/><path class="bulb-filament" pathLength="1" d="M14.3 17.5c0-1.6.5-2.6.9-2.1s.4 1 .8.2.6-1.2.9-.2.4.9.8.1.3.6.3 2"/><path class="bulb-base" d="M12.9 22.4h6.2M13.3 24.5h5.4M14 26.6h4M15.1 28.5h1.8"/></g>
+        </svg>
+      </button>
+      <a href="https://web.wogent.in/login" class="btn btn-ghost btn-sm nav-login">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/></svg>
         <span>Log in</span>
       </a>
       <a href="/#overview" class="btn btn-primary btn-sm">Book a demo</a>
+      <button type="button" class="nav-burger" aria-expanded="false" aria-controls="navLinks" aria-label="Menu"><span></span><span></span></button>
     </div>
   </div>
 </nav>"""
@@ -113,7 +137,7 @@ def footer():
         <li><a href="/terms/">Terms</a></li>
         <li><a href="/refund-policy/">Refunds</a></li>
         <li><a href="/delivery-policy/">Delivery</a></li>
-        <li><a href="https://wogent.in/login">Log in</a></li>
+        <li><a href="https://web.wogent.in/login">Log in</a></li>
         <li><a href="/contact/">Contact</a></li>
       </ul>
       <span class="footer-copyright">© 2026 Wogent. All rights reserved.</span>
@@ -242,14 +266,14 @@ def page(p):
 <meta property="og:type" content="{"article" if is_post else "website"}" />
 <meta property="og:site_name" content="Wogent" />
 <meta property="og:locale" content="en_IN" />
-<meta property="og:title" content="{esc(p["og_title"])}" />
+<meta property="og:title" content="{esc(p.get("og_title", p["title"]))}" />
 <meta property="og:description" content="{esc(p["description"])}" />
 <meta property="og:image" content="{SITE}/assets/og-image.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Wogent: Not a chatbot. An AI agent for WhatsApp Business." />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="{esc(p["og_title"])}" />
+<meta name="twitter:title" content="{esc(p.get("og_title", p["title"]))}" />
 <meta name="twitter:description" content="{esc(p["description"])}" />
 <meta name="twitter:image" content="{SITE}/assets/og-image.jpg" />
 
@@ -263,6 +287,7 @@ def page(p):
 <link rel="stylesheet" href="{up}blog/blog.css" />
 <!-- First-party analytics + Google Tag Manager (configure in /wo-track.js). -->
 <script src="/wo-track.js" defer></script>
+{THEME_HEAD}
 </head>
 <body>
 <a href="#main" class="skip-link">Skip to content</a>
@@ -326,7 +351,7 @@ FAQ_SAFE = ("Is my WhatsApp number safe?",
 FAQ_COST = ("How much does it cost?",
             "Pay as you go has no monthly fee (optional plans start at ₹999 a month with AI replies included). You recharge a prepaid wallet and pay per use: ₹0.80 per AI reply, 5 paise per utility template, "
             "10 paise on top of Meta's charge per marketing template, and human replies are free. New accounts get 2,000 free credits. "
-            "Full rate card at web.wogent.in/pricing.")
+            "Full rate card at www.wogent.in/pricing.")
 FAQ_TEAM = ("Can my staff still reply?",
             "Yes. Every chat is in a shared inbox. Anyone on your team can take over a conversation with one tap; the agent steps back until you hand it back.")
 
@@ -334,9 +359,8 @@ PAGES = [
     # ---------------------------------------------------------------- retail
     {
         "path": "/whatsapp-ai-agent-for-retail-shops/",
-        "title": "WhatsApp AI Agent for Retail Shops in India | Wogent",
-        "og_title": "WhatsApp AI agent for retail shops",
-        "description": "A WhatsApp AI agent for Indian retail and wholesale shops: answers price and stock questions from your catalog, takes orders in the chat and follows up, 24/7 in Hindi, Gujarati and English.",
+        "title": "WhatsApp AI Agent for Retail Shops: Orders 24/7 | Wogent",
+        "description": "\"Stock ma che? Price su che?\" Wogent answers from your price list, takes the order in the chat and follows up, 24/7 in Hindi, Gujarati and English.",
         "h1": "WhatsApp AI agent for retail shops",
         "crumb": "Retail shops", "tag": "Retail", "service": "WhatsApp AI agent for retail shops",
         "audience": "Retail and wholesale shops",
@@ -470,9 +494,8 @@ PAGES = [
     # ---------------------------------------------------------------- coaching
     {
         "path": "/whatsapp-ai-agent-for-coaching-institutes/",
-        "title": "WhatsApp AI Agent for Coaching Institutes & Schools | Wogent",
-        "og_title": "WhatsApp AI agent for coaching institutes",
-        "description": "A WhatsApp AI agent for Indian coaching institutes and training centres: answers fee, batch and syllabus questions, books demo classes and follows up with enquiries, 24/7 in Hindi, Gujarati and English.",
+        "title": "WhatsApp AI Agent for Coaching Classes | Wogent",
+        "description": "\"Fees kitni hai? Batch kab start?\" Wogent answers parents from your brochure, books demo classes and follows up, 24/7 in Hindi, Gujarati and English.",
         "h1": "WhatsApp AI agent for coaching institutes",
         "crumb": "Coaching institutes", "tag": "Education", "service": "WhatsApp AI agent for coaching institutes",
         "audience": "Coaching institutes, tuition classes and training centres",
@@ -503,9 +526,8 @@ PAGES = [
     # ---------------------------------------------------------------- gujarati
     {
         "path": "/whatsapp-ai-agent-gujarati/",
-        "title": "WhatsApp AI Agent in Gujarati for Businesses | Wogent",
-        "og_title": "A WhatsApp AI agent that replies in Gujarati",
-        "description": "Wogent is a WhatsApp AI agent that understands and replies in Gujarati, including Gujarati typed in English letters and Gujarati-Hindi-English mixed messages. Built for businesses in Gujarat and beyond.",
+        "title": "WhatsApp AI Agent in Gujarati (ગુજરાતી) | Wogent",
+        "description": "\"Bhai, stock ma che?\" Wogent reads Gujarati script, Gujarati in English letters and mixed messages, replies in the customer's language and takes orders, 24/7.",
         "h1": "A WhatsApp AI agent that replies in Gujarati",
         "crumb": "In Gujarati", "tag": "Gujarati", "service": "Gujarati WhatsApp AI agent",
         "audience": "Gujarati-speaking businesses and their customers",
@@ -540,9 +562,8 @@ PAGES = [
     # ---------------------------------------------------------------- hindi
     {
         "path": "/whatsapp-ai-agent-hindi/",
-        "title": "WhatsApp AI Agent in Hindi: Replies in Hindi & Hinglish | Wogent",
-        "og_title": "A WhatsApp AI agent that replies in Hindi",
-        "description": "Wogent is a WhatsApp AI agent that understands and replies in Hindi and Hinglish, including Hindi typed in English letters, and can reply with a Hindi voice note. For Indian businesses selling on WhatsApp.",
+        "title": "WhatsApp AI Agent in Hindi, Hinglish & Voice Notes | Wogent",
+        "description": "Customers type \"price kya hai?\" Wogent replies on your own WhatsApp number in Hindi or Hinglish, answers voice notes and takes the order, 24/7. Book a demo.",
         "h1": "A WhatsApp AI agent that replies in Hindi",
         "crumb": "In Hindi", "tag": "Hindi", "service": "Hindi WhatsApp AI agent",
         "audience": "Hindi-speaking businesses and their customers",
@@ -669,7 +690,7 @@ PAGES = [
 # together. Meta's rates are its India list rates from 1 October 2026.
 # --------------------------------------------------------------------------
 
-SIGNUP_URL = "https://wogent.in/register"
+SIGNUP_URL = "https://web.wogent.in/register"
 PRICING_UPDATED = ("2026-11-20", "20 November 2026")
 
 # (what, credits, rupees, Meta's own charge, note)
@@ -791,9 +812,8 @@ def plans_html():
 def pricing_page():
     path = "/pricing/"
     url = f"{SITE}{path}"
-    title = "Wogent Pricing: Pay per use or plans from ₹999 | WhatsApp AI agent"
-    description = ("Wogent pricing: pay as you go with no monthly fee (₹0.80 per AI reply) or a plan from ₹999 a month with AI replies included. "
-                   "a few paise per WhatsApp template on top of Meta's charge, and free replies from your team. 2,000 free credits to start.")
+    title = "Wogent Pricing: Start Free, Pay per Reply or Plans from ₹999"
+    description = "Start free with 2,000 credits. Pay as you go at ₹0.80 per AI reply with no monthly fee, or pick a plan from ₹999 a month. Your team's replies are always free."
     graph = [
         {"@type": "WebPage", "@id": f"{url}#main", "name": title, "description": description, "url": url,
          "inLanguage": "en-IN", "dateModified": PRICING_UPDATED[0],
@@ -865,13 +885,13 @@ def pricing_page():
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Wogent" />
 <meta property="og:locale" content="en_IN" />
-<meta property="og:title" content="Wogent pricing: pay per use or plans from ₹999" />
+<meta property="og:title" content="{esc(title)}" />
 <meta property="og:description" content="{esc(description)}" />
 <meta property="og:image" content="{SITE}/assets/og-image.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Wogent pricing: pay per use or plans from ₹999" />
+<meta name="twitter:title" content="{esc(title)}" />
 <meta name="twitter:description" content="{esc(description)}" />
 <meta name="twitter:image" content="{SITE}/assets/og-image.jpg" />
 
@@ -886,6 +906,7 @@ def pricing_page():
 <link rel="stylesheet" href="pricing.css" />
 <!-- First-party analytics + Google Tag Manager (configure in /wo-track.js). -->
 <script src="/wo-track.js" defer></script>
+{THEME_HEAD}
 </head>
 <body>
 <a href="#main" class="skip-link">Skip to content</a>
@@ -1112,6 +1133,7 @@ def legal_page(p):
 <link rel="stylesheet" href="../blog/blog.css" />
 <!-- First-party analytics + Google Tag Manager (configure in /wo-track.js). -->
 <script src="/wo-track.js" defer></script>
+{THEME_HEAD}
 </head>
 <body>
 <a href="#main" class="skip-link">Skip to content</a>
@@ -1187,7 +1209,7 @@ LEGAL_PAGES = [
         "title": "Privacy Policy | Wogent",
         "description": "How Wogent collects, uses, shares and protects personal data on its website, its dashboard and the WhatsApp conversations it handles for businesses, and how to opt out of WhatsApp messages.",
         "h1": "Privacy Policy",
-        "answer": "This policy explains what personal data Wogent handles, why, who it is shared with, and the choices you have, including how to stop WhatsApp messages from a business that uses Wogent. It applies to our website web.wogent.in, the Wogent dashboard, and the WhatsApp conversations we process for businesses.",
+        "answer": "This policy explains what personal data Wogent handles, why, who it is shared with, and the choices you have, including how to stop WhatsApp messages from a business that uses Wogent. It applies to our website www.wogent.in, the Wogent dashboard, and the WhatsApp conversations we process for businesses.",
         "body": [
             ("h2", "Who we are"),
             ("p", "Wogent is a WhatsApp AI agent service for Indian businesses. It runs on Meta's official WhatsApp Business Platform (Cloud API). Wogent is operated by:"),

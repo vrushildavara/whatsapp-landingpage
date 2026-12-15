@@ -170,6 +170,12 @@ are **generated** from `index.html`; never edit them by hand.
 
 Run it after any change to `index.html` or to the copy in `script.js`.
 
+After any build, or any edit to a `.css`/`.js` file, run
+`python tools/bust_cache.py` last. It stamps every stylesheet and script link
+with a hash of the file (`styles.css?v=1a2b3c4d`), so browsers pick up the new
+file instead of a cached copy. The full order is
+`build_pages.py`, then `build_i18n.py`, then `bust_cache.py`.
+
 - `index.html` is the only source and carries no translation markup. The
   build finds each piece of copy and looks its English text up in
   `i18n/<lang>.json` (`{"English": "translation"}`). A string with no
@@ -388,44 +394,50 @@ directly to the customer's WABA, optional done-for-you setup quoted on a demo.
   `--accent` is reserved for large text/decorative fills; small text and
   icons use the darker `--accent-hover` for WCAG AA contrast — keep that
   split when adding new elements.
+- Small accent text uses `--accent-text` (#1f6b45 in the light theme, a
+  lighter green in the dark one); keep `--accent-hover` for fills behind
+  white labels.
+- Type: Inter for everything (the Latin file carries the optical-size axis),
+  Instrument Serif italic only for accent words. Sizes come from the
+  `--t-*` tokens. Use `em`, not `ch`, for widths of text above the fold:
+  `ch` differs between a web font and its fallback and causes layout shift.
+- Headline accents: wrap 1–3 words in `<em class="hl-serif|hl-grad|hl-under|hl-mark">`.
+  They only style English (`:lang(en)`); in translations the `<em>` is plain
+  text. The tag changes the i18n key to `... <0>words</0>`, so each
+  `i18n/*.json` needs the new key (wrapping the whole translation in
+  `<0>…</0>` is fine) or the page falls back to English.
+- The look on top of the base styles (warm paper, grain, cards, hero, FAQ,
+  CTA, statement band) is the "Editorial layer" block at the end of
+  `styles.css`. `[data-reveal]` makes any block rise in on scroll (`site.js`).
+- Light/dark theme: the bulb in the nav. An inline script in every page's
+  `<head>` sets `<html data-theme>` before first paint (stored choice in
+  `localStorage["wo-theme"]`, else the system setting); `/site.js` does the
+  switch (circular reveal via the View Transitions API) and the mobile menu.
+  Dark colours are the `[data-theme="dark"]` block at the end of
+  `styles.css`. New pages built by `tools/build_pages.py` get both through
+  `THEME_HEAD` and `NAV`; hand-written pages need the head snippet, the
+  bulb and the menu button copied from `index.html`.
+- Below 1140px the section links fold into a menu sheet (`.nav-burger`);
+  under 720px Log in and the demo button move into it too.
 - Contact links point at `mailto:wogent7@gmail.com` — update if that
   should be a different address.
 
 ## Deploying
 
-This repo is **not** the same deployment as the live product app
-(`whatsagent-live.vercel.app`, which is the authenticated dashboard — it has
-no public marketing page). This static site is meant to be deployed as its
-own, separate Vercel project with its own URL; its CTAs link out to the
-product app / a contact email rather than assuming they share a domain.
+The marketing project (`whatsagent-ai-landing`) serves `www.wogent.in`.
+Its Vercel aliases redirect to the same path on `www`. Assign both
+`web.wogent.in` and the bare `wogent.in` to the dashboard project when
+switching domains. The dashboard handles the bare homepage redirect to
+`www`, bookmarked app links from the bare domain, and redirects from former
+marketing pages on `web`.
 
-Live at **https://woai-ai.vercel.app** (Vercel project
-`whatsagent-ai-landing`, which keeps its original name; `woai.vercel.app`
-is owned by another Vercel team, hence the `-ai`). The older
-`watsagent-ai-landing`, `whatsagent-ai-landing`, `whatsagent-landing` and
-`landing-page-ivory-six-32` hosts all 308-redirect there via `vercel.json`.
-Note this is a different project from the product dashboard at
-`whatsagent-ai.vercel.app` — don't deploy one over the other.
+For the switch, point the backend's `APP_BASE_URL` to `https://web.wogent.in`
+and the admin's `NEXT_PUBLIC_MARKETING_SITE_URL` to `https://www.wogent.in`
+if these settings override the defaults. Include both HTTPS origins in any
+configured CORS and marketing collector allowlists.
 
-```bash
-vercel --prod --yes
-```
-
-`woai-ai.vercel.app` is a **project domain** (Settings → Domains), not a
-`vercel alias set` alias, so it follows every production deploy on its own —
-no alias step. The old hosts are still per-deployment aliases; they keep
-serving the redirect because `vercel.json` ships with every build, but if one
-ever stops redirecting, re-point it:
-
-```bash
-vercel alias set <the-new-deployment-url> watsagent-ai-landing.vercel.app
-```
-
-**SEO files:** `robots.txt`, `sitemap.xml` and the JSON-LD block in
-`index.html` (Organization, WebSite, SoftwareApplication, FAQPage) all
-hard-code the live URL — update them if the host changes again. After a host
-change, add the new property in Google Search Console and submit
-`https://woai-ai.vercel.app/sitemap.xml`.
+After deployment, submit `https://www.wogent.in/sitemap.xml` in the verified
+`wogent.in` Domain property or the `https://www.wogent.in/` URL-prefix property.
 
 Two files matter to the deploy beyond the site itself:
 
@@ -444,10 +456,10 @@ provider keys in its environment.
 ## Marketing analytics (wo-track.js)
 
 Every page loads `/wo-track.js`, which records page views, page exits (time on page, scroll),
-clicks through to wogent.in, and — via `track()` in script.js — demo-form opens, demo requests and
+clicks through to web.wogent.in, and — via `track()` in script.js — demo-form opens, demo requests and
 chat opens, posting them to the Wogent backend (`POST /marketing/events`). Results: admin.wogent.in
 → Marketing. Visitor and session cookies (`wo_vid`, `wo_sess`) live on `.wogent.in`, so a sign-up
-on wogent.in is credited to the campaign that brought the visitor here.
+on web.wogent.in is credited to the campaign that brought the visitor here.
 
 - **Configure** in `DEFAULTS` at the top of `wo-track.js`: `collectorUrl` and `gtmId`. On
   `localhost` it posts to `http://localhost:8000/marketing/events`.

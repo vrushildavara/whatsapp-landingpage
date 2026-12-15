@@ -6,7 +6,7 @@ The key file /e2ba8da7bf924ce5a9a197dcfb05084b.txt must be live on the site firs
 import json, os, re, urllib.request
 
 KEY = "e2ba8da7bf924ce5a9a197dcfb05084b"
-HOST = "web.wogent.in"
+HOST = "www.wogent.in"
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 urls = re.findall(r"<loc>(https://%s/[^<]*)</loc>" % HOST, open(os.path.join(root, "sitemap.xml"), encoding="utf-8").read())
 assert urls, "no URLs found in sitemap.xml"

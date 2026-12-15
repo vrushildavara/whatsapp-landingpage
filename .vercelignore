@@ -10,6 +10,7 @@
 .claude
 .playwright-mcp
 screenshots
+.gstack
 
 # Browser "save page" artefacts
 Untitled*

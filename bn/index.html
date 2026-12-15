@@ -85,25 +85,13 @@
     document.documentElement.setAttribute("data-theme", t);
   })();
 </script>
-<link rel="stylesheet" href="/styles.css?v=7ae9666c" />
+<link rel="stylesheet" href="/styles.css?v=3b90bccc" />
 <!-- Lets the CSS start decorative hero pieces (chips, phone scale) in
      their pre-animation state so nothing flashes before deferred JS runs. -->
 <!-- i18n:redirect -->
 <!-- /i18n:redirect -->
 <script>
   document.documentElement.className += " js";
-  /* The opening plays on new visits and reloads. Coming back from another
-     page of this site (the blog), the page transition already carries the
-     moment, so it is skipped. */
-  (function () {
-    try {
-      var nav = performance.getEntriesByType("navigation")[0];
-      var fromHere = document.referrer && new URL(document.referrer).origin === location.origin;
-      if (fromHere && (!nav || nav.type !== "reload")) {
-        document.documentElement.className += " no-intro";
-      }
-    } catch (e) {}
-  })();
 </script>
 <script type="application/ld+json">
 {
@@ -384,22 +372,9 @@
 </script>
 <!-- First-party analytics + Google Tag Manager (configure in /wo-track.js). -->
 <script src="/wo-track.js?v=df81fcf1" defer></script>
-<script src="/site.js?v=f659f5be" defer></script>
+<script src="/site.js?v=8806baac" defer></script>
 </head>
 <body>
-<!-- Opening: a green panel with the logo, which lifts away like a curtain.
-     Pure CSS (styles.css, "opening"), so it plays from the first frame on
-     every visit without waiting for scripts; it never blocks taps or
-     scrolling and is skipped under reduced motion. -->
-<div class="intro" aria-hidden="true">
-  <span class="intro-mark">
-    <svg viewBox="0 0 24 24" fill="none">
-      <path d="M4 18V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-5 4Z" fill="#fff"/>
-      <g class="intro-eyes" fill="#267a4c"><circle cx="9.5" cy="10.5" r="1.3"/><circle cx="14.5" cy="10.5" r="1.3"/></g>
-    </svg>
-  </span>
-  <span class="intro-word" translate="no">Wo<span>gent</span></span>
-</div>
 <a href="#overview" class="skip-link">সরাসরি মূল অংশে যান</a>
 
 <nav class="nav">
@@ -458,8 +433,8 @@
            step by /site.js. -->
       <button type="button" class="theme-bulb" data-theme-toggle aria-pressed="false" aria-label="ডার্ক থিম">
         <svg viewBox="0 0 32 32" aria-hidden="true">
-          <g class="bulb-rays"><line x1="6.8" y1="12.5" x2="4.4" y2="12.5" style="--i:0"/><line x1="9.5" y1="6" x2="7.8" y2="4.3" style="--i:1"/><line x1="16" y1="3.3" x2="16" y2="0.9" style="--i:2"/><line x1="22.5" y1="6" x2="24.2" y2="4.3" style="--i:3"/><line x1="25.2" y1="12.5" x2="27.6" y2="12.5" style="--i:4"/></g>
-          <g class="bulb-body"><path class="bulb-glass" d="M16 6a6.5 6.5 0 0 0-3.9 11.7c.6.5 1 1.2 1 2v1.1h5.8v-1.1c0-.8.4-1.5 1-2A6.5 6.5 0 0 0 16 6Z"/><path class="bulb-filament" d="M14.2 16.6 15 14l1 1.4 1-1.4.8 2.6"/><path class="bulb-base" d="M13.4 23.3h5.2M14 25.6h4M15.2 27.8h1.6"/></g>
+          <g class="bulb-rays"><line x1="7" y1="11.3" x2="4.8" y2="11.3" style="--i:0"/><line x1="8.2" y1="6.8" x2="6.3" y2="5.7" style="--i:1"/><line x1="11.5" y1="3.5" x2="10.4" y2="1.6" style="--i:2"/><line x1="16" y1="2.3" x2="16" y2="0.1" style="--i:3"/><line x1="20.5" y1="3.5" x2="21.6" y2="1.6" style="--i:4"/><line x1="23.8" y1="6.8" x2="25.7" y2="5.7" style="--i:5"/><line x1="25" y1="11.3" x2="27.2" y2="11.3" style="--i:6"/></g>
+          <g class="bulb-body"><path class="bulb-glass" d="M16 4.2c-4 0-7.2 3.2-7.2 7.1 0 2.4 1.1 4.2 2.6 5.6.9.9 1.4 1.8 1.5 3v1.1h6.2v-1.1c.1-1.2.6-2.1 1.5-3 1.5-1.4 2.6-3.2 2.6-5.6 0-3.9-3.2-7.1-7.2-7.1Z"/><path class="bulb-shine" d="M11.4 10a4.9 4.9 0 0 1 2.9-3.1"/><path class="bulb-wires" d="M14.3 20.9v-3.4M17.7 20.9v-3.4"/><path class="bulb-filament" pathLength="1" d="M14.3 17.5c0-1.6.5-2.6.9-2.1s.4 1 .8.2.6-1.2.9-.2.4.9.8.1.3.6.3 2"/><path class="bulb-base" d="M12.9 22.4h6.2M13.3 24.5h5.4M14 26.6h4M15.1 28.5h1.8"/></g>
         </svg>
       </button>
       <a href="https://web.wogent.in/login" class="btn btn-ghost btn-sm nav-login">
@@ -499,26 +474,35 @@
       </ul>
     </div>
 
-    <div class="hero-stage" aria-hidden="true">
-      <div class="wa-window hero-phone">
+    <div class="hero-stage">
+      <div class="wa-window hero-phone" aria-hidden="true">
         <div class="wa-window-notch"></div>
         <div class="wa-window-screen" data-wa-chat="retail" data-wa-animate data-wa-stopwatch></div>
       </div>
-      <div class="hero-chip chip-lang">
+      <div class="hero-chip chip-lang" aria-hidden="true">
         <span class="chip-flags" translate="no"><span>अ</span><span>ગ</span><span>A</span></span>
         <span>গ্রাহকের ভাষায় উত্তর</span>
       </div>
-      <div class="hero-chip chip-typing">
+      <div class="hero-chip chip-typing" aria-hidden="true">
         <span class="chip-dots"><span></span><span></span><span></span></span>
         <span class="chip-state" data-states="পড়ছে…|ভাবছে…|লিখছে…">পড়ছে…</span>
       </div>
-      <div class="hero-chip chip-order">
+      <div class="hero-chip chip-order" aria-hidden="true">
         <span class="chip-check">✓</span>
         <span>অর্ডার #GE1042 কনফার্ম</span>
       </div>
-      <div class="hero-chip chip-clock">
+      <div class="hero-chip chip-clock" aria-hidden="true">
         <span class="chip-time" translate="no">10:40 PM</span>
         <span>কয়েক সেকেন্ডে উত্তর</span>
+      </div>
+      <!-- Try it: each pill replays one real conversation on the phone. -->
+      <div class="hero-scenes" role="group" aria-label="একটি কথোপকথন চেষ্টা করুন">
+        <button type="button" class="scene-pill" data-scene="retail" aria-pressed="true">গুজরাটিতে দাম</button>
+        <button type="button" class="scene-pill" data-scene="voice" aria-pressed="false">ভয়েস নোট</button>
+        <button type="button" class="scene-pill" data-scene="orderstatus" aria-pressed="false">অর্ডারের অবস্থা</button>
+        <button type="button" class="scene-pause" data-scene-pause aria-pressed="false" aria-label="কথোপকথন থামান">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M5 3.5v9M11 3.5v9"/><path class="i-play" d="M5 3.2v9.6L12.6 8Z"/></svg>
+        </button>
       </div>
     </div>
   </div>
@@ -618,6 +602,7 @@
           <button type="button" role="tab" class="show-tab" data-show="6" aria-selected="false">স্মৃতি</button>
           <button type="button" role="tab" class="show-tab" data-show="7" aria-selected="false">টিমের হাতে দেওয়া</button>
         </div>
+        <p class="show-count" aria-hidden="true"><b>01</b> / 08</p>
         <ol class="show-list">
           <li class="show-item is-active" data-show="0">
             <h3>গ্রাহক আধা-গুজরাটিতে এলোমেলো প্রশ্ন লেখেন</h3>
@@ -732,7 +717,7 @@
 
       <div class="bcx-window" aria-live="off">
         <div class="bcx-window-bar" aria-hidden="true">
-          <span class="bcx-dots"><i></i><i></i><i></i></span>
+          <span class="bcx-live"><i aria-hidden="true"></i><span translate="no">CAMPAIGN</span></span>
           <span class="bcx-window-title">দীপাবলি অফার</span>
           <span class="bcx-status" data-bcx-status>খসড়া</span>
         </div>
@@ -740,17 +725,17 @@
           <!-- 1. audience -->
           <div class="bcx-panel is-active" role="tabpanel" id="bcx-panel-0" aria-labelledby="bcx-tab-0" data-bcx-panel="0">
             <p class="bcx-q">কাকে পাঠাবেন?</p>
-            <div class="bcx-sources" aria-hidden="true">
-              <span class="bcx-source"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Upload a list</span>
-              <span class="bcx-source is-on"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2A4.5 4.5 0 0 1 21 18.5"/></svg>Saved group</span>
-              <span class="bcx-source"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Tags</span>
+            <div class="bcx-sources" role="group" aria-label="কে পাবে">
+              <button type="button" class="bcx-source" aria-pressed="false" data-bcx-aud="860"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Upload a list</button>
+              <button type="button" class="bcx-source is-on" aria-pressed="true" data-bcx-aud="1240"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2A4.5 4.5 0 0 1 21 18.5"/></svg>Saved group</button>
+              <button type="button" class="bcx-source" aria-pressed="false" data-bcx-aud="2115"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Tags</button>
             </div>
             <div class="bcx-rules" aria-hidden="true">
               <span class="bcx-rule">ফ্যান বা লাইট কিনেছেন</span>
               <span class="bcx-rule-join">এবং</span>
               <span class="bcx-rule">গত 6 মাসে মেসেজ করেছেন</span>
             </div>
-            <div class="bcx-count" aria-hidden="true">
+            <div class="bcx-count" aria-live="polite">
               <strong data-bcx-count="1240">1,240</strong>
               <span>জন পাবেন</span>
             </div>
@@ -774,26 +759,26 @@
           <!-- 3. schedule -->
           <div class="bcx-panel" role="tabpanel" id="bcx-panel-2" aria-labelledby="bcx-tab-2" data-bcx-panel="2">
             <p class="bcx-q">কখন পাঠানো হবে?</p>
-            <div class="bcx-when" aria-hidden="true">
-              <span>এখনই পাঠান</span>
-              <span class="is-on">সময় ঠিক করুন</span>
+            <div class="bcx-when" role="group" aria-label="কখন যাবে">
+              <button type="button" aria-pressed="false" data-bcx-when="now">এখনই পাঠান</button>
+              <button type="button" class="is-on" aria-pressed="true" data-bcx-when="later">সময় ঠিক করুন</button>
             </div>
-            <div class="bcx-days" aria-hidden="true">
-              <span><small>বৃহঃ</small>23</span>
-              <span><small>শুক্র</small>24</span>
-              <span class="is-on"><small>শনি</small>25</span>
-              <span><small>রবি</small>26</span>
-              <span><small>সোম</small>27</span>
+            <div class="bcx-days" role="group" aria-label="দিন">
+              <button type="button" aria-pressed="false" data-bcx-day="Thu"><small>বৃহঃ</small>23</button>
+              <button type="button" aria-pressed="false" data-bcx-day="Fri"><small>শুক্র</small>24</button>
+              <button type="button" class="is-on" aria-pressed="true" data-bcx-day="Sat"><small>শনি</small>25</button>
+              <button type="button" aria-pressed="false" data-bcx-day="Sun"><small>রবি</small>26</button>
+              <button type="button" aria-pressed="false" data-bcx-day="Mon"><small>সোম</small>27</button>
             </div>
-            <div class="bcx-time" aria-hidden="true">
+            <div class="bcx-time" aria-live="polite">
               <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
               <strong>শনিবার, সকাল 10:00</strong>
               <span>ভারতীয় সময়</span>
             </div>
-            <div class="bcx-quiet" aria-hidden="true">
+            <div class="bcx-quiet">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
-              <span><strong>শান্ত সময়</strong> রাত 9টা থেকে সকাল 9টা</span>
-              <span class="bcx-toggle is-on"><i></i></span>
+              <span id="bcxQuietLabel"><strong>শান্ত সময়</strong> রাত 9টা থেকে সকাল 9টা</span>
+              <button type="button" class="bcx-toggle is-on" role="switch" aria-checked="true" aria-labelledby="bcxQuietLabel"><i></i></button>
             </div>
           </div>
 
@@ -872,6 +857,7 @@
             <li class="jx-node" data-kind="reply"><span class="jx-ico"></span><span class="jx-text"><strong>উত্তরের অপেক্ষা</strong><small>সর্বোচ্চ 1 দিন</small></span></li>
           </ol>
         </div>
+        <div class="jx-paths" role="group" aria-label="একটি পথ দেখান" hidden></div>
         <p class="jx-caption" id="journeyCaption" aria-hidden="true">উপর থেকে একটি জার্নি বেছে নিন এবং দেখুন একজন গ্রাহক কীভাবে এর মধ্য দিয়ে এগোন।</p>
       </div>
 
@@ -933,22 +919,22 @@
       </article>
 
       <article class="desk-card" data-desk="inbox">
-        <div class="desk-visual" aria-hidden="true">
+        <div class="desk-visual">
           <div class="bc-inbox">
             <div class="bc-inbox-row">
               <span class="bc-avatar" translate="no">MP</span>
-              <span class="bc-inbox-text"><strong translate="no">Mehul Patel</strong><span>Same order repeat karu?</span></span>
+              <span class="bc-inbox-text"><strong translate="no">Mehul Patel</strong><span translate="no">Same order repeat karu?</span></span>
               <span class="bc-stage bc-stage-closed">বন্ধ</span>
             </div>
             <div class="bc-inbox-row" data-hot>
               <span class="bc-avatar" translate="no">PS</span>
-              <span class="bc-inbox-text"><strong translate="no">Priya Shah</strong><span>Can you do ₹2,000 for both?</span></span>
+              <span class="bc-inbox-text"><strong translate="no">Priya Shah</strong><span translate="no">Can you do ₹2,000 for both?</span></span>
               <span class="bc-stage bc-stage-hot">দরদাম চলছে</span>
-              <span class="bc-takeover">চ্যাট হাতে নিন</span>
+              <button type="button" class="bc-takeover" aria-pressed="false">চ্যাট হাতে নিন</button>
             </div>
             <div class="bc-inbox-row">
               <span class="bc-avatar" translate="no">RK</span>
-              <span class="bc-inbox-text"><strong translate="no">Rahul K</strong><span>Geyser 15L ni price su che?</span></span>
+              <span class="bc-inbox-text"><strong translate="no">Rahul K</strong><span translate="no">Geyser 15L ni price su che?</span></span>
               <span class="bc-stage bc-stage-new">নতুন খোঁজ</span>
             </div>
           </div>
@@ -982,7 +968,7 @@
       <p>আপনার স্টোর, আপনার পেমেন্ট ও আপনার গ্রাহক তালিকা, সব একই WhatsApp চ্যাটের ভিতরে কাজ করে।</p>
     </div>
     <ul class="ix-grid">
-      <li class="ix-card">
+      <li class="ix-card ix-wide">
         <span class="ix-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 11a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/></svg></span>
         <h3>আপনার Shopify স্টোর, চ্যাটের ভিতরে</h3>
         <p>এটি আপনার প্রোডাক্ট খোঁজে, অর্ডার কোথায় আছে জানায় এবং চেকআউট লিঙ্ক পাঠায়, সরাসরি আপনার লাইভ স্টোর থেকে।</p>
@@ -992,25 +978,25 @@
         <span class="ix-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2L20 7H7"/><circle cx="9.5" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg></span>
         <h3>ফেলে রাখা কার্ট রিমাইন্ডার পায়</h3>
         <p>অসম্পূর্ণ চেকআউট, বা অর্ডার হয়েছে, পাঠানো হয়েছে বা পৌঁছেছে। এর প্রতিটিই নিজে থেকে জার্নি শুরু করতে পারে।</p>
-        <span class="ix-chip" aria-hidden="true">কার্ট রিমাইন্ডার, 1 ঘণ্টা পরে</span>
-      </li>
-      <li class="ix-card">
-        <span class="ix-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10.5h18M7 15h4"/></svg></span>
-        <h3>পেমেন্ট লিঙ্ক, এজেন্ট নিজেই পাঠায়</h3>
-        <p>গ্রাহক পেমেন্ট করতে প্রস্তুত হলে এজেন্ট চ্যাটে Razorpay পেমেন্ট লিঙ্ক পাঠায়। কাউকে ব্যাঙ্কের তথ্য টাইপ করতে হয় না।</p>
-        <span class="ix-chip" aria-hidden="true">₹1,290 দিন</span>
+        <span class="ix-chip" aria-hidden="true"><svg class="ix-clock" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.2"/><path class="ix-clock-hand" d="M8 8V4.6"/><path d="M8 8h2.4"/></svg>Cart reminder, 1 hour later</span>
       </li>
       <li class="ix-card">
         <span class="ix-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 18V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-5 4Z"/><path d="M9 9v3M12.5 9v3"/></svg></span>
         <h3>এটি মানুষের মতো উত্তর দেয়</h3>
         <p>এটি থাম্বস-আপ দিয়ে রিঅ্যাক্ট করে এবং যে মেসেজের উত্তর দিচ্ছে সেটি কোট করে, যাতে ব্যস্ত চ্যাটও সহজে বোঝা যায়।</p>
-        <span class="ix-chip" aria-hidden="true">👍 আপনার মেসেজে রিঅ্যাক্ট করেছে</span>
+        <button type="button" class="ix-chip ix-react">👍 আপনার মেসেজে রিঅ্যাক্ট করেছে</button>
+      </li>
+      <li class="ix-card ix-wide">
+        <span class="ix-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10.5h18M7 15h4"/></svg></span>
+        <h3>পেমেন্ট লিঙ্ক, এজেন্ট নিজেই পাঠায়</h3>
+        <p>গ্রাহক পেমেন্ট করতে প্রস্তুত হলে এজেন্ট চ্যাটে Razorpay পেমেন্ট লিঙ্ক পাঠায়। কাউকে ব্যাঙ্কের তথ্য টাইপ করতে হয় না।</p>
+        <button type="button" class="ix-chip ix-pay" aria-pressed="false">₹1,290 দিন</button>
       </li>
       <li class="ix-card">
         <span class="ix-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="6" rx="2"/><rect x="4" y="14" width="16" height="6" rx="2"/><path d="M9 7h6M9 17h6"/></svg></span>
         <h3>বোতাম, যাতে কাউকে টাইপ করতে না হয়</h3>
         <p>গ্রাহকরা হ্যাঁ, না বা কল করুন-এর মতো বোতামে ট্যাপ করেন। তাঁদের উত্তর কন্ট্যাক্টে সেভ হয় এবং পরের ধাপ ঠিক করে।</p>
-        <span class="ix-chip" aria-hidden="true">হ্যাঁ · না · কল করুন</span>
+        <span class="ix-quick" role="group" aria-label="কুইক রিপ্লাই বোতাম"><button type="button" class="ix-chip" aria-pressed="false">হ্যাঁ</button><button type="button" class="ix-chip" aria-pressed="false">না</button><button type="button" class="ix-chip" aria-pressed="false">কল করুন</button></span>
       </li>
       <li class="ix-card">
         <span class="ix-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19h14"/></svg></span>
@@ -1080,6 +1066,11 @@
 
       <div class="prx-calc" data-prx-calc data-prx-reveal>
         <h3 class="prx-calc-title">আপনার মাসে কত খরচ হবে?</h3>
+        <div class="prx-presets" role="group" aria-label="আপনার মতো ব্যবসা দিয়ে শুরু করুন">
+          <button type="button" class="prx-preset" aria-pressed="false" data-prx-preset="800,500,100">স্থানীয় দোকান</button>
+          <button type="button" class="prx-preset" aria-pressed="false" data-prx-preset="1500,300,1200">ক্লিনিক</button>
+          <button type="button" class="prx-preset" aria-pressed="false" data-prx-preset="4000,5000,2000">D2C ব্র্যান্ড</button>
+        </div>
 
         <div class="prx-field">
           <label for="prxAi">AI replies a month <output id="prxAiOut" for="prxAi">1,500</output></label>
@@ -1101,6 +1092,10 @@
           <span class="prx-tier" data-prx-tier hidden></span>
         </div>
 
+        <div class="prx-meter" aria-hidden="true">
+          <div class="prx-meter-track"><span class="prx-meter-band"></span><span class="prx-meter-you"></span></div>
+          <div class="prx-meter-key"><span class="prx-key-you">আপনার আনুমানিক খরচ</span><span class="prx-key-band">সাধারণ প্ল্যাটফর্ম ফি</span></div>
+        </div>
         <p class="prx-compare">সাধারণ WhatsApp প্ল্যাটফর্মগুলি একটি মেসেজ পাঠানোর আগেই মাসে ₹1,500 থেকে ₹4,999 নেয়।</p>
 
         <div class="prx-actions">
@@ -1195,11 +1190,11 @@
   <div class="container">
     <div class="cta-band">
       <div class="cta-bubbles" aria-hidden="true">
-        <span class="cta-bubble cta-bubble-in"></span>
-        <span class="cta-bubble cta-bubble-out"></span>
-        <span class="cta-bubble cta-bubble-in"></span>
-        <span class="cta-bubble cta-bubble-out"></span>
-        <span class="cta-bubble cta-bubble-in"></span>
+        <span translate="no" class="cta-bubble cta-bubble-in" data-depth="0.6">हाँ, भेज दो</span>
+        <span translate="no" class="cta-bubble cta-bubble-out" data-depth="1">✓✓ Order confirmed</span>
+        <span translate="no" class="cta-bubble cta-bubble-in" data-depth="0.8">👍</span>
+        <span translate="no" class="cta-bubble cta-bubble-out" data-depth="0.5">Pay ₹1,290</span>
+        <span translate="no" class="cta-bubble cta-bubble-in" data-depth="1.2">4 PM booked</span>
       </div>
       <h2 data-split><em class="hl-grad">আপনার WhatsApp সাপোর্ট ও সেলস অটোপাইলটে রাখুন।</em></h2>
       <p>আমরা এটি একটি আসল কথোপকথনে চালিয়ে দেখাব, আপনার গ্রাহকদের ভাষায়।</p>
@@ -1417,14 +1412,14 @@
      order (async = false keeps execution order) and served from this site,
      byte-identical to the CDN builds with the same SRI hashes. Everything
      they animate already reads correctly without them. -->
-<script>window.WO_I18N = {"🧠 Understood: needs cooling by tomorrow, no AC installed, wants something quick": "🧠 বুঝেছে: কালকের মধ্যে ঠান্ডার ব্যবস্থা চাই, AC লাগানো নেই, দ্রুত কিছু চাই", "📄 Havells-catalog-2026.pdf · page 40": "📄 Havells-catalog-2026.pdf · পৃষ্ঠা 40", "🔗 Checked order #GE1042 in your order system": "🔗 আপনার অর্ডার সিস্টেমে অর্ডার #GE1042 দেখা হয়েছে", "🎙 Heard: 1.5 ton AC, budget ₹35,000, needs it before Sunday": "🎙 শুনেছে: 1.5 টন AC, বাজেট ₹35,000, রবিবারের আগে চাই", "Returning customer, last order 6 weeks ago": "পুরনো গ্রাহক, শেষ অর্ডার 6 সপ্তাহ আগে", "🔔 Transferred to Ravi (Store Manager)": "🔔 রবির (স্টোর ম্যানেজার) কাছে পাঠানো হয়েছে", "📣 Sent to your customer list · approved template": "📣 আপনার গ্রাহক তালিকায় পাঠানো হয়েছে · অনুমোদিত টেমপ্লেট", "⚡ Next day, no reply · journey: Quiet enquiry": "⚡ পরের দিন, উত্তর নেই · জার্নি: চুপ হয়ে যাওয়া খোঁজ", "Photo of a 16A modular switch": "16A মডুলার সুইচের ছবি", "Payment successful · ₹190": "পেমেন্ট সফল · ₹190", "Keyword offer journey": "কিওয়ার্ড অফার জার্নি", "Someone sends OFFER, gets the offer, and either replies to your AI or gets one reminder a day later.": "কেউ OFFER পাঠান, অফার পান, এবং হয় আপনার AI-কে উত্তর দেন, নয়তো এক দিন পরে একটি রিমাইন্ডার পান।", "Someone sends \"OFFER\"": "কেউ \"OFFER\" পাঠান", "Starts the journey": "জার্নি শুরু হয়", "Send the offer": "অফার পাঠান", "Approved message, with their name": "অনুমোদিত মেসেজ, তাঁদের নাম সহ", "Wait for a reply": "উত্তরের অপেক্ষা", "Up to 1 day": "সর্বোচ্চ 1 দিন", "Replied": "উত্তর এসেছে", "No reply": "উত্তর নেই", "Hand to your AI": "আপনার AI-এর হাতে দিন", "It answers and takes the order": "সে উত্তর দেয় ও অর্ডার নেয়", "Goal reached": "লক্ষ্য পূরণ", "They ordered": "তাঁরা অর্ডার করেছেন", "Send a reminder": "রিমাইন্ডার পাঠান", "\"Offer ends Sunday\"": "\"অফার রবিবার শেষ\"", "Finished": "শেষ হয়েছে", "Nothing more is sent": "এর পরে আর কিছু পাঠানো হয় না", "{n} sends \"OFFER\" at 9:12 PM.": "{n} রাত 9:12-এ \"OFFER\" পাঠান।", "The offer goes out straight away, with {n}'s name in it.": "অফার সঙ্গে সঙ্গে চলে যায়, তাতে {n}-এর নাম থাকে।", "✓✓ Read": "✓✓ পড়া হয়েছে", "Now it waits up to a day for a reply.": "এখন এটি উত্তরের জন্য এক দিন পর্যন্ত অপেক্ষা করে।", "2 fans, COD?": "2টি ফ্যান, COD?", "{n} replied, so your AI picks up the chat and answers.": "{n} উত্তর দিয়েছেন, তাই আপনার AI চ্যাট নিয়ে উত্তর দেয়।", "Order placed. Goal reached, and the journey ends here.": "অর্ডার হয়ে গেছে। লক্ষ্য পূরণ, আর জার্নি এখানেই শেষ।", "{n} sends \"OFFER\" at 7:40 AM.": "{n} সকাল 7:40-এ \"OFFER\" পাঠান।", "✓✓ Delivered": "✓✓ পৌঁছেছে", "A day with no reply, so one friendly reminder goes out.": "এক দিন কোনো উত্তর নেই, তাই একটি বন্ধুত্বপূর্ণ রিমাইন্ডার যায়।", "Finished. {n} gets nothing more from this journey.": "শেষ হয়েছে। {n} এই জার্নি থেকে আর কিছু পাবেন না।", "Welcome series journey": "ওয়েলকাম সিরিজ জার্নি", "A new customer gets a welcome, and a day later either a thank-you tag or a first-order offer.": "নতুন গ্রাহক একটি স্বাগত বার্তা পান, আর এক দিন পরে হয় গ্রাহক ট্যাগ, নয়তো প্রথম অর্ডারের অফার।", "First message to you": "আপনাকে প্রথম মেসেজ", "A new customer says hi": "নতুন গ্রাহক নমস্কার জানান", "Send a welcome": "স্বাগত বার্তা পাঠান", "Hours, address and catalog": "সময়, ঠিকানা ও ক্যাটালগ", "Wait 1 day": "1 দিন অপেক্ষা", "Gives them time to browse": "তাঁদের দেখার সময় দেয়", "Did they order?": "তাঁরা কি অর্ডার করেছেন?", "Checks their tags": "তাঁদের ট্যাগ দেখে", "Yes": "হ্যাঁ", "No": "না", "Tag as customer": "গ্রাহক ট্যাগ দিন", "For your next broadcast": "আপনার পরের ব্রডকাস্টের জন্য", "Send a first-order offer": "প্রথম অর্ডারের অফার পাঠান", "Free delivery this week": "এই সপ্তাহে ফ্রি ডেলিভারি", "{n} messages your shop for the first time.": "{n} প্রথমবার আপনার দোকানে মেসেজ করেন।", "A warm welcome goes out with your hours and catalog.": "আপনার সময় ও ক্যাটালগ সহ একটি আন্তরিক স্বাগত বার্তা যায়।", "It waits a day, the way a good shopkeeper would.": "এটি এক দিন অপেক্ষা করে, যেমন একজন ভালো দোকানদার করতেন।", "Did {n} order? Yes.": "{n} কি অর্ডার করেছেন? হ্যাঁ।", "{n} is tagged as a customer, ready for your next offer.": "{n}-কে গ্রাহক ট্যাগ দেওয়া হল, আপনার পরের অফারের জন্য প্রস্তুত।", "Finished. The journey ends here.": "শেষ হয়েছে। জার্নি এখানেই শেষ।", "Did {n} order? Not yet.": "{n} কি অর্ডার করেছেন? এখনও না।", "So a first-order offer goes out.": "তাই প্রথম অর্ডারের অফার যায়।", "Quiet enquiry journey": "চুপ হয়ে যাওয়া খোঁজ জার্নি", "Someone asks a price and goes quiet: a day later they get a check-in, and if they still don't reply, your team gets the chat.": "কেউ দাম জিজ্ঞেস করে চুপ হয়ে যান: এক দিন পরে তাঁরা একটি খোঁজ নেওয়ার মেসেজ পান, আর তবুও উত্তর না এলে চ্যাট আপনার টিমের কাছে যায়।", "Chat marked \"Asked price\"": "চ্যাটে \"দাম জিজ্ঞেস করেছেন\" চিহ্ন", "Your AI labels every chat": "আপনার AI প্রতিটি চ্যাটে লেবেল দেয়", "Back to your AI": "আবার আপনার AI-এর কাছে", "It carries on the chat": "সে চ্যাট এগিয়ে নেয়", "Send a check-in": "খোঁজ নেওয়ার মেসেজ পাঠান", "\"Still thinking about it?\"": "\"এখনও ভাবছেন?\"", "Hand to your team": "আপনার টিমের হাতে দিন", "Ravi gets the chat": "চ্যাট রবি পান", "{n} asks the price of a 15L geyser, then goes quiet.": "{n} 15L গিজারের দাম জিজ্ঞেস করেন, তারপর চুপ হয়ে যান।", "The journey waits up to a day for a reply.": "জার্নি উত্তরের জন্য এক দিন পর্যন্ত অপেক্ষা করে।", "Is 25L in stock?": "25L কি স্টকে আছে?", "{n} replied, so your AI carries on the chat.": "{n} উত্তর দিয়েছেন, তাই আপনার AI চ্যাট এগিয়ে নেয়।", "Finished. No nudge needed.": "শেষ হয়েছে। রিমাইন্ডারের দরকার হয়নি।", "A day of silence, so a friendly check-in goes out.": "এক দিনের নীরবতা, তাই একটি বন্ধুত্বপূর্ণ খোঁজ নেওয়ার মেসেজ যায়।", "Ravi on your team gets the chat, with the full history, to call {n}.": "আপনার টিমের রবি পুরো হিস্ট্রি সহ চ্যাট পান, যাতে তিনি {n}-কে কল করেন।", "Win back journey": "ফিরিয়ে আনার জার্নি", "Customers who have gone quiet get a we-miss-you offer; a week later, replies go to your AI and the rest are tagged.": "যে গ্রাহকরা চুপ হয়ে গেছেন তাঁরা \"আপনাকে মনে পড়ছে\" অফার পান; এক সপ্তাহ পরে, উত্তরগুলি আপনার AI-এর কাছে যায় এবং বাকিদের ট্যাগ দেওয়া হয়।", "Tag added: \"Quiet 60 days\"": "ট্যাগ যোগ হয়েছে: \"60 দিন চুপ\"", "Starts when the tag is added": "ট্যাগ যোগ হলেই শুরু হয়", "Send a we-miss-you offer": "\"আপনাকে মনে পড়ছে\" অফার পাঠান", "Wait 7 days": "7 দিন অপেক্ষা", "No rush": "তাড়া নেই", "Replied since the offer?": "অফারের পরে উত্তর এসেছে?", "Looks at their reply": "তাঁদের উত্তর দেখে", "They came back": "তাঁরা ফিরে এসেছেন", "Tag as \"Lapsed\"": "\"নিষ্ক্রিয়\" ট্যাগ দিন", "Left out of the next offer": "পরের অফার থেকে বাদ", "{n} hasn't ordered in 60 days, so the tag starts the journey.": "{n} 60 দিন অর্ডার করেননি, তাই ট্যাগ থেকে জার্নি শুরু হয়।", "A we-miss-you offer goes out with {n}'s name in it.": "\"আপনাকে মনে পড়ছে\" অফার যায়, তাতে {n}-এর নাম থাকে।", "Then it waits a week.": "তারপর এটি এক সপ্তাহ অপেক্ষা করে।", "Did {n} reply? Yes.": "{n} কি উত্তর দিয়েছেন? হ্যাঁ।", "Your AI answers {n} and takes the order.": "আপনার AI {n}-কে উত্তর দেয় ও অর্ডার নেয়।", "{n} came back. Goal reached.": "{n} ফিরে এসেছেন। লক্ষ্য পূরণ।", "Did {n} reply? No.": "{n} কি উত্তর দিয়েছেন? না।", "{n} is tagged \"Lapsed\", so the next offer can skip them.": "{n}-কে \"নিষ্ক্রিয়\" ট্যাগ দেওয়া হল, যাতে পরের অফার তাঁকে বাদ দেয়।", "Voice note": "ভয়েস নোট", "thinking…": "ভাবছে…", "in seconds": "কয়েক সেকেন্ডে", "Draft": "খসড়া", "Scheduled": "শিডিউল হয়েছে", "Sent": "পাঠানো হয়েছে", "{tier} cashback: {pct}% back, about {n} credits a month": "{tier} ক্যাশব্যাক: {pct}% ফেরত, মাসে প্রায় {n} ক্রেডিট", "Asked price, no reply": "দাম জিজ্ঞেস করেছেন, উত্তর নেই", "Couldn't reach the server. Check your connection and try again.": "সার্ভারে পৌঁছানো যায়নি। আপনার সংযোগ দেখুন এবং আবার চেষ্টা করুন।", "Hi! I'm the Wogent assistant. Ask me what it would do for your business, or start with one of these:": "নমস্কার! আমি Wogent অ্যাসিস্ট্যান্ট। জিজ্ঞেস করুন এটি আপনার ব্যবসার জন্য কী করবে, বা এগুলির একটি দিয়ে শুরু করুন:", "Something went wrong. Try again, or book a demo and we'll answer personally.": "কিছু একটা গোলমাল হয়েছে। আবার চেষ্টা করুন, বা ডেমো বুক করুন, আমরা নিজেরাই উত্তর দেব।", "Chat isn't available right now. Book a demo and we'll answer you personally.": "চ্যাট এখন পাওয়া যাচ্ছে না। ডেমো বুক করুন, আমরা নিজেরাই আপনাকে উত্তর দেব।", "What would it do for my shop?": "এটি আমার দোকানের জন্য কী করবে?", "Which languages does it support?": "এটি কোন কোন ভাষা বোঝে?", "How long does setup take?": "সেটআপে কত সময় লাগে?", "Platinum": "প্ল্যাটিনাম", "Gold": "গোল্ড", "Silver": "সিলভার", "Bronze": "ব্রোঞ্জ"};</script>
+<script>window.WO_I18N = {"🧠 Understood: needs cooling by tomorrow, no AC installed, wants something quick": "🧠 বুঝেছে: কালকের মধ্যে ঠান্ডার ব্যবস্থা চাই, AC লাগানো নেই, দ্রুত কিছু চাই", "📄 Havells-catalog-2026.pdf · page 40": "📄 Havells-catalog-2026.pdf · পৃষ্ঠা 40", "🔗 Checked order #GE1042 in your order system": "🔗 আপনার অর্ডার সিস্টেমে অর্ডার #GE1042 দেখা হয়েছে", "🎙 Heard: 1.5 ton AC, budget ₹35,000, needs it before Sunday": "🎙 শুনেছে: 1.5 টন AC, বাজেট ₹35,000, রবিবারের আগে চাই", "Returning customer, last order 6 weeks ago": "পুরনো গ্রাহক, শেষ অর্ডার 6 সপ্তাহ আগে", "🔔 Transferred to Ravi (Store Manager)": "🔔 রবির (স্টোর ম্যানেজার) কাছে পাঠানো হয়েছে", "📣 Sent to your customer list · approved template": "📣 আপনার গ্রাহক তালিকায় পাঠানো হয়েছে · অনুমোদিত টেমপ্লেট", "⚡ Next day, no reply · journey: Quiet enquiry": "⚡ পরের দিন, উত্তর নেই · জার্নি: চুপ হয়ে যাওয়া খোঁজ", "Photo of a 16A modular switch": "16A মডুলার সুইচের ছবি", "Payment successful · ₹190": "পেমেন্ট সফল · ₹190", "Keyword offer journey": "কিওয়ার্ড অফার জার্নি", "Someone sends OFFER, gets the offer, and either replies to your AI or gets one reminder a day later.": "কেউ OFFER পাঠান, অফার পান, এবং হয় আপনার AI-কে উত্তর দেন, নয়তো এক দিন পরে একটি রিমাইন্ডার পান।", "Someone sends \"OFFER\"": "কেউ \"OFFER\" পাঠান", "Starts the journey": "জার্নি শুরু হয়", "Send the offer": "অফার পাঠান", "Approved message, with their name": "অনুমোদিত মেসেজ, তাঁদের নাম সহ", "Wait for a reply": "উত্তরের অপেক্ষা", "Up to 1 day": "সর্বোচ্চ 1 দিন", "Replied": "উত্তর এসেছে", "No reply": "উত্তর নেই", "Hand to your AI": "আপনার AI-এর হাতে দিন", "It answers and takes the order": "সে উত্তর দেয় ও অর্ডার নেয়", "Goal reached": "লক্ষ্য পূরণ", "They ordered": "তাঁরা অর্ডার করেছেন", "Send a reminder": "রিমাইন্ডার পাঠান", "\"Offer ends Sunday\"": "\"অফার রবিবার শেষ\"", "Finished": "শেষ হয়েছে", "Nothing more is sent": "এর পরে আর কিছু পাঠানো হয় না", "{n} sends \"OFFER\" at 9:12 PM.": "{n} রাত 9:12-এ \"OFFER\" পাঠান।", "The offer goes out straight away, with {n}'s name in it.": "অফার সঙ্গে সঙ্গে চলে যায়, তাতে {n}-এর নাম থাকে।", "✓✓ Read": "✓✓ পড়া হয়েছে", "Now it waits up to a day for a reply.": "এখন এটি উত্তরের জন্য এক দিন পর্যন্ত অপেক্ষা করে।", "2 fans, COD?": "2টি ফ্যান, COD?", "{n} replied, so your AI picks up the chat and answers.": "{n} উত্তর দিয়েছেন, তাই আপনার AI চ্যাট নিয়ে উত্তর দেয়।", "Order placed. Goal reached, and the journey ends here.": "অর্ডার হয়ে গেছে। লক্ষ্য পূরণ, আর জার্নি এখানেই শেষ।", "{n} sends \"OFFER\" at 7:40 AM.": "{n} সকাল 7:40-এ \"OFFER\" পাঠান।", "✓✓ Delivered": "✓✓ পৌঁছেছে", "A day with no reply, so one friendly reminder goes out.": "এক দিন কোনো উত্তর নেই, তাই একটি বন্ধুত্বপূর্ণ রিমাইন্ডার যায়।", "Finished. {n} gets nothing more from this journey.": "শেষ হয়েছে। {n} এই জার্নি থেকে আর কিছু পাবেন না।", "Welcome series journey": "ওয়েলকাম সিরিজ জার্নি", "A new customer gets a welcome, and a day later either a thank-you tag or a first-order offer.": "নতুন গ্রাহক একটি স্বাগত বার্তা পান, আর এক দিন পরে হয় গ্রাহক ট্যাগ, নয়তো প্রথম অর্ডারের অফার।", "First message to you": "আপনাকে প্রথম মেসেজ", "A new customer says hi": "নতুন গ্রাহক নমস্কার জানান", "Send a welcome": "স্বাগত বার্তা পাঠান", "Hours, address and catalog": "সময়, ঠিকানা ও ক্যাটালগ", "Wait 1 day": "1 দিন অপেক্ষা", "Gives them time to browse": "তাঁদের দেখার সময় দেয়", "Did they order?": "তাঁরা কি অর্ডার করেছেন?", "Checks their tags": "তাঁদের ট্যাগ দেখে", "Yes": "হ্যাঁ", "No": "না", "Tag as customer": "গ্রাহক ট্যাগ দিন", "For your next broadcast": "আপনার পরের ব্রডকাস্টের জন্য", "Send a first-order offer": "প্রথম অর্ডারের অফার পাঠান", "Free delivery this week": "এই সপ্তাহে ফ্রি ডেলিভারি", "{n} messages your shop for the first time.": "{n} প্রথমবার আপনার দোকানে মেসেজ করেন।", "A warm welcome goes out with your hours and catalog.": "আপনার সময় ও ক্যাটালগ সহ একটি আন্তরিক স্বাগত বার্তা যায়।", "It waits a day, the way a good shopkeeper would.": "এটি এক দিন অপেক্ষা করে, যেমন একজন ভালো দোকানদার করতেন।", "Did {n} order? Yes.": "{n} কি অর্ডার করেছেন? হ্যাঁ।", "{n} is tagged as a customer, ready for your next offer.": "{n}-কে গ্রাহক ট্যাগ দেওয়া হল, আপনার পরের অফারের জন্য প্রস্তুত।", "Finished. The journey ends here.": "শেষ হয়েছে। জার্নি এখানেই শেষ।", "Did {n} order? Not yet.": "{n} কি অর্ডার করেছেন? এখনও না।", "So a first-order offer goes out.": "তাই প্রথম অর্ডারের অফার যায়।", "Quiet enquiry journey": "চুপ হয়ে যাওয়া খোঁজ জার্নি", "Someone asks a price and goes quiet: a day later they get a check-in, and if they still don't reply, your team gets the chat.": "কেউ দাম জিজ্ঞেস করে চুপ হয়ে যান: এক দিন পরে তাঁরা একটি খোঁজ নেওয়ার মেসেজ পান, আর তবুও উত্তর না এলে চ্যাট আপনার টিমের কাছে যায়।", "Chat marked \"Asked price\"": "চ্যাটে \"দাম জিজ্ঞেস করেছেন\" চিহ্ন", "Your AI labels every chat": "আপনার AI প্রতিটি চ্যাটে লেবেল দেয়", "Back to your AI": "আবার আপনার AI-এর কাছে", "It carries on the chat": "সে চ্যাট এগিয়ে নেয়", "Send a check-in": "খোঁজ নেওয়ার মেসেজ পাঠান", "\"Still thinking about it?\"": "\"এখনও ভাবছেন?\"", "Hand to your team": "আপনার টিমের হাতে দিন", "Ravi gets the chat": "চ্যাট রবি পান", "{n} asks the price of a 15L geyser, then goes quiet.": "{n} 15L গিজারের দাম জিজ্ঞেস করেন, তারপর চুপ হয়ে যান।", "The journey waits up to a day for a reply.": "জার্নি উত্তরের জন্য এক দিন পর্যন্ত অপেক্ষা করে।", "Is 25L in stock?": "25L কি স্টকে আছে?", "{n} replied, so your AI carries on the chat.": "{n} উত্তর দিয়েছেন, তাই আপনার AI চ্যাট এগিয়ে নেয়।", "Finished. No nudge needed.": "শেষ হয়েছে। রিমাইন্ডারের দরকার হয়নি।", "A day of silence, so a friendly check-in goes out.": "এক দিনের নীরবতা, তাই একটি বন্ধুত্বপূর্ণ খোঁজ নেওয়ার মেসেজ যায়।", "Ravi on your team gets the chat, with the full history, to call {n}.": "আপনার টিমের রবি পুরো হিস্ট্রি সহ চ্যাট পান, যাতে তিনি {n}-কে কল করেন।", "Win back journey": "ফিরিয়ে আনার জার্নি", "Customers who have gone quiet get a we-miss-you offer; a week later, replies go to your AI and the rest are tagged.": "যে গ্রাহকরা চুপ হয়ে গেছেন তাঁরা \"আপনাকে মনে পড়ছে\" অফার পান; এক সপ্তাহ পরে, উত্তরগুলি আপনার AI-এর কাছে যায় এবং বাকিদের ট্যাগ দেওয়া হয়।", "Tag added: \"Quiet 60 days\"": "ট্যাগ যোগ হয়েছে: \"60 দিন চুপ\"", "Starts when the tag is added": "ট্যাগ যোগ হলেই শুরু হয়", "Send a we-miss-you offer": "\"আপনাকে মনে পড়ছে\" অফার পাঠান", "Wait 7 days": "7 দিন অপেক্ষা", "No rush": "তাড়া নেই", "Replied since the offer?": "অফারের পরে উত্তর এসেছে?", "Looks at their reply": "তাঁদের উত্তর দেখে", "They came back": "তাঁরা ফিরে এসেছেন", "Tag as \"Lapsed\"": "\"নিষ্ক্রিয়\" ট্যাগ দিন", "Left out of the next offer": "পরের অফার থেকে বাদ", "{n} hasn't ordered in 60 days, so the tag starts the journey.": "{n} 60 দিন অর্ডার করেননি, তাই ট্যাগ থেকে জার্নি শুরু হয়।", "A we-miss-you offer goes out with {n}'s name in it.": "\"আপনাকে মনে পড়ছে\" অফার যায়, তাতে {n}-এর নাম থাকে।", "Then it waits a week.": "তারপর এটি এক সপ্তাহ অপেক্ষা করে।", "Did {n} reply? Yes.": "{n} কি উত্তর দিয়েছেন? হ্যাঁ।", "Your AI answers {n} and takes the order.": "আপনার AI {n}-কে উত্তর দেয় ও অর্ডার নেয়।", "{n} came back. Goal reached.": "{n} ফিরে এসেছেন। লক্ষ্য পূরণ।", "Did {n} reply? No.": "{n} কি উত্তর দিয়েছেন? না।", "{n} is tagged \"Lapsed\", so the next offer can skip them.": "{n}-কে \"নিষ্ক্রিয়\" ট্যাগ দেওয়া হল, যাতে পরের অফার তাঁকে বাদ দেয়।", "Voice note": "ভয়েস নোট", "thinking…": "ভাবছে…", "in seconds": "কয়েক সেকেন্ডে", "Play the conversation": "কথোপকথন চালান", "Pause the conversation": "কথোপকথন থামান", "✓ Paid via UPI": "✓ UPI-তে পেমেন্ট হয়েছে", "Hand back": "ফিরিয়ে দিন", "You're live": "আপনি লাইভ আছেন", "Draft": "খসড়া", "Scheduled": "শিডিউল হয়েছে", "Sent": "পাঠানো হয়েছে", "Thursday": "বৃহস্পতিবার", "Friday": "শুক্রবার", "Saturday": "শনিবার", "Sunday": "রবিবার", "Monday": "সোমবার", "Right now": "এখনই", "{tier} cashback: {pct}% back, about {n} credits a month": "{tier} ক্যাশব্যাক: {pct}% ফেরত, মাসে প্রায় {n} ক্রেডিট", "Asked price, no reply": "দাম জিজ্ঞেস করেছেন, উত্তর নেই", "Couldn't reach the server. Check your connection and try again.": "সার্ভারে পৌঁছানো যায়নি। আপনার সংযোগ দেখুন এবং আবার চেষ্টা করুন।", "Hi! I'm the Wogent assistant. Ask me what it would do for your business, or start with one of these:": "নমস্কার! আমি Wogent অ্যাসিস্ট্যান্ট। জিজ্ঞেস করুন এটি আপনার ব্যবসার জন্য কী করবে, বা এগুলির একটি দিয়ে শুরু করুন:", "Something went wrong. Try again, or book a demo and we'll answer personally.": "কিছু একটা গোলমাল হয়েছে। আবার চেষ্টা করুন, বা ডেমো বুক করুন, আমরা নিজেরাই উত্তর দেব।", "Chat isn't available right now. Book a demo and we'll answer you personally.": "চ্যাট এখন পাওয়া যাচ্ছে না। ডেমো বুক করুন, আমরা নিজেরাই আপনাকে উত্তর দেব।", "What would it do for my shop?": "এটি আমার দোকানের জন্য কী করবে?", "Which languages does it support?": "এটি কোন কোন ভাষা বোঝে?", "How long does setup take?": "সেটআপে কত সময় লাগে?", "Platinum": "প্ল্যাটিনাম", "Gold": "গোল্ড", "Silver": "সিলভার", "Bronze": "ব্রোঞ্জ"};</script>
 <script>
   (function () {
     var scripts = [
       ["/assets/vendor/lenis-1.3.26.min.js", "sha384-jqpi9VmOdhyLoLURgjCn7EpnG9BbnHW57ibIZoeaIU+erWDH3k8fQQg0xH2ySjnw"],
       ["/assets/vendor/gsap-3.13.0.min.js", "sha384-HOvlOYPIs/zjoIkWUGXkVmXsjr8GuZLV+Q+rcPwmJOVZVpvTSXQChiN4t9Euv9Vc"],
       ["/assets/vendor/ScrollTrigger-3.13.0.min.js", "sha384-P8VzCVnT9NBUkMrpcIZrJbA7EBjJvh/fJS6PmP+4nLIM284DtsImIv8D0fFjIkeh"],
-      ["/script.js?v=59be5e7f", ""]
+      ["/script.js?v=cc779c36", ""]
     ];
     function load() {
       scripts.forEach(function (s) {

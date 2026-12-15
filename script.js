@@ -534,10 +534,19 @@
 
     var timers = [];
     var stopped = false;
+    // Beats wait while the phone is offscreen, the tab is hidden or the
+    // visitor pressed pause (container.__woOff / __woPaused), so loops never
+    // run unseen and resume where they left off.
     var later = function (fn, ms) {
-      timers.push(window.setTimeout(function () {
-        if (!stopped) fn();
-      }, ms));
+      var run = function () {
+        if (stopped) return;
+        if (container.__woOff || container.__woPaused || document.hidden) {
+          timers.push(window.setTimeout(run, 400));
+          return;
+        }
+        fn();
+      };
+      timers.push(window.setTimeout(run, ms));
     };
 
     var trim = function () {
@@ -644,7 +653,7 @@
             if (!entry.isIntersecting) return;
             for (var i = 0; i < animatedChats.length; i++) {
               if (animatedChats[i].el === entry.target) {
-                renderAnimated(animatedChats[i].el, animatedChats[i].data, {
+                animatedChats[i].el.__waHandle = renderAnimated(animatedChats[i].el, animatedChats[i].data, {
                   once: animatedChats[i].el.hasAttribute("data-wa-once"),
                   stopwatch: animatedChats[i].el.hasAttribute("data-wa-stopwatch"),
                   onEvent: animatedChats[i].el.hasAttribute("data-wa-stopwatch") ? heroChatEvent : null
@@ -663,6 +672,15 @@
       animatedChats.forEach(function (item) {
         waIo.observe(item.el);
       });
+      // Pause every looping phone while it is off screen.
+      var offIo = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          entry.target.__woOff = !entry.isIntersecting;
+        });
+      });
+      document.querySelectorAll("[data-wa-animate], .demo-phone .wa-window-screen").forEach(function (el) {
+        offIo.observe(el);
+      });
     } else {
       animatedChats.forEach(function (item) {
         renderAnimated(item.el, item.data, {
@@ -672,6 +690,125 @@
         });
       });
     }
+  }
+
+  /* Hero "try it" pills: replay one real conversation on the hero phone
+     at once. With reduced motion the thread is simply shown. */
+  var heroScreen = document.querySelector(".hero-phone .wa-window-screen");
+  var scenePills = document.querySelectorAll(".scene-pill");
+  var scenePause = document.querySelector("[data-scene-pause]");
+  if (heroScreen && scenePills.length) {
+    scenePills.forEach(function (pill) {
+      pill.addEventListener("click", function () {
+        var data = CHAT_DATA[pill.getAttribute("data-scene")];
+        if (!data) return;
+        scenePills.forEach(function (p) {
+          p.setAttribute("aria-pressed", p === pill ? "true" : "false");
+        });
+        if (heroScreen.__waHandle) heroScreen.__waHandle.stop();
+        heroScreen.__woPaused = false;
+        if (scenePause) scenePause.setAttribute("aria-pressed", "false");
+        if (reduceMotion) {
+          renderStatic(heroScreen, data);
+          return;
+        }
+        heroScreen.__waHandle = renderAnimated(heroScreen, data, { stopwatch: true, onEvent: heroChatEvent });
+      });
+    });
+    if (scenePause) {
+      scenePause.addEventListener("click", function () {
+        var paused = scenePause.getAttribute("aria-pressed") !== "true";
+        scenePause.setAttribute("aria-pressed", paused ? "true" : "false");
+        scenePause.setAttribute("aria-label", paused ? t("Play the conversation") : t("Pause the conversation"));
+        heroScreen.__woPaused = paused;
+      });
+    }
+  }
+
+  /* Also built in: the chips are small working demos. */
+  var ixPay = document.querySelector(".ix-pay");
+  if (ixPay) {
+    var payLabel = ixPay.textContent;
+    ixPay.addEventListener("click", function () {
+      var paid = ixPay.getAttribute("aria-pressed") !== "true";
+      ixPay.setAttribute("aria-pressed", paid ? "true" : "false");
+      ixPay.textContent = paid ? t("✓ Paid via UPI") : payLabel;
+      if (paid && window.gsap && !reduceMotion) {
+        gsap.fromTo(ixPay, { scale: 0.9 }, { scale: 1, duration: 0.5, ease: "back.out(2.4)", clearProps: "transform" });
+      }
+    });
+  }
+  var ixReact = document.querySelector(".ix-react");
+  if (ixReact) {
+    ixReact.addEventListener("click", function () {
+      burstReaction(ixReact, "👍");
+    });
+  }
+  document.querySelectorAll(".ix-quick").forEach(function (group) {
+    var btns = group.querySelectorAll("button");
+    btns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        btns.forEach(function (o) {
+          o.setAttribute("aria-pressed", o === b ? "true" : "false");
+        });
+      });
+    });
+  });
+
+  /* Front desk: "Take over" really takes over the hot chat. The agent
+     steps back and the row says you're live; tap again to hand back. */
+  var deskTake = document.querySelector(".bc-takeover");
+  if (deskTake) {
+    var takeLabel = deskTake.textContent;
+    deskTake.addEventListener("click", function () {
+      var live = deskTake.getAttribute("aria-pressed") !== "true";
+      var row = deskTake.closest(".bc-inbox-row");
+      var stageEl = row && row.querySelector(".bc-stage");
+      deskTake.setAttribute("aria-pressed", live ? "true" : "false");
+      deskTake.textContent = live ? t("Hand back") : takeLabel;
+      if (row) row.classList.toggle("is-live", live);
+      if (stageEl) {
+        if (!stageEl.hasAttribute("data-was")) stageEl.setAttribute("data-was", stageEl.textContent);
+        stageEl.textContent = live ? t("You're live") : stageEl.getAttribute("data-was");
+      }
+    });
+  }
+
+  /* Sections with a small looping detail get .is-live only while on
+     screen, so CSS loops never run unseen. */
+  if ("IntersectionObserver" in window) {
+    var liveIo = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        en.target.classList.toggle("is-live", en.isIntersecting);
+      });
+    });
+    document.querySelectorAll(".ix, .bcx").forEach(function (el) {
+      liveIo.observe(el);
+    });
+  }
+
+  /* Fine pointers: the hero phone leans up to 2.5° toward the cursor. One
+     rAF per frame at most; the CSS transition does the smoothing. */
+  var heroPhoneEl = document.querySelector(".hero-phone");
+  var heroSec = document.querySelector(".hero");
+  if (heroPhoneEl && heroSec && !reduceMotion && window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 901px)").matches) {
+    var tiltRaf = 0;
+    var tiltX = 0;
+    var tiltY = 0;
+    heroSec.addEventListener("pointermove", function (e) {
+      tiltX = e.clientX / window.innerWidth - 0.5;
+      tiltY = e.clientY / window.innerHeight - 0.5;
+      if (tiltRaf) return;
+      tiltRaf = requestAnimationFrame(function () {
+        tiltRaf = 0;
+        heroPhoneEl.style.setProperty("--tilt-y", (tiltX * 5).toFixed(2) + "deg");
+        heroPhoneEl.style.setProperty("--tilt-x", (-tiltY * 5).toFixed(2) + "deg");
+      });
+    }, { passive: true });
+    heroSec.addEventListener("pointerleave", function () {
+      heroPhoneEl.style.setProperty("--tilt-y", "0deg");
+      heroPhoneEl.style.setProperty("--tilt-x", "0deg");
+    });
   }
 
   /* Horizontal swipe on a touch screen: cb(+1) for a left swipe (next),
@@ -1044,12 +1181,12 @@
           }, 1500);
         }
       } else if (i === 2) {
-        gsap.fromTo(q(".bcx-days span"), { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.45, stagger: 0.04, delay: 0.1, ease: "expo.out", clearProps: "transform" });
+        gsap.fromTo(q(".bcx-days button"), { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.45, stagger: 0.04, delay: 0.1, ease: "expo.out", clearProps: "transform" });
         var day = p.querySelector(".bcx-days .is-on");
         if (day) gsap.fromTo(day, { scale: 0.86 }, { scale: 1, duration: 0.6, delay: 0.45, ease: "back.out(2)", clearProps: "transform" });
         gsap.fromTo(q(".bcx-time, .bcx-quiet"), { autoAlpha: 0, x: -10 }, { autoAlpha: 1, x: 0, duration: 0.5, stagger: 0.1, delay: 0.55, ease: "expo.out", clearProps: "transform" });
         var toggle = p.querySelector(".bcx-toggle");
-        if (toggle) {
+        if (toggle && toggle.getAttribute("aria-checked") === "true") {
           toggle.classList.remove("is-on");
           gsap.delayedCall(1.05, function () {
             toggle.classList.add("is-on");
@@ -1137,6 +1274,81 @@
         bSteps[to].click();
       });
     });
+    /* The window is a working control: pick an audience, a day, send now
+       or later, flip quiet hours. Touching any of it stops the tour. */
+    var bHold = function () {
+      bPicked = true;
+      bSchedule();
+    };
+    var bPress = function (group, btn) {
+      group.forEach(function (b) {
+        var on = b === btn;
+        b.classList.toggle("is-on", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    };
+    var bCountEl = bcxRoot.querySelector(".bcx-count [data-bcx-count]");
+    var bSources = Array.prototype.slice.call(bcxRoot.querySelectorAll("[data-bcx-aud]"));
+    bSources.forEach(function (b) {
+      b.addEventListener("click", function () {
+        bHold();
+        bPress(bSources, b);
+        if (!bCountEl) return;
+        bCountEl.setAttribute("data-bcx-count", b.getAttribute("data-bcx-aud"));
+        if (canAnimate) {
+          var from = Number(bCountEl.textContent.replace(/\D/g, "")) || 0;
+          var o = { v: from };
+          gsap.to(o, {
+            v: Number(b.getAttribute("data-bcx-aud")),
+            duration: 0.7,
+            ease: "expo.out",
+            overwrite: true,
+            onUpdate: function () {
+              bCountEl.textContent = Math.round(o.v).toLocaleString("en-IN");
+            }
+          });
+        } else {
+          bCountEl.textContent = Number(b.getAttribute("data-bcx-aud")).toLocaleString("en-IN");
+        }
+      });
+    });
+    var bTimeText = bcxRoot.querySelector(".bcx-time strong");
+    var bDayNames = { Thu: t("Thursday"), Fri: t("Friday"), Sat: t("Saturday"), Sun: t("Sunday"), Mon: t("Monday") };
+    var bDays = Array.prototype.slice.call(bcxRoot.querySelectorAll("[data-bcx-day]"));
+    var bWhen = Array.prototype.slice.call(bcxRoot.querySelectorAll("[data-bcx-when]"));
+    var bDay = "Sat";
+    var bTimeLabel = function () {
+      if (!bTimeText) return;
+      var now = bcxRoot.querySelector('[data-bcx-when="now"]').getAttribute("aria-pressed") === "true";
+      bTimeText.textContent = now ? t("Right now") : bDayNames[bDay] + ", 10:00 AM";
+    };
+    bDays.forEach(function (b) {
+      b.addEventListener("click", function () {
+        bHold();
+        bPress(bDays, b);
+        bDay = b.getAttribute("data-bcx-day");
+        bPress(bWhen, bcxRoot.querySelector('[data-bcx-when="later"]'));
+        bTimeLabel();
+      });
+    });
+    bWhen.forEach(function (b) {
+      b.addEventListener("click", function () {
+        bHold();
+        bPress(bWhen, b);
+        bcxRoot.querySelector(".bcx-days").classList.toggle("is-off", b.getAttribute("data-bcx-when") === "now");
+        bTimeLabel();
+      });
+    });
+    var bQuiet = bcxRoot.querySelector(".bcx-toggle");
+    if (bQuiet) {
+      bQuiet.addEventListener("click", function () {
+        bHold();
+        var on = bQuiet.getAttribute("aria-checked") !== "true";
+        bQuiet.setAttribute("aria-checked", on ? "true" : "false");
+        bQuiet.classList.toggle("is-on", on);
+      });
+    }
+
     bSteps.forEach(function (s, k) {
       s.tabIndex = k === 0 ? 0 : -1;
     });
@@ -1537,6 +1749,7 @@
       };
       var token = refs.token;
       token.textContent = name.charAt(0);
+      jxPathsSync();
       var tl = gsap.timeline({
         paused: !jx.visible,
         onComplete: function () {
@@ -1627,7 +1840,40 @@
       );
     };
 
+    /* "Replied | No reply": jump straight to either branch instead of
+       waiting for the loop to alternate. Run c takes column c. */
+    var jxPathsEl = document.querySelector(".jx-paths");
+    var jxPathsSync = function () {
+      if (!jxPathsEl) return;
+      var flow = JOURNEY_FLOWS[jx.key];
+      var c = flow.runs ? jx.run % flow.runs.length : 0;
+      Array.prototype.forEach.call(jxPathsEl.children, function (b, k) {
+        b.setAttribute("aria-pressed", k === c ? "true" : "false");
+      });
+    };
+    var jxPathsBuild = function (key) {
+      if (!jxPathsEl) return;
+      var flow = JOURNEY_FLOWS[key];
+      jxPathsEl.innerHTML = "";
+      jxPathsEl.hidden = !jxPlays || !flow.branch;
+      if (jxPathsEl.hidden) return;
+      flow.branch.labels.forEach(function (label, c) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "jx-path";
+        b.textContent = label;
+        b.addEventListener("click", function () {
+          if (!jx.refs || jx.key !== key) return;
+          jx.run = c;
+          jxPlay();
+        });
+        jxPathsEl.appendChild(b);
+      });
+      jxPathsSync();
+    };
+
     var jxShow = function (key) {
+      jxPathsBuild(key);
       jx.key = key;
       jx.run = 0;
       if (jx.tl) jx.tl.kill();
@@ -1743,6 +1989,9 @@
       var meta = v.mkt * PRX_META.mkt + v.util * PRX_META.util +
         Math.max(0, v.ai - PRX_META.freeService) * PRX_META.service;
 
+      // The meter: your estimate on a ₹0–₹10,000 scale, against the
+      // ₹1,500–₹4,999 band the copy below quotes.
+      prxCalc.style.setProperty("--prx-est", Math.min(1, total / 10000).toFixed(4));
       if (prxFollow) prxFollow(total, meta);
       else {
         prxTotalEl.textContent = prxNum.format(total);
@@ -1772,8 +2021,47 @@
       prxTierName = name;
     };
 
+    var prxPresets = Array.prototype.slice.call(prxCalc.querySelectorAll("[data-prx-preset]"));
+    var prxPressPreset = function (btn) {
+      prxPresets.forEach(function (b) {
+        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+      });
+    };
     prxInputs.forEach(function (input) {
-      input.addEventListener("input", prxRender);
+      input.addEventListener("input", function () {
+        prxPressPreset(null);
+        prxRender();
+      });
+    });
+    /* A preset moves all three sliders together, easing from where they
+       are; without GSAP or with reduced motion they jump. */
+    prxPresets.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var to = btn.getAttribute("data-prx-preset").split(",").map(Number);
+        prxPressPreset(btn);
+        if (window.gsap && !reduceMotion) {
+          var o = {};
+          prxInputs.forEach(function (input, k) {
+            o[k] = Number(input.value);
+          });
+          var target = { duration: 0.7, ease: "expo.out", overwrite: true };
+          to.forEach(function (v, k) {
+            target[k] = v;
+          });
+          target.onUpdate = function () {
+            prxInputs.forEach(function (input, k) {
+              input.value = Math.round(o[k]);
+            });
+            prxRender();
+          };
+          gsap.to(o, target);
+        } else {
+          prxInputs.forEach(function (input, k) {
+            input.value = to[k];
+          });
+          prxRender();
+        }
+      });
     });
     prxRender();
   }
@@ -1785,8 +2073,19 @@
 
   var hasGsap = typeof window.gsap !== "undefined" && typeof window.ScrollTrigger !== "undefined";
 
+  /* The motion system, mirrored from styles.css (:root --dur-*, --ease-out,
+     --stagger) so GSAP and CSS move to one rhythm. expo.out is the GSAP
+     twin of cubic-bezier(0.16, 1, 0.3, 1); power3.out sits near
+     cubic-bezier(0.22, 1, 0.36, 1). */
+  var MOTION = {
+    dur: { press: 0.12, hover: 0.22, state: 0.32, reveal: 0.65, hero: 1.1 },
+    ease: { out: "expo.out", soft: "power3.out", ui: "power2.out" },
+    stagger: 0.06
+  };
+
   if (hasGsap && !reduceMotion) {
     gsap.registerPlugin(ScrollTrigger);
+    gsap.defaults({ duration: MOTION.dur.reveal, ease: MOTION.ease.soft });
 
     /* -- shared reveal: fade up 24px and clear a slight blur. Blur only on
           desktop; filters are expensive on low-end phones. -- */
@@ -1848,8 +2147,12 @@
     /* Heading reveal on scroll: words are hidden up front, but lines are
        measured only when the heading arrives, by which time the web fonts
        have settled the wrapping. */
+    /* Headings rise out of a mask, line by line: each word slides up from
+       behind its own baseline (the clip moves with the word, so a matching
+       inset keeps the cut at the original line). Transform + clip-path only. */
+    var MASK_FROM = { yPercent: 100, clipPath: "inset(-30% -10% 100% -10%)", autoAlpha: 1 };
     var revealHeading = function (h, words) {
-      gsap.set(words, revealFrom());
+      gsap.set(words, MASK_FROM);
       ScrollTrigger.create({
         trigger: h,
         start: "top 88%",
@@ -1857,7 +2160,15 @@
         onEnter: function () {
           var lines = groupLines(words);
           lines.forEach(function (line, i) {
-            gsap.fromTo(line, revealFrom(), revealTo({ delay: i * 0.1 }));
+            gsap.fromTo(line, MASK_FROM, {
+              yPercent: 0,
+              clipPath: "inset(-30% -10% -30% -10%)",
+              duration: MOTION.dur.reveal + 0.1,
+              ease: MOTION.ease.out,
+              stagger: 0.035,
+              delay: i * 0.08,
+              clearProps: "clipPath,transform"
+            });
           });
           // The highlight (underline, mark, light sweep) plays once the
           // words have landed (styles.css, "highlights").
@@ -1956,10 +2267,7 @@
     [chipLang, chipTyping, chipOrder, chipClock].forEach(function (el) {
       chipSet(el, CHIP_HIDE);
     });
-    /* After the opening panel has lifted (styles.css, --intro-out; 0s when
-       the opening is skipped). */
-    var introOut = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--intro-out")) || 0;
-    chipTo(chipLang, CHIP_SHOW, "ui", introOut + 0.45);
+    chipTo(chipLang, CHIP_SHOW, "ui", 0.7);
 
     var chipStates = chipState ? chipState.getAttribute("data-states").split("|") : [];
     var chipTimers = [];
@@ -2187,6 +2495,7 @@
     if (hiwSteps.length) {
       var hiwFlow = document.querySelector(".hiw-flow");
       var buildHiw = function (st) {
+        hiwFlow.classList.add("is-armed");
         var tl = gsap.timeline({ scrollTrigger: st });
         tl.fromTo(
           ".hiw-line-draw",
@@ -2214,11 +2523,9 @@
 
       var hiwMm = gsap.matchMedia();
       hiwMm.add("(min-width: 901px)", function () {
-        hiwFlow.classList.add("is-pinned");
-        buildHiw({ trigger: ".hiw", start: "center center", end: "+=110%", pin: true, scrub: 0.8 });
-        return function () {
-          hiwFlow.classList.remove("is-pinned");
-        };
+        // No pin: three steps don't need the page held still. The line
+        // draws as the row crosses the middle of the screen.
+        buildHiw({ trigger: ".hiw-flow", start: "top 78%", end: "bottom 48%", scrub: 0.6 });
       });
       hiwMm.add("(max-width: 900px)", function () {
         buildHiw({ trigger: ".hiw-flow", start: "top 72%", end: "bottom 45%", scrub: 0.6 });
@@ -2251,8 +2558,9 @@
       /* The statement goes first: its words light from grey to full ink as
          you scroll (STATEMENT timeline units), then the capabilities take
          over. Opacity only, so the scrub stays on the compositor. */
-      var STATEMENT = 1.2;
+      var STATEMENT = 0.4;
       var scrubIdx = 0;
+      var showCountNum = document.querySelector(".show-count b");
       var titleWords = gsap.utils.toArray(".show-title .w");
       var showTl = gsap.timeline({
         scrollTrigger: {
@@ -2267,6 +2575,7 @@
             showItems.forEach(function (el, i) {
               el.classList.toggle("is-active", i === idx);
             });
+            if (showCountNum) showCountNum.textContent = (idx < 9 ? "0" : "") + (idx + 1);
             if (idx !== scrubIdx) {
               scrubIdx = idx;
               playVoice(showScreens[idx]);
@@ -2274,14 +2583,10 @@
           }
         }
       });
-      if (titleWords.length) {
-        showTl.fromTo(
-          titleWords,
-          { opacity: 0.16 },
-          { opacity: 1, duration: 0.35, ease: "none", stagger: (STATEMENT - 0.35) / Math.max(1, titleWords.length - 1) },
-          0
-        );
-      }
+      /* The statement is read whole: it rises in as the section arrives,
+         before the pin, instead of sitting greyed out while you scroll. */
+      var showTitleEl = document.querySelector(".show-title");
+      if (showTitleEl && titleWords.length) revealHeading(showTitleEl, titleWords);
 
       /* Old screen leaves before the new one lands so two threads never
          overlap mid-scrub; then that step's bubbles pop in one by one, so
@@ -2303,6 +2608,21 @@
       /* Padding so the last screen holds for a beat before unpinning. */
       showTl.to({}, { duration: 0.5 });
 
+      /* Click a capability to scroll straight to it. */
+      var jumpTo = function (e) {
+        var i = showItems.indexOf(e.currentTarget);
+        var st = showTl.scrollTrigger;
+        if (i < 0 || !st) return;
+        // Inverse of onUpdate's mapping: the time at which step i is active.
+        var time = STATEMENT + (i / Math.max(1, count - 1)) * (showTl.duration() - STATEMENT);
+        var y = st.start + (time / showTl.duration()) * (st.end - st.start);
+        if (lenis) lenis.scrollTo(y, { duration: 0.9 });
+        else window.scrollTo({ top: y, behavior: "smooth" });
+      };
+      showItems.forEach(function (el) {
+        el.addEventListener("click", jumpTo);
+      });
+
       /* The first screen isn't scrubbed — it plays as the section arrives. */
       gsap.from(bubblesOf(showScreens[0]), {
         autoAlpha: 0,
@@ -2316,6 +2636,9 @@
       });
 
       return function () {
+        showItems.forEach(function (el) {
+          el.removeEventListener("click", jumpTo);
+        });
         showScreens.forEach(function (el) {
           gsap.set(el, { clearProps: "all" });
         });
@@ -2675,6 +2998,32 @@
 
     /* -- nav tracks the section in view -- */
 
+    /* One soft pill slides between links (desktop bar only; the phone
+       sheet keeps its own layout). It moves with transform and only its
+       width changes, so a section change never relayouts the bar. */
+    var navList = document.getElementById("navLinks");
+    var navInk = null;
+    if (navList) {
+      navInk = document.createElement("li");
+      navInk.className = "nav-ink";
+      navInk.setAttribute("aria-hidden", "true");
+      navList.appendChild(navInk);
+    }
+    var moveInk = function () {
+      if (!navInk) return;
+      var cur = navList.querySelector("a.is-current");
+      if (!cur || window.innerWidth <= 1140) {
+        navInk.classList.remove("is-on");
+        return;
+      }
+      var lb = navList.getBoundingClientRect();
+      var b = cur.getBoundingClientRect();
+      navInk.style.width = b.width + 24 + "px";
+      navInk.style.transform = "translate(" + (b.left - lb.left - 12) + "px, -50%)";
+      navInk.classList.add("is-on");
+    };
+    window.addEventListener("resize", moveInk, { passive: true });
+
     gsap.utils.toArray(".nav-links a[href^='#']").forEach(function (link) {
       var target = document.querySelector(link.getAttribute("href"));
       if (!target) return;
@@ -2684,6 +3033,7 @@
         end: "bottom center",
         onToggle: function (self) {
           link.classList.toggle("is-current", self.isActive);
+          moveInk();
         }
       });
     });
@@ -2698,22 +3048,43 @@
           fully into view (brightness on desktop only), and the button's
           glow fades in once it arrives. It sits just above the page end, so
           both key off its bottom edge, which can always reach the bottom
-          of the screen. The bubbles stay still. -- */
+          of the screen. -- */
+
+    /* -- Journeys arrives as an inset rounded card and opens to full
+          width as it reaches the top. Desktop only; clip-path inset only,
+          so nothing reflows. -- */
+    gsap.matchMedia().add("(min-width: 901px)", function () {
+      var jxSec = document.querySelector(".jx");
+      if (!jxSec) return;
+      gsap.fromTo(
+        jxSec,
+        { clipPath: "inset(0% 4% 0% 4% round 40px)" },
+        { clipPath: "inset(0% 0% 0% 0% round 0px)", ease: "none", scrollTrigger: { trigger: jxSec, start: "top 95%", end: "top 25%", scrub: 0.6 } }
+      );
+    });
 
     var band = document.querySelector(".cta-band");
     if (band) {
+      // Scale only: the old brightness() filter repainted the whole band
+      // every scrolled frame.
       gsap.fromTo(
         band,
-        BLUR_OK ? { scale: 0.94, filter: "brightness(0.88)" } : { scale: 0.94 },
-        Object.assign(
-          {
-            scale: 1,
-            ease: "none",
-            scrollTrigger: { trigger: band, start: "top bottom", end: "bottom bottom", scrub: 0.8 }
-          },
-          BLUR_OK ? { filter: "brightness(1)" } : {}
-        )
+        { scale: 0.94 },
+        {
+          scale: 1,
+          ease: "none",
+          scrollTrigger: { trigger: band, start: "top bottom", end: "bottom bottom", scrub: 0.8 }
+        }
       );
+      // The snippets drift at their own depth, so the band reads as layered.
+      gsap.utils.toArray(".cta-bubble").forEach(function (b) {
+        var depth = parseFloat(b.getAttribute("data-depth")) || 1;
+        gsap.fromTo(
+          b,
+          { y: 40 * depth },
+          { y: -30 * depth, ease: "none", scrollTrigger: { trigger: band, start: "top bottom", end: "bottom top", scrub: true } }
+        );
+      });
       ScrollTrigger.create({
         trigger: band,
         start: "bottom bottom",

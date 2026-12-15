@@ -32,40 +32,72 @@
     }
   }
 
+  // Low-power devices and Data Saver get a short colour cross-fade instead
+  // of the full-screen radial reveal (which snapshots the whole page).
+  var conn = navigator.connection;
+  var lowPower = (conn && conn.saveData) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
+  var running = null; // the view transition in flight, if any
+  var washTimer = 0;
+
+  function wash(theme, x, y) {
+    // The room lights up (or dims) from the bulb: styles.css, "room-light".
+    root.classList.remove("room-light", "room-dark");
+    clearTimeout(washTimer);
+    if (reduceMq.matches) return;
+    root.style.setProperty("--bx", x + "px");
+    root.style.setProperty("--by", y + "px");
+    void root.offsetWidth; // restart the wash on quick repeat taps
+    root.classList.add(theme === "light" ? "room-light" : "room-dark");
+    washTimer = setTimeout(function () {
+      root.classList.remove("room-light", "room-dark");
+    }, 1200);
+  }
+
   function switchTo(theme, bulb) {
-    if (theme === current()) return;
-    if (!document.startViewTransition) {
-      root.classList.add("theme-fading");
-      paint(theme);
-      setTimeout(function () {
-        root.classList.remove("theme-fading");
-      }, 450);
-      return;
+    // A tap during a running switch finishes that one at once, so the page
+    // always ends on the last tap.
+    if (running) {
+      try {
+        running.skipTransition();
+      } catch (e) {}
+      running = null;
     }
-    // Reduced motion keeps the browser's default short cross-fade.
-    var reveal = bulb && !reduceMq.matches;
-    var x, y, r;
-    if (reveal) {
+    if (theme === current()) return;
+    var x = innerWidth - 40;
+    var y = 36;
+    if (bulb) {
       var box = bulb.getBoundingClientRect();
       x = box.left + box.width / 2;
       y = box.top + box.height / 2;
-      r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-      root.classList.add("vt-reveal");
     }
+    if (!document.startViewTransition || lowPower || !bulb || reduceMq.matches) {
+      if (!reduceMq.matches) {
+        root.classList.add("theme-fading");
+        setTimeout(function () {
+          root.classList.remove("theme-fading");
+        }, 320);
+      }
+      paint(theme);
+      if (bulb) wash(theme, x, y);
+      return;
+    }
+    var r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    root.classList.add("vt-reveal");
     var vt = document.startViewTransition(function () {
       paint(theme);
+      wash(theme, x, y);
     });
-    if (reveal) {
-      vt.ready.then(function () {
-        root.animate(
-          { clipPath: ["circle(0px at " + x + "px " + y + "px)", "circle(" + r + "px at " + x + "px " + y + "px)"] },
-          { duration: 700, easing: "cubic-bezier(0.16, 1, 0.3, 1)", pseudoElement: "::view-transition-new(root)" }
-        );
-      }).catch(function () {});
-      vt.finished.finally(function () {
-        root.classList.remove("vt-reveal");
-      });
-    }
+    running = vt;
+    vt.ready.then(function () {
+      root.animate(
+        { clipPath: ["circle(0px at " + x + "px " + y + "px)", "circle(" + r + "px at " + x + "px " + y + "px)"] },
+        { duration: 620, easing: "cubic-bezier(0.22, 1, 0.36, 1)", pseudoElement: "::view-transition-new(root)" }
+      );
+    }).catch(function () {});
+    vt.finished.finally(function () {
+      if (running === vt) running = null;
+      if (!running) root.classList.remove("vt-reveal");
+    });
   }
 
   paint(current());
@@ -77,11 +109,11 @@
     try {
       localStorage.setItem(KEY, next);
     } catch (err) {}
-    bulb.classList.remove("is-swinging");
-    void bulb.offsetWidth; // restart the swing on quick repeat taps
+    bulb.classList.remove("is-swinging", "is-lighting");
+    void bulb.offsetWidth; // restart the settle on quick repeat taps
     bulb.classList.add("is-swinging");
-    // Light on: one flash of the glow before it settles.
-    bulb.classList.toggle("is-lighting", next === "light");
+    // Light on: the filament draws in and the glow flashes once.
+    if (next === "light") bulb.classList.add("is-lighting");
     switchTo(next, bulb);
   });
 

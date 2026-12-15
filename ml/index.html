@@ -85,25 +85,13 @@
     document.documentElement.setAttribute("data-theme", t);
   })();
 </script>
-<link rel="stylesheet" href="/styles.css?v=7ae9666c" />
+<link rel="stylesheet" href="/styles.css?v=3b90bccc" />
 <!-- Lets the CSS start decorative hero pieces (chips, phone scale) in
      their pre-animation state so nothing flashes before deferred JS runs. -->
 <!-- i18n:redirect -->
 <!-- /i18n:redirect -->
 <script>
   document.documentElement.className += " js";
-  /* The opening plays on new visits and reloads. Coming back from another
-     page of this site (the blog), the page transition already carries the
-     moment, so it is skipped. */
-  (function () {
-    try {
-      var nav = performance.getEntriesByType("navigation")[0];
-      var fromHere = document.referrer && new URL(document.referrer).origin === location.origin;
-      if (fromHere && (!nav || nav.type !== "reload")) {
-        document.documentElement.className += " no-intro";
-      }
-    } catch (e) {}
-  })();
 </script>
 <script type="application/ld+json">
 {
@@ -384,22 +372,9 @@
 </script>
 <!-- First-party analytics + Google Tag Manager (configure in /wo-track.js). -->
 <script src="/wo-track.js?v=df81fcf1" defer></script>
-<script src="/site.js?v=f659f5be" defer></script>
+<script src="/site.js?v=8806baac" defer></script>
 </head>
 <body>
-<!-- Opening: a green panel with the logo, which lifts away like a curtain.
-     Pure CSS (styles.css, "opening"), so it plays from the first frame on
-     every visit without waiting for scripts; it never blocks taps or
-     scrolling and is skipped under reduced motion. -->
-<div class="intro" aria-hidden="true">
-  <span class="intro-mark">
-    <svg viewBox="0 0 24 24" fill="none">
-      <path d="M4 18V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-5 4Z" fill="#fff"/>
-      <g class="intro-eyes" fill="#267a4c"><circle cx="9.5" cy="10.5" r="1.3"/><circle cx="14.5" cy="10.5" r="1.3"/></g>
-    </svg>
-  </span>
-  <span class="intro-word" translate="no">Wo<span>gent</span></span>
-</div>
 <a href="#overview" class="skip-link">നേരിട്ട് ഉള്ളടക്കത്തിലേക്ക് പോകുക</a>
 
 <nav class="nav">
@@ -458,8 +433,8 @@
            step by /site.js. -->
       <button type="button" class="theme-bulb" data-theme-toggle aria-pressed="false" aria-label="ഡാർക്ക് തീം">
         <svg viewBox="0 0 32 32" aria-hidden="true">
-          <g class="bulb-rays"><line x1="6.8" y1="12.5" x2="4.4" y2="12.5" style="--i:0"/><line x1="9.5" y1="6" x2="7.8" y2="4.3" style="--i:1"/><line x1="16" y1="3.3" x2="16" y2="0.9" style="--i:2"/><line x1="22.5" y1="6" x2="24.2" y2="4.3" style="--i:3"/><line x1="25.2" y1="12.5" x2="27.6" y2="12.5" style="--i:4"/></g>
-          <g class="bulb-body"><path class="bulb-glass" d="M16 6a6.5 6.5 0 0 0-3.9 11.7c.6.5 1 1.2 1 2v1.1h5.8v-1.1c0-.8.4-1.5 1-2A6.5 6.5 0 0 0 16 6Z"/><path class="bulb-filament" d="M14.2 16.6 15 14l1 1.4 1-1.4.8 2.6"/><path class="bulb-base" d="M13.4 23.3h5.2M14 25.6h4M15.2 27.8h1.6"/></g>
+          <g class="bulb-rays"><line x1="7" y1="11.3" x2="4.8" y2="11.3" style="--i:0"/><line x1="8.2" y1="6.8" x2="6.3" y2="5.7" style="--i:1"/><line x1="11.5" y1="3.5" x2="10.4" y2="1.6" style="--i:2"/><line x1="16" y1="2.3" x2="16" y2="0.1" style="--i:3"/><line x1="20.5" y1="3.5" x2="21.6" y2="1.6" style="--i:4"/><line x1="23.8" y1="6.8" x2="25.7" y2="5.7" style="--i:5"/><line x1="25" y1="11.3" x2="27.2" y2="11.3" style="--i:6"/></g>
+          <g class="bulb-body"><path class="bulb-glass" d="M16 4.2c-4 0-7.2 3.2-7.2 7.1 0 2.4 1.1 4.2 2.6 5.6.9.9 1.4 1.8 1.5 3v1.1h6.2v-1.1c.1-1.2.6-2.1 1.5-3 1.5-1.4 2.6-3.2 2.6-5.6 0-3.9-3.2-7.1-7.2-7.1Z"/><path class="bulb-shine" d="M11.4 10a4.9 4.9 0 0 1 2.9-3.1"/><path class="bulb-wires" d="M14.3 20.9v-3.4M17.7 20.9v-3.4"/><path class="bulb-filament" pathLength="1" d="M14.3 17.5c0-1.6.5-2.6.9-2.1s.4 1 .8.2.6-1.2.9-.2.4.9.8.1.3.6.3 2"/><path class="bulb-base" d="M12.9 22.4h6.2M13.3 24.5h5.4M14 26.6h4M15.1 28.5h1.8"/></g>
         </svg>
       </button>
       <a href="https://web.wogent.in/login" class="btn btn-ghost btn-sm nav-login">
@@ -499,26 +474,35 @@
       </ul>
     </div>
 
-    <div class="hero-stage" aria-hidden="true">
-      <div class="wa-window hero-phone">
+    <div class="hero-stage">
+      <div class="wa-window hero-phone" aria-hidden="true">
         <div class="wa-window-notch"></div>
         <div class="wa-window-screen" data-wa-chat="retail" data-wa-animate data-wa-stopwatch></div>
       </div>
-      <div class="hero-chip chip-lang">
+      <div class="hero-chip chip-lang" aria-hidden="true">
         <span class="chip-flags" translate="no"><span>अ</span><span>ગ</span><span>A</span></span>
         <span>ഉപഭോക്താവിന്റെ ഭാഷയിൽ മറുപടി</span>
       </div>
-      <div class="hero-chip chip-typing">
+      <div class="hero-chip chip-typing" aria-hidden="true">
         <span class="chip-dots"><span></span><span></span><span></span></span>
         <span class="chip-state" data-states="വായിക്കുന്നു…|ചിന്തിക്കുന്നു…|എഴുതുന്നു…">വായിക്കുന്നു…</span>
       </div>
-      <div class="hero-chip chip-order">
+      <div class="hero-chip chip-order" aria-hidden="true">
         <span class="chip-check">✓</span>
         <span>ഓർഡർ #GE1042 സ്ഥിരീകരിച്ചു</span>
       </div>
-      <div class="hero-chip chip-clock">
+      <div class="hero-chip chip-clock" aria-hidden="true">
         <span class="chip-time" translate="no">10:40 PM</span>
         <span>നിമിഷങ്ങൾക്കുള്ളിൽ മറുപടി</span>
+      </div>
+      <!-- Try it: each pill replays one real conversation on the phone. -->
+      <div class="hero-scenes" role="group" aria-label="ഒരു സംഭാഷണം പരീക്ഷിക്കൂ">
+        <button type="button" class="scene-pill" data-scene="retail" aria-pressed="true">ഗുജറാത്തിയിൽ വില</button>
+        <button type="button" class="scene-pill" data-scene="voice" aria-pressed="false">വോയ്സ് നോട്ട്</button>
+        <button type="button" class="scene-pill" data-scene="orderstatus" aria-pressed="false">ഓർഡർ നില</button>
+        <button type="button" class="scene-pause" data-scene-pause aria-pressed="false" aria-label="സംഭാഷണം നിർത്തുക">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M5 3.5v9M11 3.5v9"/><path class="i-play" d="M5 3.2v9.6L12.6 8Z"/></svg>
+        </button>
       </div>
     </div>
   </div>
@@ -618,6 +602,7 @@
           <button type="button" role="tab" class="show-tab" data-show="6" aria-selected="false">ഓർമ്മ</button>
           <button type="button" role="tab" class="show-tab" data-show="7" aria-selected="false">ടീമിന് കൈമാറൽ</button>
         </div>
+        <p class="show-count" aria-hidden="true"><b>01</b> / 08</p>
         <ol class="show-list">
           <li class="show-item is-active" data-show="0">
             <h3>ഉപഭോക്താവ് പകുതി ഗുജറാത്തിയിൽ കുഴഞ്ഞ ചോദ്യം എഴുതുന്നു</h3>
@@ -732,7 +717,7 @@
 
       <div class="bcx-window" aria-live="off">
         <div class="bcx-window-bar" aria-hidden="true">
-          <span class="bcx-dots"><i></i><i></i><i></i></span>
+          <span class="bcx-live"><i aria-hidden="true"></i><span translate="no">CAMPAIGN</span></span>
           <span class="bcx-window-title">ദീപാവലി ഓഫർ</span>
           <span class="bcx-status" data-bcx-status>ഡ്രാഫ്റ്റ്</span>
         </div>
@@ -740,17 +725,17 @@
           <!-- 1. audience -->
           <div class="bcx-panel is-active" role="tabpanel" id="bcx-panel-0" aria-labelledby="bcx-tab-0" data-bcx-panel="0">
             <p class="bcx-q">ആർക്ക് അയയ്ക്കണം?</p>
-            <div class="bcx-sources" aria-hidden="true">
-              <span class="bcx-source"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Upload a list</span>
-              <span class="bcx-source is-on"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2A4.5 4.5 0 0 1 21 18.5"/></svg>Saved group</span>
-              <span class="bcx-source"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Tags</span>
+            <div class="bcx-sources" role="group" aria-label="ആർക്ക് ലഭിക്കും">
+              <button type="button" class="bcx-source" aria-pressed="false" data-bcx-aud="860"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Upload a list</button>
+              <button type="button" class="bcx-source is-on" aria-pressed="true" data-bcx-aud="1240"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2A4.5 4.5 0 0 1 21 18.5"/></svg>Saved group</button>
+              <button type="button" class="bcx-source" aria-pressed="false" data-bcx-aud="2115"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Tags</button>
             </div>
             <div class="bcx-rules" aria-hidden="true">
               <span class="bcx-rule">ഫാനോ ലൈറ്റോ വാങ്ങിയവർ</span>
               <span class="bcx-rule-join">കൂടാതെ</span>
               <span class="bcx-rule">കഴിഞ്ഞ 6 മാസത്തിൽ മെസേജ് അയച്ചവർ</span>
             </div>
-            <div class="bcx-count" aria-hidden="true">
+            <div class="bcx-count" aria-live="polite">
               <strong data-bcx-count="1240">1,240</strong>
               <span>പേർക്ക് ലഭിക്കും</span>
             </div>
@@ -774,26 +759,26 @@
           <!-- 3. schedule -->
           <div class="bcx-panel" role="tabpanel" id="bcx-panel-2" aria-labelledby="bcx-tab-2" data-bcx-panel="2">
             <p class="bcx-q">എപ്പോൾ അയയ്ക്കണം?</p>
-            <div class="bcx-when" aria-hidden="true">
-              <span>ഇപ്പോൾ അയയ്ക്കൂ</span>
-              <span class="is-on">ഷെഡ്യൂൾ ചെയ്യൂ</span>
+            <div class="bcx-when" role="group" aria-label="എപ്പോൾ പോകും">
+              <button type="button" aria-pressed="false" data-bcx-when="now">ഇപ്പോൾ അയയ്ക്കൂ</button>
+              <button type="button" class="is-on" aria-pressed="true" data-bcx-when="later">ഷെഡ്യൂൾ ചെയ്യൂ</button>
             </div>
-            <div class="bcx-days" aria-hidden="true">
-              <span><small>വ്യാഴം</small>23</span>
-              <span><small>വെള്ളി</small>24</span>
-              <span class="is-on"><small>ശനി</small>25</span>
-              <span><small>ഞായർ</small>26</span>
-              <span><small>തിങ്കൾ</small>27</span>
+            <div class="bcx-days" role="group" aria-label="ദിവസം">
+              <button type="button" aria-pressed="false" data-bcx-day="Thu"><small>വ്യാഴം</small>23</button>
+              <button type="button" aria-pressed="false" data-bcx-day="Fri"><small>വെള്ളി</small>24</button>
+              <button type="button" class="is-on" aria-pressed="true" data-bcx-day="Sat"><small>ശനി</small>25</button>
+              <button type="button" aria-pressed="false" data-bcx-day="Sun"><small>ഞായർ</small>26</button>
+              <button type="button" aria-pressed="false" data-bcx-day="Mon"><small>തിങ്കൾ</small>27</button>
             </div>
-            <div class="bcx-time" aria-hidden="true">
+            <div class="bcx-time" aria-live="polite">
               <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
               <strong>ശനിയാഴ്ച, രാവിലെ 10:00</strong>
               <span>ഇന്ത്യൻ സമയം</span>
             </div>
-            <div class="bcx-quiet" aria-hidden="true">
+            <div class="bcx-quiet">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
-              <span><strong>നിശബ്ദ സമയം</strong> രാത്രി 9 മുതൽ രാവിലെ 9 വരെ</span>
-              <span class="bcx-toggle is-on"><i></i></span>
+              <span id="bcxQuietLabel"><strong>നിശബ്ദ സമയം</strong> രാത്രി 9 മുതൽ രാവിലെ 9 വരെ</span>
+              <button type="button" class="bcx-toggle is-on" role="switch" aria-checked="true" aria-labelledby="bcxQuietLabel"><i></i></button>
             </div>
           </div>
 
@@ -872,6 +857,7 @@
             <li class="jx-node" data-kind="reply"><span class="jx-ico"></span><span class="jx-text"><strong>മറുപടിക്കായി കാത്തിരിക്കൂ</strong><small>പരമാവധി 1 ദിവസം</small></span></li>
           </ol>
         </div>
+        <div class="jx-paths" role="group" aria-label="ഒരു വഴി കാണിക്കുക" hidden></div>
         <p class="jx-caption" id="journeyCaption" aria-hidden="true">മുകളിൽ ഒരു ജേർണി തിരഞ്ഞെടുത്ത്, ഒരു ഉപഭോക്താവ് അതിലൂടെ എങ്ങനെ നീങ്ങുന്നുവെന്ന് കാണൂ.</p>
       </div>
 
@@ -933,22 +919,22 @@
       </article>
 
       <article class="desk-card" data-desk="inbox">
-        <div class="desk-visual" aria-hidden="true">
+        <div class="desk-visual">
           <div class="bc-inbox">
             <div class="bc-inbox-row">
               <span class="bc-avatar" translate="no">MP</span>
-              <span class="bc-inbox-text"><strong translate="no">Mehul Patel</strong><span>Same order repeat karu?</span></span>
+              <span class="bc-inbox-text"><strong translate="no">Mehul Patel</strong><span translate="no">Same order repeat karu?</span></span>
               <span class="bc-stage bc-stage-closed">അവസാനിച്ചു</span>
             </div>
             <div class="bc-inbox-row" data-hot>
               <span class="bc-avatar" translate="no">PS</span>
-              <span class="bc-inbox-text"><strong translate="no">Priya Shah</strong><span>Can you do ₹2,000 for both?</span></span>
+              <span class="bc-inbox-text"><strong translate="no">Priya Shah</strong><span translate="no">Can you do ₹2,000 for both?</span></span>
               <span class="bc-stage bc-stage-hot">വിലപേശൽ നടക്കുന്നു</span>
-              <span class="bc-takeover">ചാറ്റ് ഏറ്റെടുക്കൂ</span>
+              <button type="button" class="bc-takeover" aria-pressed="false">ചാറ്റ് ഏറ്റെടുക്കൂ</button>
             </div>
             <div class="bc-inbox-row">
               <span class="bc-avatar" translate="no">RK</span>
-              <span class="bc-inbox-text"><strong translate="no">Rahul K</strong><span>Geyser 15L ni price su che?</span></span>
+              <span class="bc-inbox-text"><strong translate="no">Rahul K</strong><span translate="no">Geyser 15L ni price su che?</span></span>
               <span class="bc-stage bc-stage-new">പുതിയ അന്വേഷണം</span>
             </div>
           </div>
@@ -982,7 +968,7 @@
       <p>നിങ്ങളുടെ സ്റ്റോർ, നിങ്ങളുടെ പേയ്മെന്റുകൾ, നിങ്ങളുടെ ഉപഭോക്തൃ പട്ടിക, എല്ലാം അതേ WhatsApp ചാറ്റിനുള്ളിൽ പ്രവർത്തിക്കുന്നു.</p>
     </div>
     <ul class="ix-grid">
-      <li class="ix-card">
+      <li class="ix-card ix-wide">
         <span class="ix-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 11a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/></svg></span>
         <h3>നിങ്ങളുടെ Shopify സ്റ്റോർ, ചാറ്റിനുള്ളിൽ</h3>
         <p>ഇത് നിങ്ങളുടെ ഉൽപ്പന്നങ്ങൾ തിരയുന്നു, ഓർഡർ എവിടെയെന്ന് പറയുന്നു, ചെക്ക്ഔട്ട് ലിങ്ക് അയയ്ക്കുന്നു, നേരിട്ട് നിങ്ങളുടെ ലൈവ് സ്റ്റോറിൽ നിന്ന്.</p>
@@ -992,25 +978,25 @@
         <span class="ix-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2L20 7H7"/><circle cx="9.5" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg></span>
         <h3>ഉപേക്ഷിച്ച കാർട്ടിന് ഓർമ്മപ്പെടുത്തൽ പോകുന്നു</h3>
         <p>പൂർത്തിയാകാത്ത ചെക്ക്ഔട്ട്, അല്ലെങ്കിൽ ഓർഡർ ചെയ്തു, അയച്ചു അല്ലെങ്കിൽ എത്തിച്ചു. ഇവയിൽ ഓരോന്നിനും തനിയെ ഒരു ജേർണി തുടങ്ങാം.</p>
-        <span class="ix-chip" aria-hidden="true">കാർട്ട് ഓർമ്മപ്പെടുത്തൽ, 1 മണിക്കൂർ കഴിഞ്ഞ്</span>
-      </li>
-      <li class="ix-card">
-        <span class="ix-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10.5h18M7 15h4"/></svg></span>
-        <h3>പേയ്മെന്റ് ലിങ്കുകൾ, ഏജന്റ് തന്നെ അയയ്ക്കുന്നു</h3>
-        <p>ഉപഭോക്താവ് പണമടയ്ക്കാൻ തയ്യാറാകുമ്പോൾ, ഏജന്റ് ചാറ്റിൽ Razorpay പേയ്മെന്റ് ലിങ്ക് അയയ്ക്കുന്നു. ആരും ബാങ്ക് വിവരങ്ങൾ ടൈപ്പ് ചെയ്യേണ്ടതില്ല.</p>
-        <span class="ix-chip" aria-hidden="true">₹1,290 അടയ്ക്കൂ</span>
+        <span class="ix-chip" aria-hidden="true"><svg class="ix-clock" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.2"/><path class="ix-clock-hand" d="M8 8V4.6"/><path d="M8 8h2.4"/></svg>Cart reminder, 1 hour later</span>
       </li>
       <li class="ix-card">
         <span class="ix-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 18V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-5 4Z"/><path d="M9 9v3M12.5 9v3"/></svg></span>
         <h3>ഇത് മനുഷ്യരെപ്പോലെ മറുപടി നൽകുന്നു</h3>
         <p>ഇത് തംബ്സ്-അപ്പ് നൽകി റിയാക്ട് ചെയ്യുന്നു, മറുപടി നൽകുന്ന മെസേജ് ഉദ്ധരിക്കുന്നു, അതിനാൽ തിരക്കുള്ള ചാറ്റും എളുപ്പത്തിൽ മനസ്സിലാകും.</p>
-        <span class="ix-chip" aria-hidden="true">👍 നിങ്ങളുടെ മെസേജിന് റിയാക്ട് ചെയ്തു</span>
+        <button type="button" class="ix-chip ix-react">👍 നിങ്ങളുടെ മെസേജിന് റിയാക്ട് ചെയ്തു</button>
+      </li>
+      <li class="ix-card ix-wide">
+        <span class="ix-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10.5h18M7 15h4"/></svg></span>
+        <h3>പേയ്മെന്റ് ലിങ്കുകൾ, ഏജന്റ് തന്നെ അയയ്ക്കുന്നു</h3>
+        <p>ഉപഭോക്താവ് പണമടയ്ക്കാൻ തയ്യാറാകുമ്പോൾ, ഏജന്റ് ചാറ്റിൽ Razorpay പേയ്മെന്റ് ലിങ്ക് അയയ്ക്കുന്നു. ആരും ബാങ്ക് വിവരങ്ങൾ ടൈപ്പ് ചെയ്യേണ്ടതില്ല.</p>
+        <button type="button" class="ix-chip ix-pay" aria-pressed="false">₹1,290 അടയ്ക്കൂ</button>
       </li>
       <li class="ix-card">
         <span class="ix-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="6" rx="2"/><rect x="4" y="14" width="16" height="6" rx="2"/><path d="M9 7h6M9 17h6"/></svg></span>
         <h3>ബട്ടണുകൾ, ആരും ടൈപ്പ് ചെയ്യേണ്ടതില്ല</h3>
         <p>ഉപഭോക്താക്കൾ അതെ, ഇല്ല അല്ലെങ്കിൽ വിളിക്കൂ പോലുള്ള ബട്ടണിൽ ടാപ്പ് ചെയ്യുന്നു. അവരുടെ ഉത്തരം കോൺടാക്റ്റിൽ സേവ് ആകുകയും അടുത്ത ഘട്ടം തീരുമാനിക്കുകയും ചെയ്യുന്നു.</p>
-        <span class="ix-chip" aria-hidden="true">അതെ · ഇല്ല · വിളിക്കൂ</span>
+        <span class="ix-quick" role="group" aria-label="ക്വിക്ക് റിപ്ലൈ ബട്ടണുകൾ"><button type="button" class="ix-chip" aria-pressed="false">അതെ</button><button type="button" class="ix-chip" aria-pressed="false">ഇല്ല</button><button type="button" class="ix-chip" aria-pressed="false">വിളിക്കൂ</button></span>
       </li>
       <li class="ix-card">
         <span class="ix-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19h14"/></svg></span>
@@ -1080,6 +1066,11 @@
 
       <div class="prx-calc" data-prx-calc data-prx-reveal>
         <h3 class="prx-calc-title">നിങ്ങളുടെ മാസച്ചെലവ് എത്രയാകും?</h3>
+        <div class="prx-presets" role="group" aria-label="നിങ്ങളെപ്പോലുള്ള ബിസിനസിൽ നിന്ന് തുടങ്ങൂ">
+          <button type="button" class="prx-preset" aria-pressed="false" data-prx-preset="800,500,100">പ്രാദേശിക കട</button>
+          <button type="button" class="prx-preset" aria-pressed="false" data-prx-preset="1500,300,1200">ക്ലിനിക്ക്</button>
+          <button type="button" class="prx-preset" aria-pressed="false" data-prx-preset="4000,5000,2000">D2C ബ്രാൻഡ്</button>
+        </div>
 
         <div class="prx-field">
           <label for="prxAi">AI replies a month <output id="prxAiOut" for="prxAi">1,500</output></label>
@@ -1101,6 +1092,10 @@
           <span class="prx-tier" data-prx-tier hidden></span>
         </div>
 
+        <div class="prx-meter" aria-hidden="true">
+          <div class="prx-meter-track"><span class="prx-meter-band"></span><span class="prx-meter-you"></span></div>
+          <div class="prx-meter-key"><span class="prx-key-you">നിങ്ങളുടെ കണക്ക്</span><span class="prx-key-band">സാധാരണ പ്ലാറ്റ്‌ഫോം ഫീസ്</span></div>
+        </div>
         <p class="prx-compare">സാധാരണ WhatsApp പ്ലാറ്റ്ഫോമുകൾ ഒരു മെസേജ് പോലും അയയ്ക്കുന്നതിന് മുമ്പ് മാസം ₹1,500 മുതൽ ₹4,999 വരെ ഈടാക്കുന്നു.</p>
 
         <div class="prx-actions">
@@ -1195,11 +1190,11 @@
   <div class="container">
     <div class="cta-band">
       <div class="cta-bubbles" aria-hidden="true">
-        <span class="cta-bubble cta-bubble-in"></span>
-        <span class="cta-bubble cta-bubble-out"></span>
-        <span class="cta-bubble cta-bubble-in"></span>
-        <span class="cta-bubble cta-bubble-out"></span>
-        <span class="cta-bubble cta-bubble-in"></span>
+        <span translate="no" class="cta-bubble cta-bubble-in" data-depth="0.6">हाँ, भेज दो</span>
+        <span translate="no" class="cta-bubble cta-bubble-out" data-depth="1">✓✓ Order confirmed</span>
+        <span translate="no" class="cta-bubble cta-bubble-in" data-depth="0.8">👍</span>
+        <span translate="no" class="cta-bubble cta-bubble-out" data-depth="0.5">Pay ₹1,290</span>
+        <span translate="no" class="cta-bubble cta-bubble-in" data-depth="1.2">4 PM booked</span>
       </div>
       <h2 data-split><em class="hl-grad">നിങ്ങളുടെ WhatsApp സപ്പോർട്ടും വിൽപ്പനയും ഓട്ടോപൈലറ്റിലാക്കൂ.</em></h2>
       <p>യഥാർത്ഥ സംഭാഷണത്തിൽ ഇത് പ്രവർത്തിക്കുന്നത് ഞങ്ങൾ കാണിച്ചുതരാം, നിങ്ങളുടെ ഉപഭോക്താക്കളുടെ ഭാഷയിൽ.</p>
@@ -1417,14 +1412,14 @@
      order (async = false keeps execution order) and served from this site,
      byte-identical to the CDN builds with the same SRI hashes. Everything
      they animate already reads correctly without them. -->
-<script>window.WO_I18N = {"🧠 Understood: needs cooling by tomorrow, no AC installed, wants something quick": "🧠 മനസ്സിലായി: നാളേക്കകം തണുപ്പ് വേണം, AC ഘടിപ്പിച്ചിട്ടില്ല, വേഗത്തിൽ നടക്കുന്നത് വേണം", "📄 Havells-catalog-2026.pdf · page 40": "📄 Havells-catalog-2026.pdf · പേജ് 40", "🔗 Checked order #GE1042 in your order system": "🔗 നിങ്ങളുടെ ഓർഡർ സിസ്റ്റത്തിൽ ഓർഡർ #GE1042 പരിശോധിച്ചു", "🎙 Heard: 1.5 ton AC, budget ₹35,000, needs it before Sunday": "🎙 കേട്ടത്: 1.5 ടൺ AC, ബജറ്റ് ₹35,000, ഞായറിന് മുമ്പ് വേണം", "Returning customer, last order 6 weeks ago": "പഴയ ഉപഭോക്താവ്, അവസാന ഓർഡർ 6 ആഴ്ച മുമ്പ്", "🔔 Transferred to Ravi (Store Manager)": "🔔 രവിക്ക് (സ്റ്റോർ മാനേജർ) കൈമാറി", "📣 Sent to your customer list · approved template": "📣 നിങ്ങളുടെ ഉപഭോക്തൃ പട്ടികയ്ക്ക് അയച്ചു · അംഗീകരിച്ച ടെംപ്ലേറ്റ്", "⚡ Next day, no reply · journey: Quiet enquiry": "⚡ അടുത്ത ദിവസം, മറുപടിയില്ല · ജേർണി: നിശബ്ദമായ അന്വേഷണം", "Photo of a 16A modular switch": "16A മോഡുലാർ സ്വിച്ചിന്റെ ഫോട്ടോ", "Payment successful · ₹190": "പേയ്മെന്റ് വിജയിച്ചു · ₹190", "Keyword offer journey": "കീവേഡ് ഓഫർ ജേർണി", "Someone sends OFFER, gets the offer, and either replies to your AI or gets one reminder a day later.": "ആരോ OFFER അയയ്ക്കുന്നു, ഓഫർ ലഭിക്കുന്നു, പിന്നെ നിങ്ങളുടെ AI-ക്ക് മറുപടി നൽകുന്നു അല്ലെങ്കിൽ ഒരു ദിവസം കഴിഞ്ഞ് ഒരു ഓർമ്മപ്പെടുത്തൽ ലഭിക്കുന്നു.", "Someone sends \"OFFER\"": "ആരോ \"OFFER\" അയയ്ക്കുന്നു", "Starts the journey": "ജേർണി തുടങ്ങുന്നു", "Send the offer": "ഓഫർ അയയ്ക്കൂ", "Approved message, with their name": "അംഗീകരിച്ച മെസേജ്, അവരുടെ പേരോടെ", "Wait for a reply": "മറുപടിക്കായി കാത്തിരിക്കൂ", "Up to 1 day": "പരമാവധി 1 ദിവസം", "Replied": "മറുപടി വന്നവ", "No reply": "മറുപടിയില്ല", "Hand to your AI": "നിങ്ങളുടെ AI-ക്ക് കൈമാറൂ", "It answers and takes the order": "അത് മറുപടി നൽകി ഓർഡർ എടുക്കുന്നു", "Goal reached": "ലക്ഷ്യം നേടി", "They ordered": "അവർ ഓർഡർ ചെയ്തു", "Send a reminder": "ഓർമ്മപ്പെടുത്തൽ അയയ്ക്കൂ", "\"Offer ends Sunday\"": "\"ഓഫർ ഞായറാഴ്ച അവസാനിക്കും\"", "Finished": "പൂർത്തിയായി", "Nothing more is sent": "ഇനി ഒന്നും അയയ്ക്കില്ല", "{n} sends \"OFFER\" at 9:12 PM.": "{n} രാത്രി 9:12-ന് \"OFFER\" അയയ്ക്കുന്നു.", "The offer goes out straight away, with {n}'s name in it.": "ഓഫർ ഉടൻ പോകുന്നു, അതിൽ {n} എന്ന പേരുണ്ടാകും.", "✓✓ Read": "✓✓ വായിച്ചു", "Now it waits up to a day for a reply.": "ഇനി ഇത് മറുപടിക്കായി ഒരു ദിവസം വരെ കാത്തിരിക്കും.", "2 fans, COD?": "2 ഫാൻ, COD?", "{n} replied, so your AI picks up the chat and answers.": "{n} മറുപടി നൽകി, അതിനാൽ നിങ്ങളുടെ AI ചാറ്റ് ഏറ്റെടുത്ത് മറുപടി നൽകുന്നു.", "Order placed. Goal reached, and the journey ends here.": "ഓർഡർ ചെയ്തു. ലക്ഷ്യം നേടി, ജേർണി ഇവിടെ അവസാനിക്കുന്നു.", "{n} sends \"OFFER\" at 7:40 AM.": "{n} രാവിലെ 7:40-ന് \"OFFER\" അയയ്ക്കുന്നു.", "✓✓ Delivered": "✓✓ എത്തിച്ചു", "A day with no reply, so one friendly reminder goes out.": "ഒരു ദിവസം മറുപടിയില്ല, അതിനാൽ സൗഹൃദപരമായ ഒരു ഓർമ്മപ്പെടുത്തൽ പോകുന്നു.", "Finished. {n} gets nothing more from this journey.": "പൂർത്തിയായി. {n} എന്നയാൾക്ക് ഈ ജേർണിയിൽ നിന്ന് ഇനി ഒന്നും ലഭിക്കില്ല.", "Welcome series journey": "സ്വാഗത പരമ്പര ജേർണി", "A new customer gets a welcome, and a day later either a thank-you tag or a first-order offer.": "പുതിയ ഉപഭോക്താവിന് സ്വാഗത സന്ദേശം ലഭിക്കുന്നു, ഒരു ദിവസം കഴിഞ്ഞ് ഉപഭോക്തൃ ടാഗ് അല്ലെങ്കിൽ ആദ്യ ഓർഡർ ഓഫർ.", "First message to you": "നിങ്ങൾക്കുള്ള ആദ്യ മെസേജ്", "A new customer says hi": "പുതിയ ഉപഭോക്താവ് നമസ്കാരം പറയുന്നു", "Send a welcome": "സ്വാഗത സന്ദേശം അയയ്ക്കൂ", "Hours, address and catalog": "സമയം, വിലാസം, കാറ്റലോഗ്", "Wait 1 day": "1 ദിവസം കാത്തിരിക്കൂ", "Gives them time to browse": "അവർക്ക് നോക്കാൻ സമയം നൽകുന്നു", "Did they order?": "അവർ ഓർഡർ ചെയ്തോ?", "Checks their tags": "അവരുടെ ടാഗുകൾ പരിശോധിക്കുന്നു", "Yes": "അതെ", "No": "ഇല്ല", "Tag as customer": "ഉപഭോക്താവ് എന്ന് ടാഗ് ചെയ്യൂ", "For your next broadcast": "നിങ്ങളുടെ അടുത്ത ബ്രോഡ്കാസ്റ്റിനായി", "Send a first-order offer": "ആദ്യ ഓർഡർ ഓഫർ അയയ്ക്കൂ", "Free delivery this week": "ഈ ആഴ്ച സൗജന്യ ഡെലിവറി", "{n} messages your shop for the first time.": "{n} ആദ്യമായി നിങ്ങളുടെ കടയ്ക്ക് മെസേജ് അയയ്ക്കുന്നു.", "A warm welcome goes out with your hours and catalog.": "നിങ്ങളുടെ സമയവും കാറ്റലോഗും ഉൾപ്പെടുത്തി ഊഷ്മളമായ സ്വാഗത സന്ദേശം പോകുന്നു.", "It waits a day, the way a good shopkeeper would.": "ഒരു നല്ല കടക്കാരനെപ്പോലെ, ഇത് ഒരു ദിവസം കാത്തിരിക്കുന്നു.", "Did {n} order? Yes.": "{n} ഓർഡർ ചെയ്തോ? അതെ.", "{n} is tagged as a customer, ready for your next offer.": "{n} ഉപഭോക്താവ് എന്ന് ടാഗ് ചെയ്യപ്പെട്ടു, നിങ്ങളുടെ അടുത്ത ഓഫറിന് തയ്യാർ.", "Finished. The journey ends here.": "പൂർത്തിയായി. ജേർണി ഇവിടെ അവസാനിക്കുന്നു.", "Did {n} order? Not yet.": "{n} ഓർഡർ ചെയ്തോ? ഇതുവരെ ഇല്ല.", "So a first-order offer goes out.": "അതിനാൽ ആദ്യ ഓർഡർ ഓഫർ പോകുന്നു.", "Quiet enquiry journey": "നിശബ്ദമായ അന്വേഷണം ജേർണി", "Someone asks a price and goes quiet: a day later they get a check-in, and if they still don't reply, your team gets the chat.": "ആരോ വില ചോദിച്ച് നിശബ്ദരാകുന്നു: ഒരു ദിവസം കഴിഞ്ഞ് അവർക്ക് ഒരു അന്വേഷണ മെസേജ് പോകുന്നു, എന്നിട്ടും മറുപടിയില്ലെങ്കിൽ ചാറ്റ് നിങ്ങളുടെ ടീമിന് പോകുന്നു.", "Chat marked \"Asked price\"": "ചാറ്റിൽ \"വില ചോദിച്ചു\" എന്ന അടയാളം", "Your AI labels every chat": "നിങ്ങളുടെ AI ഓരോ ചാറ്റിനും ലേബൽ നൽകുന്നു", "Back to your AI": "തിരികെ നിങ്ങളുടെ AI-ലേക്ക്", "It carries on the chat": "അത് ചാറ്റ് തുടരുന്നു", "Send a check-in": "അന്വേഷണ മെസേജ് അയയ്ക്കൂ", "\"Still thinking about it?\"": "\"ഇപ്പോഴും ആലോചിക്കുകയാണോ?\"", "Hand to your team": "നിങ്ങളുടെ ടീമിന് കൈമാറൂ", "Ravi gets the chat": "ചാറ്റ് രവിക്ക് ലഭിക്കുന്നു", "{n} asks the price of a 15L geyser, then goes quiet.": "{n} 15L ഗീസറിന്റെ വില ചോദിക്കുന്നു, പിന്നെ നിശബ്ദരാകുന്നു.", "The journey waits up to a day for a reply.": "ജേർണി മറുപടിക്കായി ഒരു ദിവസം വരെ കാത്തിരിക്കുന്നു.", "Is 25L in stock?": "25L സ്റ്റോക്കിലുണ്ടോ?", "{n} replied, so your AI carries on the chat.": "{n} മറുപടി നൽകി, അതിനാൽ നിങ്ങളുടെ AI ചാറ്റ് തുടരുന്നു.", "Finished. No nudge needed.": "പൂർത്തിയായി. ഓർമ്മപ്പെടുത്തൽ വേണ്ടിവന്നില്ല.", "A day of silence, so a friendly check-in goes out.": "ഒരു ദിവസത്തെ നിശബ്ദത, അതിനാൽ സൗഹൃദപരമായ ഒരു അന്വേഷണ മെസേജ് പോകുന്നു.", "Ravi on your team gets the chat, with the full history, to call {n}.": "നിങ്ങളുടെ ടീമിലെ രവിക്ക് മുഴുവൻ ഹിസ്റ്ററിയോടെ ചാറ്റ് ലഭിക്കുന്നു, {n} എന്നയാളെ വിളിക്കാൻ.", "Win back journey": "തിരികെ കൊണ്ടുവരുന്ന ജേർണി", "Customers who have gone quiet get a we-miss-you offer; a week later, replies go to your AI and the rest are tagged.": "നിശബ്ദരായ ഉപഭോക്താക്കൾക്ക് \"നിങ്ങളെ മിസ് ചെയ്യുന്നു\" ഓഫർ പോകുന്നു; ഒരാഴ്ച കഴിഞ്ഞ്, മറുപടികൾ നിങ്ങളുടെ AI-ലേക്ക് പോകുന്നു, ബാക്കിയുള്ളവർക്ക് ടാഗ് ലഭിക്കുന്നു.", "Tag added: \"Quiet 60 days\"": "ടാഗ് ചേർത്തു: \"60 ദിവസമായി നിശബ്ദം\"", "Starts when the tag is added": "ടാഗ് ചേർക്കുമ്പോൾ തുടങ്ങുന്നു", "Send a we-miss-you offer": "\"നിങ്ങളെ മിസ് ചെയ്യുന്നു\" ഓഫർ അയയ്ക്കൂ", "Wait 7 days": "7 ദിവസം കാത്തിരിക്കൂ", "No rush": "തിരക്കില്ല", "Replied since the offer?": "ഓഫറിന് ശേഷം മറുപടി വന്നോ?", "Looks at their reply": "അവരുടെ മറുപടി നോക്കുന്നു", "They came back": "അവർ തിരിച്ചുവന്നു", "Tag as \"Lapsed\"": "\"നിഷ്ക്രിയം\" എന്ന് ടാഗ് ചെയ്യൂ", "Left out of the next offer": "അടുത്ത ഓഫറിൽ നിന്ന് ഒഴിവാക്കും", "{n} hasn't ordered in 60 days, so the tag starts the journey.": "{n} 60 ദിവസമായി ഓർഡർ ചെയ്തിട്ടില്ല, അതിനാൽ ടാഗ് ജേർണി തുടങ്ങുന്നു.", "A we-miss-you offer goes out with {n}'s name in it.": "\"നിങ്ങളെ മിസ് ചെയ്യുന്നു\" ഓഫർ പോകുന്നു, അതിൽ {n} എന്ന പേരുണ്ടാകും.", "Then it waits a week.": "പിന്നെ ഇത് ഒരാഴ്ച കാത്തിരിക്കുന്നു.", "Did {n} reply? Yes.": "{n} മറുപടി നൽകിയോ? അതെ.", "Your AI answers {n} and takes the order.": "നിങ്ങളുടെ AI {n} എന്നയാൾക്ക് മറുപടി നൽകി ഓർഡർ എടുക്കുന്നു.", "{n} came back. Goal reached.": "{n} തിരിച്ചുവന്നു. ലക്ഷ്യം നേടി.", "Did {n} reply? No.": "{n} മറുപടി നൽകിയോ? ഇല്ല.", "{n} is tagged \"Lapsed\", so the next offer can skip them.": "{n} \"നിഷ്ക്രിയം\" എന്ന് ടാഗ് ചെയ്യപ്പെട്ടു, അടുത്ത ഓഫർ അവരെ ഒഴിവാക്കും.", "Voice note": "വോയ്സ് നോട്ട്", "thinking…": "ചിന്തിക്കുന്നു…", "in seconds": "നിമിഷങ്ങൾക്കുള്ളിൽ", "Draft": "ഡ്രാഫ്റ്റ്", "Scheduled": "ഷെഡ്യൂൾ ചെയ്തു", "Sent": "അയച്ചു", "{tier} cashback: {pct}% back, about {n} credits a month": "{tier} ക്യാഷ്ബാക്ക്: {pct}% തിരികെ, മാസം ഏകദേശം {n} ക്രെഡിറ്റുകൾ", "Asked price, no reply": "വില ചോദിച്ചു, മറുപടിയില്ല", "Couldn't reach the server. Check your connection and try again.": "സെർവറിൽ എത്താൻ കഴിഞ്ഞില്ല. നിങ്ങളുടെ കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കൂ.", "Hi! I'm the Wogent assistant. Ask me what it would do for your business, or start with one of these:": "നമസ്കാരം! ഞാൻ Wogent അസിസ്റ്റന്റാണ്. ഇത് നിങ്ങളുടെ ബിസിനസിന് എന്ത് ചെയ്യുമെന്ന് ചോദിക്കൂ, അല്ലെങ്കിൽ ഇവയിലൊന്നിൽ നിന്ന് തുടങ്ങൂ:", "Something went wrong. Try again, or book a demo and we'll answer personally.": "എന്തോ പിശക് സംഭവിച്ചു. വീണ്ടും ശ്രമിക്കൂ, അല്ലെങ്കിൽ ഡെമോ ബുക്ക് ചെയ്യൂ, ഞങ്ങൾ നേരിട്ട് മറുപടി നൽകാം.", "Chat isn't available right now. Book a demo and we'll answer you personally.": "ചാറ്റ് ഇപ്പോൾ ലഭ്യമല്ല. ഡെമോ ബുക്ക് ചെയ്യൂ, ഞങ്ങൾ നേരിട്ട് നിങ്ങൾക്ക് മറുപടി നൽകാം.", "What would it do for my shop?": "ഇത് എന്റെ കടയ്ക്ക് എന്ത് ചെയ്യും?", "Which languages does it support?": "ഇത് ഏതൊക്കെ ഭാഷകളെ പിന്തുണയ്ക്കുന്നു?", "How long does setup take?": "സെറ്റപ്പിന് എത്ര സമയമെടുക്കും?", "Platinum": "പ്ലാറ്റിനം", "Gold": "ഗോൾഡ്", "Silver": "സിൽവർ", "Bronze": "ബ്രോൺസ്"};</script>
+<script>window.WO_I18N = {"🧠 Understood: needs cooling by tomorrow, no AC installed, wants something quick": "🧠 മനസ്സിലായി: നാളേക്കകം തണുപ്പ് വേണം, AC ഘടിപ്പിച്ചിട്ടില്ല, വേഗത്തിൽ നടക്കുന്നത് വേണം", "📄 Havells-catalog-2026.pdf · page 40": "📄 Havells-catalog-2026.pdf · പേജ് 40", "🔗 Checked order #GE1042 in your order system": "🔗 നിങ്ങളുടെ ഓർഡർ സിസ്റ്റത്തിൽ ഓർഡർ #GE1042 പരിശോധിച്ചു", "🎙 Heard: 1.5 ton AC, budget ₹35,000, needs it before Sunday": "🎙 കേട്ടത്: 1.5 ടൺ AC, ബജറ്റ് ₹35,000, ഞായറിന് മുമ്പ് വേണം", "Returning customer, last order 6 weeks ago": "പഴയ ഉപഭോക്താവ്, അവസാന ഓർഡർ 6 ആഴ്ച മുമ്പ്", "🔔 Transferred to Ravi (Store Manager)": "🔔 രവിക്ക് (സ്റ്റോർ മാനേജർ) കൈമാറി", "📣 Sent to your customer list · approved template": "📣 നിങ്ങളുടെ ഉപഭോക്തൃ പട്ടികയ്ക്ക് അയച്ചു · അംഗീകരിച്ച ടെംപ്ലേറ്റ്", "⚡ Next day, no reply · journey: Quiet enquiry": "⚡ അടുത്ത ദിവസം, മറുപടിയില്ല · ജേർണി: നിശബ്ദമായ അന്വേഷണം", "Photo of a 16A modular switch": "16A മോഡുലാർ സ്വിച്ചിന്റെ ഫോട്ടോ", "Payment successful · ₹190": "പേയ്മെന്റ് വിജയിച്ചു · ₹190", "Keyword offer journey": "കീവേഡ് ഓഫർ ജേർണി", "Someone sends OFFER, gets the offer, and either replies to your AI or gets one reminder a day later.": "ആരോ OFFER അയയ്ക്കുന്നു, ഓഫർ ലഭിക്കുന്നു, പിന്നെ നിങ്ങളുടെ AI-ക്ക് മറുപടി നൽകുന്നു അല്ലെങ്കിൽ ഒരു ദിവസം കഴിഞ്ഞ് ഒരു ഓർമ്മപ്പെടുത്തൽ ലഭിക്കുന്നു.", "Someone sends \"OFFER\"": "ആരോ \"OFFER\" അയയ്ക്കുന്നു", "Starts the journey": "ജേർണി തുടങ്ങുന്നു", "Send the offer": "ഓഫർ അയയ്ക്കൂ", "Approved message, with their name": "അംഗീകരിച്ച മെസേജ്, അവരുടെ പേരോടെ", "Wait for a reply": "മറുപടിക്കായി കാത്തിരിക്കൂ", "Up to 1 day": "പരമാവധി 1 ദിവസം", "Replied": "മറുപടി വന്നവ", "No reply": "മറുപടിയില്ല", "Hand to your AI": "നിങ്ങളുടെ AI-ക്ക് കൈമാറൂ", "It answers and takes the order": "അത് മറുപടി നൽകി ഓർഡർ എടുക്കുന്നു", "Goal reached": "ലക്ഷ്യം നേടി", "They ordered": "അവർ ഓർഡർ ചെയ്തു", "Send a reminder": "ഓർമ്മപ്പെടുത്തൽ അയയ്ക്കൂ", "\"Offer ends Sunday\"": "\"ഓഫർ ഞായറാഴ്ച അവസാനിക്കും\"", "Finished": "പൂർത്തിയായി", "Nothing more is sent": "ഇനി ഒന്നും അയയ്ക്കില്ല", "{n} sends \"OFFER\" at 9:12 PM.": "{n} രാത്രി 9:12-ന് \"OFFER\" അയയ്ക്കുന്നു.", "The offer goes out straight away, with {n}'s name in it.": "ഓഫർ ഉടൻ പോകുന്നു, അതിൽ {n} എന്ന പേരുണ്ടാകും.", "✓✓ Read": "✓✓ വായിച്ചു", "Now it waits up to a day for a reply.": "ഇനി ഇത് മറുപടിക്കായി ഒരു ദിവസം വരെ കാത്തിരിക്കും.", "2 fans, COD?": "2 ഫാൻ, COD?", "{n} replied, so your AI picks up the chat and answers.": "{n} മറുപടി നൽകി, അതിനാൽ നിങ്ങളുടെ AI ചാറ്റ് ഏറ്റെടുത്ത് മറുപടി നൽകുന്നു.", "Order placed. Goal reached, and the journey ends here.": "ഓർഡർ ചെയ്തു. ലക്ഷ്യം നേടി, ജേർണി ഇവിടെ അവസാനിക്കുന്നു.", "{n} sends \"OFFER\" at 7:40 AM.": "{n} രാവിലെ 7:40-ന് \"OFFER\" അയയ്ക്കുന്നു.", "✓✓ Delivered": "✓✓ എത്തിച്ചു", "A day with no reply, so one friendly reminder goes out.": "ഒരു ദിവസം മറുപടിയില്ല, അതിനാൽ സൗഹൃദപരമായ ഒരു ഓർമ്മപ്പെടുത്തൽ പോകുന്നു.", "Finished. {n} gets nothing more from this journey.": "പൂർത്തിയായി. {n} എന്നയാൾക്ക് ഈ ജേർണിയിൽ നിന്ന് ഇനി ഒന്നും ലഭിക്കില്ല.", "Welcome series journey": "സ്വാഗത പരമ്പര ജേർണി", "A new customer gets a welcome, and a day later either a thank-you tag or a first-order offer.": "പുതിയ ഉപഭോക്താവിന് സ്വാഗത സന്ദേശം ലഭിക്കുന്നു, ഒരു ദിവസം കഴിഞ്ഞ് ഉപഭോക്തൃ ടാഗ് അല്ലെങ്കിൽ ആദ്യ ഓർഡർ ഓഫർ.", "First message to you": "നിങ്ങൾക്കുള്ള ആദ്യ മെസേജ്", "A new customer says hi": "പുതിയ ഉപഭോക്താവ് നമസ്കാരം പറയുന്നു", "Send a welcome": "സ്വാഗത സന്ദേശം അയയ്ക്കൂ", "Hours, address and catalog": "സമയം, വിലാസം, കാറ്റലോഗ്", "Wait 1 day": "1 ദിവസം കാത്തിരിക്കൂ", "Gives them time to browse": "അവർക്ക് നോക്കാൻ സമയം നൽകുന്നു", "Did they order?": "അവർ ഓർഡർ ചെയ്തോ?", "Checks their tags": "അവരുടെ ടാഗുകൾ പരിശോധിക്കുന്നു", "Yes": "അതെ", "No": "ഇല്ല", "Tag as customer": "ഉപഭോക്താവ് എന്ന് ടാഗ് ചെയ്യൂ", "For your next broadcast": "നിങ്ങളുടെ അടുത്ത ബ്രോഡ്കാസ്റ്റിനായി", "Send a first-order offer": "ആദ്യ ഓർഡർ ഓഫർ അയയ്ക്കൂ", "Free delivery this week": "ഈ ആഴ്ച സൗജന്യ ഡെലിവറി", "{n} messages your shop for the first time.": "{n} ആദ്യമായി നിങ്ങളുടെ കടയ്ക്ക് മെസേജ് അയയ്ക്കുന്നു.", "A warm welcome goes out with your hours and catalog.": "നിങ്ങളുടെ സമയവും കാറ്റലോഗും ഉൾപ്പെടുത്തി ഊഷ്മളമായ സ്വാഗത സന്ദേശം പോകുന്നു.", "It waits a day, the way a good shopkeeper would.": "ഒരു നല്ല കടക്കാരനെപ്പോലെ, ഇത് ഒരു ദിവസം കാത്തിരിക്കുന്നു.", "Did {n} order? Yes.": "{n} ഓർഡർ ചെയ്തോ? അതെ.", "{n} is tagged as a customer, ready for your next offer.": "{n} ഉപഭോക്താവ് എന്ന് ടാഗ് ചെയ്യപ്പെട്ടു, നിങ്ങളുടെ അടുത്ത ഓഫറിന് തയ്യാർ.", "Finished. The journey ends here.": "പൂർത്തിയായി. ജേർണി ഇവിടെ അവസാനിക്കുന്നു.", "Did {n} order? Not yet.": "{n} ഓർഡർ ചെയ്തോ? ഇതുവരെ ഇല്ല.", "So a first-order offer goes out.": "അതിനാൽ ആദ്യ ഓർഡർ ഓഫർ പോകുന്നു.", "Quiet enquiry journey": "നിശബ്ദമായ അന്വേഷണം ജേർണി", "Someone asks a price and goes quiet: a day later they get a check-in, and if they still don't reply, your team gets the chat.": "ആരോ വില ചോദിച്ച് നിശബ്ദരാകുന്നു: ഒരു ദിവസം കഴിഞ്ഞ് അവർക്ക് ഒരു അന്വേഷണ മെസേജ് പോകുന്നു, എന്നിട്ടും മറുപടിയില്ലെങ്കിൽ ചാറ്റ് നിങ്ങളുടെ ടീമിന് പോകുന്നു.", "Chat marked \"Asked price\"": "ചാറ്റിൽ \"വില ചോദിച്ചു\" എന്ന അടയാളം", "Your AI labels every chat": "നിങ്ങളുടെ AI ഓരോ ചാറ്റിനും ലേബൽ നൽകുന്നു", "Back to your AI": "തിരികെ നിങ്ങളുടെ AI-ലേക്ക്", "It carries on the chat": "അത് ചാറ്റ് തുടരുന്നു", "Send a check-in": "അന്വേഷണ മെസേജ് അയയ്ക്കൂ", "\"Still thinking about it?\"": "\"ഇപ്പോഴും ആലോചിക്കുകയാണോ?\"", "Hand to your team": "നിങ്ങളുടെ ടീമിന് കൈമാറൂ", "Ravi gets the chat": "ചാറ്റ് രവിക്ക് ലഭിക്കുന്നു", "{n} asks the price of a 15L geyser, then goes quiet.": "{n} 15L ഗീസറിന്റെ വില ചോദിക്കുന്നു, പിന്നെ നിശബ്ദരാകുന്നു.", "The journey waits up to a day for a reply.": "ജേർണി മറുപടിക്കായി ഒരു ദിവസം വരെ കാത്തിരിക്കുന്നു.", "Is 25L in stock?": "25L സ്റ്റോക്കിലുണ്ടോ?", "{n} replied, so your AI carries on the chat.": "{n} മറുപടി നൽകി, അതിനാൽ നിങ്ങളുടെ AI ചാറ്റ് തുടരുന്നു.", "Finished. No nudge needed.": "പൂർത്തിയായി. ഓർമ്മപ്പെടുത്തൽ വേണ്ടിവന്നില്ല.", "A day of silence, so a friendly check-in goes out.": "ഒരു ദിവസത്തെ നിശബ്ദത, അതിനാൽ സൗഹൃദപരമായ ഒരു അന്വേഷണ മെസേജ് പോകുന്നു.", "Ravi on your team gets the chat, with the full history, to call {n}.": "നിങ്ങളുടെ ടീമിലെ രവിക്ക് മുഴുവൻ ഹിസ്റ്ററിയോടെ ചാറ്റ് ലഭിക്കുന്നു, {n} എന്നയാളെ വിളിക്കാൻ.", "Win back journey": "തിരികെ കൊണ്ടുവരുന്ന ജേർണി", "Customers who have gone quiet get a we-miss-you offer; a week later, replies go to your AI and the rest are tagged.": "നിശബ്ദരായ ഉപഭോക്താക്കൾക്ക് \"നിങ്ങളെ മിസ് ചെയ്യുന്നു\" ഓഫർ പോകുന്നു; ഒരാഴ്ച കഴിഞ്ഞ്, മറുപടികൾ നിങ്ങളുടെ AI-ലേക്ക് പോകുന്നു, ബാക്കിയുള്ളവർക്ക് ടാഗ് ലഭിക്കുന്നു.", "Tag added: \"Quiet 60 days\"": "ടാഗ് ചേർത്തു: \"60 ദിവസമായി നിശബ്ദം\"", "Starts when the tag is added": "ടാഗ് ചേർക്കുമ്പോൾ തുടങ്ങുന്നു", "Send a we-miss-you offer": "\"നിങ്ങളെ മിസ് ചെയ്യുന്നു\" ഓഫർ അയയ്ക്കൂ", "Wait 7 days": "7 ദിവസം കാത്തിരിക്കൂ", "No rush": "തിരക്കില്ല", "Replied since the offer?": "ഓഫറിന് ശേഷം മറുപടി വന്നോ?", "Looks at their reply": "അവരുടെ മറുപടി നോക്കുന്നു", "They came back": "അവർ തിരിച്ചുവന്നു", "Tag as \"Lapsed\"": "\"നിഷ്ക്രിയം\" എന്ന് ടാഗ് ചെയ്യൂ", "Left out of the next offer": "അടുത്ത ഓഫറിൽ നിന്ന് ഒഴിവാക്കും", "{n} hasn't ordered in 60 days, so the tag starts the journey.": "{n} 60 ദിവസമായി ഓർഡർ ചെയ്തിട്ടില്ല, അതിനാൽ ടാഗ് ജേർണി തുടങ്ങുന്നു.", "A we-miss-you offer goes out with {n}'s name in it.": "\"നിങ്ങളെ മിസ് ചെയ്യുന്നു\" ഓഫർ പോകുന്നു, അതിൽ {n} എന്ന പേരുണ്ടാകും.", "Then it waits a week.": "പിന്നെ ഇത് ഒരാഴ്ച കാത്തിരിക്കുന്നു.", "Did {n} reply? Yes.": "{n} മറുപടി നൽകിയോ? അതെ.", "Your AI answers {n} and takes the order.": "നിങ്ങളുടെ AI {n} എന്നയാൾക്ക് മറുപടി നൽകി ഓർഡർ എടുക്കുന്നു.", "{n} came back. Goal reached.": "{n} തിരിച്ചുവന്നു. ലക്ഷ്യം നേടി.", "Did {n} reply? No.": "{n} മറുപടി നൽകിയോ? ഇല്ല.", "{n} is tagged \"Lapsed\", so the next offer can skip them.": "{n} \"നിഷ്ക്രിയം\" എന്ന് ടാഗ് ചെയ്യപ്പെട്ടു, അടുത്ത ഓഫർ അവരെ ഒഴിവാക്കും.", "Voice note": "വോയ്സ് നോട്ട്", "thinking…": "ചിന്തിക്കുന്നു…", "in seconds": "നിമിഷങ്ങൾക്കുള്ളിൽ", "Play the conversation": "സംഭാഷണം പ്ലേ ചെയ്യുക", "Pause the conversation": "സംഭാഷണം നിർത്തുക", "✓ Paid via UPI": "✓ UPI വഴി പണമടച്ചു", "Hand back": "തിരികെ ഏൽപ്പിക്കുക", "You're live": "നിങ്ങൾ ലൈവിലാണ്", "Draft": "ഡ്രാഫ്റ്റ്", "Scheduled": "ഷെഡ്യൂൾ ചെയ്തു", "Sent": "അയച്ചു", "Thursday": "വ്യാഴം", "Friday": "വെള്ളി", "Saturday": "ശനി", "Sunday": "ഞായർ", "Monday": "തിങ്കൾ", "Right now": "ഇപ്പോൾ തന്നെ", "{tier} cashback: {pct}% back, about {n} credits a month": "{tier} ക്യാഷ്ബാക്ക്: {pct}% തിരികെ, മാസം ഏകദേശം {n} ക്രെഡിറ്റുകൾ", "Asked price, no reply": "വില ചോദിച്ചു, മറുപടിയില്ല", "Couldn't reach the server. Check your connection and try again.": "സെർവറിൽ എത്താൻ കഴിഞ്ഞില്ല. നിങ്ങളുടെ കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കൂ.", "Hi! I'm the Wogent assistant. Ask me what it would do for your business, or start with one of these:": "നമസ്കാരം! ഞാൻ Wogent അസിസ്റ്റന്റാണ്. ഇത് നിങ്ങളുടെ ബിസിനസിന് എന്ത് ചെയ്യുമെന്ന് ചോദിക്കൂ, അല്ലെങ്കിൽ ഇവയിലൊന്നിൽ നിന്ന് തുടങ്ങൂ:", "Something went wrong. Try again, or book a demo and we'll answer personally.": "എന്തോ പിശക് സംഭവിച്ചു. വീണ്ടും ശ്രമിക്കൂ, അല്ലെങ്കിൽ ഡെമോ ബുക്ക് ചെയ്യൂ, ഞങ്ങൾ നേരിട്ട് മറുപടി നൽകാം.", "Chat isn't available right now. Book a demo and we'll answer you personally.": "ചാറ്റ് ഇപ്പോൾ ലഭ്യമല്ല. ഡെമോ ബുക്ക് ചെയ്യൂ, ഞങ്ങൾ നേരിട്ട് നിങ്ങൾക്ക് മറുപടി നൽകാം.", "What would it do for my shop?": "ഇത് എന്റെ കടയ്ക്ക് എന്ത് ചെയ്യും?", "Which languages does it support?": "ഇത് ഏതൊക്കെ ഭാഷകളെ പിന്തുണയ്ക്കുന്നു?", "How long does setup take?": "സെറ്റപ്പിന് എത്ര സമയമെടുക്കും?", "Platinum": "പ്ലാറ്റിനം", "Gold": "ഗോൾഡ്", "Silver": "സിൽവർ", "Bronze": "ബ്രോൺസ്"};</script>
 <script>
   (function () {
     var scripts = [
       ["/assets/vendor/lenis-1.3.26.min.js", "sha384-jqpi9VmOdhyLoLURgjCn7EpnG9BbnHW57ibIZoeaIU+erWDH3k8fQQg0xH2ySjnw"],
       ["/assets/vendor/gsap-3.13.0.min.js", "sha384-HOvlOYPIs/zjoIkWUGXkVmXsjr8GuZLV+Q+rcPwmJOVZVpvTSXQChiN4t9Euv9Vc"],
       ["/assets/vendor/ScrollTrigger-3.13.0.min.js", "sha384-P8VzCVnT9NBUkMrpcIZrJbA7EBjJvh/fJS6PmP+4nLIM284DtsImIv8D0fFjIkeh"],
-      ["/script.js?v=59be5e7f", ""]
+      ["/script.js?v=cc779c36", ""]
     ];
     function load() {
       scripts.forEach(function (s) {

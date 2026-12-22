@@ -6574,6 +6574,19 @@ html:not(:lang(en)) :is(.show-tab, .demo-tab, .jx-starter) {
   font: 500 12.5px/1.4 var(--font-ui);
 }
 
+.ix-more {
+  margin: 28px 0 0;
+  text-align: center;
+  color: var(--ink-dim);
+}
+
+.ix-more a {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 @media (max-width: 980px) {
   .ix-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

@@ -17,6 +17,7 @@ The product dashboard is at https://web.wogent.in (authenticated, not public). T
 - Replies in seconds
 - Takes orders inside the WhatsApp chat — no forms, no app required
 - Checks live order status from connected systems and gives real answers
+- Works with a business's own CRM, dashboard or order system if it has an API: saves leads, places or cancels orders, books appointments and looks up a status during the chat. The Wogent team sets up the connection. Wogent is not itself a CRM and does not copy every chat into one
 - Reads photos sent by customers (product photos, payment screenshots, handwritten lists) and responds accordingly
 - Remembers returning customers — name, last order, address — so "same as last time" works
 - Understands voice notes customers send, and can reply with a WhatsApp voice note of its own in a natural Hindi or Hinglish voice (when the customer asks, when they sent one, or always, as the business prefers); prices, links and order numbers follow as text
@@ -106,6 +107,7 @@ Full rate card: https://www.wogent.in/pricing/
 - [WhatsApp AI agent for online stores and D2C brands](https://www.wogent.in/whatsapp-ai-agent-for-online-stores/)
 - [WhatsApp AI agent for businesses in Surat](https://www.wogent.in/whatsapp-ai-agent-surat/)
 - [WhatsApp AI agent for businesses in Ahmedabad](https://www.wogent.in/whatsapp-ai-agent-ahmedabad/)
+- [Connect a WhatsApp AI agent to your CRM or dashboard](https://www.wogent.in/whatsapp-crm-integration/)
 - [WhatsApp Business API pricing in India (2026): what you actually pay](https://www.wogent.in/blog/whatsapp-business-api-pricing-india/)
 - [How to take orders on WhatsApp automatically](https://www.wogent.in/blog/take-orders-on-whatsapp-automatically/)
 - [How to send WhatsApp broadcasts without risking your number](https://www.wogent.in/blog/whatsapp-broadcast-without-getting-banned/)

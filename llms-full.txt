@@ -17,6 +17,7 @@ The product dashboard is at https://web.wogent.in (authenticated, not public). T
 - Replies in seconds
 - Takes orders inside the WhatsApp chat — no forms, no app required
 - Checks live order status from connected systems and gives real answers
+- Works with a business's own CRM, dashboard or order system if it has an API: saves leads, places or cancels orders, books appointments and looks up a status during the chat. The Wogent team sets up the connection. Wogent is not itself a CRM and does not copy every chat into one
 - Reads photos sent by customers (product photos, payment screenshots, handwritten lists) and responds accordingly
 - Remembers returning customers — name, last order, address — so "same as last time" works
 - Understands voice notes customers send, and can reply with a WhatsApp voice note of its own in a natural Hindi or Hinglish voice (when the customer asks, when they sent one, or always, as the business prefers); prices, links and order numbers follow as text
@@ -106,6 +107,7 @@ Full rate card: https://www.wogent.in/pricing/
 - [WhatsApp AI agent for online stores and D2C brands](https://www.wogent.in/whatsapp-ai-agent-for-online-stores/)
 - [WhatsApp AI agent for businesses in Surat](https://www.wogent.in/whatsapp-ai-agent-surat/)
 - [WhatsApp AI agent for businesses in Ahmedabad](https://www.wogent.in/whatsapp-ai-agent-ahmedabad/)
+- [Connect a WhatsApp AI agent to your CRM or dashboard](https://www.wogent.in/whatsapp-crm-integration/)
 - [WhatsApp Business API pricing in India (2026): what you actually pay](https://www.wogent.in/blog/whatsapp-business-api-pricing-india/)
 - [How to take orders on WhatsApp automatically](https://www.wogent.in/blog/take-orders-on-whatsapp-automatically/)
 - [How to send WhatsApp broadcasts without risking your number](https://www.wogent.in/blog/whatsapp-broadcast-without-getting-banned/)
@@ -499,6 +501,32 @@ A: Yes. Wogent uses Meta's official WhatsApp Cloud API with your own business ac
 
 Q: How much does it cost?
 A: Pay as you go has no monthly fee (optional plans start at ₹999 a month with AI replies included). You recharge a prepaid wallet and pay per use: ₹0.80 per AI reply, 5 paise per utility template, 10 paise on top of Meta's charge per marketing template, and human replies are free. New accounts get 2,000 free credits. Full rate card at www.wogent.in/pricing.
+
+### Connect a WhatsApp AI agent to your CRM or dashboard
+URL: https://www.wogent.in/whatsapp-crm-integration/
+
+Wogent is a WhatsApp AI agent that can work with your own CRM, dashboard or order system if it has an API. While it chats with a customer, it can save a lead, place or cancel an order, book an appointment or look up a status in that system. The Wogent team sets up the connection for you.
+
+Q: Can I connect WhatsApp to my own CRM or dashboard?
+A: Yes, if your CRM or dashboard has an API. The Wogent team connects the agent to it, so the agent can save leads, place orders, book appointments or look up a status during a WhatsApp chat.
+
+Q: Does it work with Zoho or Salesforce?
+A: Often, through a connector such as Make, Zapier or n8n. We check your account and what you need before we confirm it.
+
+Q: Do I need a developer?
+A: Usually not for a CRM or dashboard that already has an API, because our team sets up the connection. If your software has no API, its developer or provider would need to add one.
+
+Q: Will every WhatsApp chat be copied to my CRM?
+A: No. The agent sends the details a task needs, such as a new lead or an order. The full conversations stay in the Wogent shared inbox.
+
+Q: How much does a CRM connection cost?
+A: It depends on your system and what the agent has to do in it, so we quote it after a free demo. Using the agent is charged as usual: ₹0.80 per AI reply on pay as you go, or an optional plan from ₹999 a month. Full rate card at www.wogent.in/pricing.
+
+Q: Can my staff still reply?
+A: Yes. Every chat is in a shared inbox. Anyone on your team can take over a conversation with one tap; the agent steps back until you hand it back.
+
+Q: Is my WhatsApp number safe?
+A: Yes. Wogent uses Meta's official WhatsApp Cloud API with your own business account, not unofficial automation tools. Your account still follows WhatsApp's Business and messaging policies.
 
 ### WhatsApp Business API pricing in India (2026): what you actually pay
 URL: https://www.wogent.in/blog/whatsapp-business-api-pricing-india/

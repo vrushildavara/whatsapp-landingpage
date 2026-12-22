@@ -457,10 +457,10 @@ A: Pay as you go has no monthly fee (optional plans start at ₹999 a month with
 ### WhatsApp AI agent for businesses in Surat
 URL: https://www.wogent.in/whatsapp-ai-agent-surat/
 
-Wogent is a WhatsApp AI agent for Surat businesses such as textile and saree traders, retail shops, clinics and coaching classes. It answers customers, takes orders and books appointments 24/7 in Gujarati, Hindi and English, and is set up for you on the official WhatsApp Cloud API. The team works remotely, so setup and support happen online, for Surat and the rest of India.
+Wogent is a WhatsApp AI agent for Surat businesses such as textile and saree traders, retail shops, clinics and coaching classes. It answers customers, takes orders and books appointments 24/7 in Gujarati, Hindi and English, and is set up for you on the official WhatsApp Cloud API. Our office is in Ahmedabad, and setup and support happen online for Surat and the rest of India.
 
 Q: Is Wogent based in Surat?
-A: Wogent started in Surat, and our office is now in Ahmedabad, Gujarat. The team works remotely, so setup and support happen online for businesses anywhere in India.
+A: Wogent started in Surat, and our office is now in Ahmedabad, Gujarat. You can visit us there, or do setup and support online from anywhere in India.
 
 Q: Does it reply in Gujarati?
 A: Yes. It understands Gujarati script and Gujarati typed in English letters, such as "ketla nu che?", and replies in the language the customer uses.
@@ -480,10 +480,10 @@ A: Pay as you go has no monthly fee (optional plans start at ₹999 a month with
 ### WhatsApp AI agent for businesses in Ahmedabad
 URL: https://www.wogent.in/whatsapp-ai-agent-ahmedabad/
 
-Wogent is a WhatsApp AI agent for Ahmedabad businesses such as clinics, real estate offices, retail shops and coaching classes. It answers customers, books appointments and takes orders 24/7 in Gujarati, Hindi and English, on the official WhatsApp Cloud API. Our office is in Vejalpur, Ahmedabad, and setup and support happen online.
+Wogent is a WhatsApp AI agent for Ahmedabad businesses such as clinics, real estate offices, retail shops and coaching classes. It answers customers, books appointments and takes orders 24/7 in Gujarati, Hindi and English, on the official WhatsApp Cloud API. You can visit our office in Vejalpur, Ahmedabad, or do the whole setup online.
 
 Q: Is Wogent based in Ahmedabad?
-A: Yes. Our office is in Vejalpur, Ahmedabad. Setup and support happen online, so you don't need to visit us to get started.
+A: Yes. Our office is in Vejalpur, Ahmedabad. You can visit us Monday to Saturday, 10 am to 7 pm, except public holidays. If you'd rather not travel, setup and support also happen online.
 
 Q: Does it reply in Gujarati?
 A: Yes. It understands Gujarati script and Gujarati typed in English letters, such as "ketla nu che?", and replies in the language the customer uses.

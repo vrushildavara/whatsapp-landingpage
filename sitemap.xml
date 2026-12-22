@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.wogent.in/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <image:image>
       <image:loc>https://www.wogent.in/assets/og-image.jpg</image:loc>
     </image:image>
@@ -109,6 +109,10 @@
     <lastmod>2026-12-22</lastmod>
   </url>
   <url>
+    <loc>https://www.wogent.in/whatsapp-crm-integration/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
     <loc>https://www.wogent.in/blog/whatsapp-business-api-pricing-india/</loc>
     <lastmod>2026-11-16</lastmod>
   </url>
@@ -122,46 +126,46 @@
   </url>
   <url>
     <loc>https://www.wogent.in/hi/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://www.wogent.in/gu/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://www.wogent.in/mr/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://www.wogent.in/bn/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://www.wogent.in/ta/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://www.wogent.in/te/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://www.wogent.in/kn/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://www.wogent.in/ml/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://www.wogent.in/pa/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://www.wogent.in/or/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://www.wogent.in/as/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
 </urlset>

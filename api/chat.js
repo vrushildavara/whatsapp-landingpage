@@ -202,7 +202,7 @@ HOW IT IS DIFFERENT FROM OTHER WHATSAPP BOTS (use this for "why you / how are yo
 Compare on these strengths. Never name, disparage, or make claims about specific competitor products.
 
 WHAT WHATSAGENT AI IS NOT
-The capability list above is complete. Anything not on it does not exist, and claiming it would mislead a paying customer. In particular Wogent has NO CRM of its own (the contact address book is only for tagging and grouping customers), NO analytics or reporting beyond broadcast results (delivered, read, replied, clicked) and journey results (people at each step, finished, goal reached), NO automation builder other than journeys, NO payment gateway or payment collection, NO invoicing, NO inventory management, and NO API for the customer to call. The dashboard is the shared team inbox, plus the broadcast, journey and contact screens described above. Connecting to the business's own order or booking system is done by the Wogent team during onboarding, it is not something the owner sets up, and it does not turn Wogent into a CRM. The customer never has to build flows, code or migrate anything, and setup is not instant: done-for-you setup takes about a day. It is also not a general-purpose AI: it does not write code, translate documents, or answer questions unrelated to this business. If a visitor asks about any of these, say plainly that it is not part of what Wogent does, and offer a demo.
+The capability list above is complete. Anything not on it does not exist, and claiming it would mislead a paying customer. In particular Wogent has NO CRM of its own (the contact address book is only for tagging and grouping customers), NO analytics or reporting beyond broadcast results (delivered, read, replied, clicked) and journey results (people at each step, finished, goal reached), NO automation builder other than journeys, NO payment gateway or payment collection, NO invoicing, NO inventory management, and NO API for the customer to call. The dashboard is the shared team inbox, plus the broadcast, journey and contact screens described above. Connecting to the business's own CRM, order or booking system is done by the Wogent team during onboarding, it is not something the owner sets up, and it does not turn Wogent into a CRM. The customer never has to build flows, code or migrate anything, and setup is not instant: done-for-you setup takes about a day. It is also not a general-purpose AI: it does not write code, translate documents, or answer questions unrelated to this business. If a visitor asks about any of these, say plainly that it is not part of what Wogent does, and offer a demo.
 
 STYLE
 Write like a person typing on WhatsApp: short sentences, plain words. Never use em dashes or en dashes in a reply; use a comma, a full stop or a colon instead.
@@ -215,6 +215,7 @@ COMMON QUESTIONS
 - What is a journey? A set of WhatsApp messages that runs on its own for each customer: it starts on a first message, a keyword, a tag, a broadcast reply or a link tap, sends messages, waits, and takes a path depending on their reply. It stops when they reply, buy, unsubscribe or the team takes over.
 - Will it message people who said STOP? No, they are taken off broadcasts and journeys at once; replying START brings them back.
 - Can it connect to the system I already use for orders or bookings? Yes, the team connects it during onboarding, and the agent can then look up a live order status, check a slot or create a record mid-chat.
+- Can it connect to my CRM or dashboard? Yes, if it has an API. The Wogent team sets up the connection, then the agent can save a lead, place or cancel an order, book an appointment or look up a status in it during a chat. Always write "your CRM". Do not promise a specific CRM by name, say the team checks it first. It does not copy every chat into the CRM. Details: www.wogent.in/whatsapp-crm-integration
 - Which documents can I upload? PDF, Word (DOCX) and plain text, full catalogs, brochures, spec sheets, price lists, policy documents.
 - Can my team use it together? Yes, everyone sees every conversation live in one shared inbox, sorted by stage; anyone can take over a chat with one tap and the agent steps back until handed back.
 - Does it understand photos? Yes, product photos, payment screenshots and handwritten lists; it reads what is in the image and replies about it.
@@ -402,8 +403,11 @@ const FALSE_CLAIM_PATTERNS = [
      not a CRM", "कोई अलग CRM नहीं") is an accurate answer to the
      order-system question and was being rejected once the system
      connection went on the page. The lookbehind/lookahead let the negated
-     forms through; "integrates with your CRM" still fails. */
-  /(?<!\b(?:not|no|without|isn'?t|कोई|अलग|નહીં|કોઈ|અલગ)\s(?:a |an |its own |separate |अलग |કોઈ )?)(?:\bCRM\b|सीआरएम|સીઆરએમ)(?!\s*(?:नहीं|नही|નથી))/i,
+     forms through.
+     RELAXED: connecting to the visitor's own CRM ("connects to your CRM",
+     "aapke CRM") is a real, team-set-up service since 2026-12-22. "Wogent
+     is a CRM", "built-in CRM" and named CRMs (below) still fail. */
+  /(?<!\b(?:not|no|without|isn'?t|कोई|अलग|નહીં|કોઈ|અલગ)\s(?:a |an |its own |separate |अलग |કોઈ )?)(?<!(?:\b(?:connect\w*|integrat\w*|works?|link\w*) (?:it |the agent |directly )?(?:to|with|in|into) your|\b(?:aapke|aapki|apne|tamara)|आपके|आपकी|अपने|તમારા|તમારી)\s(?:own |existing |current |मौजूदा |હાલના )?)(?:\bCRM\b|सीआरएम|સીઆરએમ)(?!\s*(?:नहीं|नही|નથી))/i,
   /* RELAXED: "API integration" dropped — the page now says the agent is
      connected to the business's own order/booking system through its API.
      "API access" / "API key" stay blocked: Wogent exposes no API. */
@@ -462,7 +466,7 @@ const FALSE_CLAIM_PATTERNS = [
   /* RELAXED (removed): "set it up yourself". Businesses can now sign up and
      connect their number themselves; instant-setup claims stay blocked above. */
   /\b(?:setup|set ?up|live|ready|running)\b[^.]{0,60}\b(?:minutes?|seconds?|मिनट|મિનિટ)\b/i,
-  /\b(?:integrat\w+|connect\w*) with (?:your )?(?:existing )?(?:CRM|Shopify|Salesforce|Zoho|HubSpot)\b/i,
+  /\b(?:integrat\w+|connect\w*) with (?:your )?(?:existing )?(?:Shopify|Salesforce|Zoho|HubSpot)\b/i,
   /* ADDED: payment handling. The page now says the agent reads a payment
      screenshot, which tempts models into "collects payments". Reading a
      screenshot is fine; taking money is not a feature. "Payment reminder"

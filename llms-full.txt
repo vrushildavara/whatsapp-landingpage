@@ -105,6 +105,7 @@ Full rate card: https://www.wogent.in/pricing/
 - [WhatsApp AI agent for travel agents and tour operators](https://www.wogent.in/whatsapp-ai-agent-for-travel-agents/)
 - [WhatsApp AI agent for online stores and D2C brands](https://www.wogent.in/whatsapp-ai-agent-for-online-stores/)
 - [WhatsApp AI agent for businesses in Surat](https://www.wogent.in/whatsapp-ai-agent-surat/)
+- [WhatsApp AI agent for businesses in Ahmedabad](https://www.wogent.in/whatsapp-ai-agent-ahmedabad/)
 - [WhatsApp Business API pricing in India (2026): what you actually pay](https://www.wogent.in/blog/whatsapp-business-api-pricing-india/)
 - [How to take orders on WhatsApp automatically](https://www.wogent.in/blog/take-orders-on-whatsapp-automatically/)
 - [How to send WhatsApp broadcasts without risking your number](https://www.wogent.in/blog/whatsapp-broadcast-without-getting-banned/)
@@ -466,6 +467,29 @@ A: Yes. It understands Gujarati script and Gujarati typed in English letters, su
 
 Q: Which Surat businesses is it for?
 A: Any business that gets customers on WhatsApp: textile and saree traders, retail and wholesale shops, clinics, salons, restaurants, coaching classes and real estate.
+
+Q: Can my staff still reply?
+A: Yes. Every chat is in a shared inbox. Anyone on your team can take over a conversation with one tap; the agent steps back until you hand it back.
+
+Q: Is my WhatsApp number safe?
+A: Yes. Wogent uses Meta's official WhatsApp Cloud API with your own business account, not unofficial automation tools. Your account still follows WhatsApp's Business and messaging policies.
+
+Q: How much does it cost?
+A: Pay as you go has no monthly fee (optional plans start at ₹999 a month with AI replies included). You recharge a prepaid wallet and pay per use: ₹0.80 per AI reply, 5 paise per utility template, 10 paise on top of Meta's charge per marketing template, and human replies are free. New accounts get 2,000 free credits. Full rate card at www.wogent.in/pricing.
+
+### WhatsApp AI agent for businesses in Ahmedabad
+URL: https://www.wogent.in/whatsapp-ai-agent-ahmedabad/
+
+Wogent is a WhatsApp AI agent for Ahmedabad businesses such as clinics, real estate offices, retail shops and coaching classes. It answers customers, books appointments and takes orders 24/7 in Gujarati, Hindi and English, on the official WhatsApp Cloud API. Our office is in Vejalpur, Ahmedabad, and setup and support happen online.
+
+Q: Is Wogent based in Ahmedabad?
+A: Yes. Our office is in Vejalpur, Ahmedabad. Setup and support happen online, so you don't need to visit us to get started.
+
+Q: Does it reply in Gujarati?
+A: Yes. It understands Gujarati script and Gujarati typed in English letters, such as "ketla nu che?", and replies in the language the customer uses.
+
+Q: Which Ahmedabad businesses is it for?
+A: Any business that gets customers on WhatsApp: clinics, real estate offices, retail and wholesale shops, salons, gyms, restaurants, travel agents and coaching classes.
 
 Q: Can my staff still reply?
 A: Yes. Every chat is in a shared inbox. Anyone on your team can take over a conversation with one tap; the agent steps back until you hand it back.

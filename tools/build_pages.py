@@ -108,6 +108,7 @@ SOLUTIONS = [
     ("/whatsapp-ai-agent-gujarati/", "In Gujarati"),
     ("/whatsapp-ai-agent-hindi/", "In Hindi"),
     ("/whatsapp-ai-agent-surat/", "In Surat"),
+    ("/whatsapp-ai-agent-ahmedabad/", "In Ahmedabad"),
 ]
 
 
@@ -139,6 +140,8 @@ def footer():
         <li><a href="/delivery-policy/">Delivery</a></li>
         <li><a href="https://web.wogent.in/login">Log in</a></li>
         <li><a href="/contact/">Contact</a></li>
+        <li><a href="https://www.instagram.com/web.wogent/" target="_blank" rel="noopener" translate="no">Instagram</a></li>
+        <li><a href="https://www.facebook.com/p/Wogent-61594468937555/" target="_blank" rel="noopener" translate="no">Facebook</a></li>
       </ul>
       <span class="footer-copyright">© 2026 Wogent. All rights reserved.</span>
     </div>
@@ -147,6 +150,7 @@ def footer():
 
 
 ORG = {"@type": "Organization", "@id": f"{SITE}/#organization", "name": "Wogent", "url": f"{SITE}/",
+       "sameAs": ["https://www.instagram.com/web.wogent/", "https://www.facebook.com/p/Wogent-61594468937555/"],
        "logo": {"@type": "ImageObject", "url": f"{SITE}/assets/logo-512.png", "width": 512, "height": 512},
        "address": {"@type": "PostalAddress", "addressLocality": "Ahmedabad", "addressRegion": "Gujarat", "postalCode": "380015", "addressCountry": "IN"}}
 
@@ -1611,6 +1615,42 @@ PAGES += [
                 FAQ_TEAM, FAQ_SAFE, FAQ_COST],
         "related": [("/whatsapp-ai-agent-gujarati/", "WhatsApp AI agent that replies in Gujarati"),
                     ("/whatsapp-ai-agent-for-retail-shops/", "WhatsApp AI agent for retail shops")] + REL_COMMON,
+    },
+    # ---------------------------------------------------------------- ahmedabad
+    {
+        "path": "/whatsapp-ai-agent-ahmedabad/", "published": "2026-12-22",
+        "title": "WhatsApp AI Agent in Ahmedabad for Businesses | Wogent",
+        "og_title": "WhatsApp AI agent for businesses in Ahmedabad",
+        "description": "Wogent is an Ahmedabad-based WhatsApp AI agent for clinics, real estate, shops and classes. It answers customers and books appointments 24/7 in Gujarati, Hindi and English.",
+        "h1": "WhatsApp AI agent for businesses in Ahmedabad",
+        "crumb": "Ahmedabad", "tag": "Ahmedabad", "service": "WhatsApp AI agent for businesses in Ahmedabad",
+        "audience": "Businesses in Ahmedabad, Gujarat",
+        "answer": "Wogent is a WhatsApp AI agent for Ahmedabad businesses such as clinics, real estate offices, retail shops and coaching classes. It answers customers, books appointments and takes orders 24/7 in Gujarati, Hindi and English, on the official WhatsApp Cloud API. Our office is in Vejalpur, Ahmedabad, and setup and support happen online.",
+        "body": [
+            ("h2", "Enquiries don't stop when you close"),
+            ("p", "A patient asks a clinic in Satellite for a slot after dinner. A buyer wants the price of a 3 BHK in Bopal on Sunday morning. A shop in Maninagar gets \"aa available che?\" while the counter is full. If nobody is free to reply, the customer messages the next business on the list."),
+            ("chat", {"title": "Asha Dental (demo)", "caption": "A sample clinic enquiry. Demo data, not a real patient.",
+                      "messages": [("in", "Kale sanje doctor malse? Daant ma dukhe che", "9:40 PM"),
+                                   ("out", "Haan, kale sanje 5:30 ane 6:30 na slot khali che. Kayo rakhu?", "9:40 PM"),
+                                   ("in", "6:30", "9:41 PM"),
+                                   ("out", "Kale sanje 6:30 nu booking thai gayu. Tamaru naam janavsho?", "9:41 PM"),
+                                   ("chip", "Appointment booked after closing time")]}),
+            ("h2", "What it does for an Ahmedabad business"),
+            ("ul", ["<strong><a href=\"/whatsapp-ai-agent-for-clinics/\">Clinics</a>:</strong> answers questions about timings and fees, and books appointments.",
+                    "<strong><a href=\"/whatsapp-ai-agent-for-real-estate/\">Real estate</a>:</strong> asks for budget, area and size, shares project details and books site visits.",
+                    "<strong><a href=\"/whatsapp-ai-agent-for-retail-shops/\">Retail shops</a>:</strong> answers price and stock questions from your price list and takes the order in the chat.",
+                    "<strong><a href=\"/whatsapp-ai-agent-for-coaching-institutes/\">Coaching classes</a>:</strong> answers questions about batches and fees, and books demo classes.",
+                    "<strong>Navratri, Uttarayan and Diwali offers:</strong> one broadcast to customers who agreed to hear from you, with every reply answered.",
+                    "<strong>Your staff take over when needed:</strong> every chat sits in a shared inbox."]),
+            ("h2", "A Gujarati-speaking team in your city"),
+            ("p", "Our office is on Times of India Press Road in Vejalpur. We set the agent up with you over a call and WhatsApp, test it on real conversations and speak to you in Gujarati or Hindi. The full address and phone number are on the <a href=\"/contact/\">contact page</a>. You can also sign up and try it yourself with free credits."),
+        ],
+        "faq": [("Is Wogent based in Ahmedabad?", "Yes. Our office is in Vejalpur, Ahmedabad. Setup and support happen online, so you don't need to visit us to get started."),
+                ("Does it reply in Gujarati?", "Yes. It understands Gujarati script and Gujarati typed in English letters, such as \"ketla nu che?\", and replies in the language the customer uses."),
+                ("Which Ahmedabad businesses is it for?", "Any business that gets customers on WhatsApp: clinics, real estate offices, retail and wholesale shops, salons, gyms, restaurants, travel agents and coaching classes."),
+                FAQ_TEAM, FAQ_SAFE, FAQ_COST],
+        "related": [("/whatsapp-ai-agent-gujarati/", "WhatsApp AI agent that replies in Gujarati"),
+                    ("/whatsapp-ai-agent-surat/", "WhatsApp AI agent for businesses in Surat")] + REL_COMMON,
     },
     # ---------------------------------------------------------------- API pricing guide
     {

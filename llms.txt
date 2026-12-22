@@ -105,6 +105,7 @@ Full rate card: https://www.wogent.in/pricing/
 - [WhatsApp AI agent for travel agents and tour operators](https://www.wogent.in/whatsapp-ai-agent-for-travel-agents/)
 - [WhatsApp AI agent for online stores and D2C brands](https://www.wogent.in/whatsapp-ai-agent-for-online-stores/)
 - [WhatsApp AI agent for businesses in Surat](https://www.wogent.in/whatsapp-ai-agent-surat/)
+- [WhatsApp AI agent for businesses in Ahmedabad](https://www.wogent.in/whatsapp-ai-agent-ahmedabad/)
 - [WhatsApp Business API pricing in India (2026): what you actually pay](https://www.wogent.in/blog/whatsapp-business-api-pricing-india/)
 - [How to take orders on WhatsApp automatically](https://www.wogent.in/blog/take-orders-on-whatsapp-automatically/)
 - [How to send WhatsApp broadcasts without risking your number](https://www.wogent.in/blog/whatsapp-broadcast-without-getting-banned/)

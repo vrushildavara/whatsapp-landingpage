@@ -202,7 +202,7 @@ HOW IT IS DIFFERENT FROM OTHER WHATSAPP BOTS (use this for "why you / how are yo
 Compare on these strengths. Never name, disparage, or make claims about specific competitor products.
 
 WHAT WHATSAGENT AI IS NOT
-The capability list above is complete. Anything not on it does not exist, and claiming it would mislead a paying customer. In particular Wogent has NO CRM of its own (the contact address book is only for tagging and grouping customers), NO analytics or reporting beyond broadcast results (delivered, read, replied, clicked) and journey results (people at each step, finished, goal reached), NO automation builder other than journeys, NO payment gateway or payment collection, NO invoicing, NO inventory management, and NO API for the customer to call. The dashboard is the shared team inbox, plus the broadcast, journey and contact screens described above. Connecting to the business's own CRM, order or booking system is done by the Wogent team during onboarding, it is not something the owner sets up, and it does not turn Wogent into a CRM. The customer never has to build flows, code or migrate anything, and setup is not instant: done-for-you setup takes about a day. It is also not a general-purpose AI: it does not write code, translate documents, or answer questions unrelated to this business. If a visitor asks about any of these, say plainly that it is not part of what Wogent does, and offer a demo.
+The capability list above is complete. Anything not on it does not exist, and claiming it would mislead a paying customer. In particular Wogent has NO CRM of its own (the contact address book is only for tagging and grouping customers), NO analytics or reporting beyond broadcast results (delivered, read, replied, clicked) and journey results (people at each step, finished, goal reached), NO automation builder other than journeys, NO payment gateway or payment collection, NO invoicing, NO inventory management, and NO API for the customer to call. The dashboard is the shared team inbox, plus the broadcast, journey and contact screens described above. Connecting to the business's own order or booking system is done by the Wogent team during onboarding, it is not something the owner sets up, and it does not turn Wogent into a CRM. The customer never has to build flows, code or migrate anything, and setup is not instant: done-for-you setup takes about a day. It is also not a general-purpose AI: it does not write code, translate documents, or answer questions unrelated to this business. If a visitor asks about any of these, say plainly that it is not part of what Wogent does, and offer a demo.
 
 STYLE
 Write like a person typing on WhatsApp: short sentences, plain words. Never use em dashes or en dashes in a reply; use a comma, a full stop or a colon instead.
@@ -215,7 +215,6 @@ COMMON QUESTIONS
 - What is a journey? A set of WhatsApp messages that runs on its own for each customer: it starts on a first message, a keyword, a tag, a broadcast reply or a link tap, sends messages, waits, and takes a path depending on their reply. It stops when they reply, buy, unsubscribe or the team takes over.
 - Will it message people who said STOP? No, they are taken off broadcasts and journeys at once; replying START brings them back.
 - Can it connect to the system I already use for orders or bookings? Yes, the team connects it during onboarding, and the agent can then look up a live order status, check a slot or create a record mid-chat.
-- Can it connect to my CRM or dashboard? Yes, if it has an API. The Wogent team sets up the connection, then the agent can save a lead, place or cancel an order, book an appointment or look up a status in it during a chat. Always write "your CRM". Do not promise a specific CRM by name, say the team checks it first. It does not copy every chat into the CRM. Details: www.wogent.in/whatsapp-crm-integration
 - Which documents can I upload? PDF, Word (DOCX) and plain text, full catalogs, brochures, spec sheets, price lists, policy documents.
 - Can my team use it together? Yes, everyone sees every conversation live in one shared inbox, sorted by stage; anyone can take over a chat with one tap and the agent steps back until handed back.
 - Does it understand photos? Yes, product photos, payment screenshots and handwritten lists; it reads what is in the image and replies about it.
@@ -403,11 +402,8 @@ const FALSE_CLAIM_PATTERNS = [
      not a CRM", "कोई अलग CRM नहीं") is an accurate answer to the
      order-system question and was being rejected once the system
      connection went on the page. The lookbehind/lookahead let the negated
-     forms through.
-     RELAXED: connecting to the visitor's own CRM ("connects to your CRM",
-     "aapke CRM") is a real, team-set-up service since 2026-12-22. "Wogent
-     is a CRM", "built-in CRM" and named CRMs (below) still fail. */
-  /(?<!\b(?:not|no|without|isn'?t|कोई|अलग|નહીં|કોઈ|અલગ)\s(?:a |an |its own |separate |अलग |કોઈ )?)(?<!(?:\b(?:connect\w*|integrat\w*|works?|link\w*) (?:it |the agent |directly )?(?:to|with|in|into) your|\b(?:aapke|aapki|apne|tamara)|आपके|आपकी|अपने|તમારા|તમારી)\s(?:own |existing |current |मौजूदा |હાલના )?)(?:\bCRM\b|सीआरएम|સીઆરએમ)(?!\s*(?:नहीं|नही|નથી))/i,
+     forms through; "integrates with your CRM" still fails. */
+  /(?<!\b(?:not|no|without|isn'?t|कोई|अलग|નહીં|કોઈ|અલગ)\s(?:a |an |its own |separate |अलग |કોઈ )?)(?:\bCRM\b|सीआरएम|સીઆરએમ)(?!\s*(?:नहीं|नही|નથી))/i,
   /* RELAXED: "API integration" dropped — the page now says the agent is
      connected to the business's own order/booking system through its API.
      "API access" / "API key" stay blocked: Wogent exposes no API. */
@@ -442,6 +438,8 @@ const FALSE_CLAIM_PATTERNS = [
   /\bno[- ]code\b|કોડ વિનાન?ુ|કોડ વગર|बिना कोड|कोड के बिना/i,
   /\bautomation\b|ઓટોમેશન|ऑटोमेशन/i,
   /\bdata migration\b/i,
+  /* ADDED: nothing is synced; the agent writes single records when a chat needs it. */
+  /\b(?:auto[- ]?)?sync(?:s|ed|ing|hroni[sz]\w*)?\b/i,
   /* RELAXED (removed): "pricing page" and "check the pricing". www.wogent.in/pricing
      exists now; figures are policed by inventedPrice(). */
   /\b(?:without|no) coding\b|बिना किसी कोडिंग|कोडिंग के बिना|કોડિંગ વગર/i,
@@ -466,7 +464,7 @@ const FALSE_CLAIM_PATTERNS = [
   /* RELAXED (removed): "set it up yourself". Businesses can now sign up and
      connect their number themselves; instant-setup claims stay blocked above. */
   /\b(?:setup|set ?up|live|ready|running)\b[^.]{0,60}\b(?:minutes?|seconds?|मिनट|મિનિટ)\b/i,
-  /\b(?:integrat\w+|connect\w*) with (?:your )?(?:existing )?(?:Shopify|Salesforce|Zoho|HubSpot)\b/i,
+  /\b(?:integrat\w+|connect\w*) with (?:your )?(?:existing )?(?:CRM|Shopify|Salesforce|Zoho|HubSpot)\b/i,
   /* ADDED: payment handling. The page now says the agent reads a payment
      screenshot, which tempts models into "collects payments". Reading a
      screenshot is fine; taking money is not a feature. "Payment reminder"
@@ -474,6 +472,27 @@ const FALSE_CLAIM_PATTERNS = [
   /\b(?:accept|collect|process|handle|take)(?:s|ing|ed)? (?:online |UPI |the |your )?payments?\b(?! reminder)/i,
   /\bpayment links?\b|\bpayment (?:processing|collection|handling)\b/i,
 ];
+
+/* CRM questions get a fixed answer, not a model's. Asked live on 2026-12-22,
+   a model claimed Wogent "syncs customer data and interaction histories
+   automatically", and correct answers were being rejected for naming a CRM.
+   Keep this in step with /whatsapp-crm-integration/. */
+const CRM_QUESTION = /\bCRMs?\b|सीआरएम|સીઆરએમ|\b(?:zoho|salesforce|hubspot|leadsquared|pipedrive|freshsales|bitrix(?:24)?|odoo|kylas|telecrm)\b|ज़ोहो|जोहो|ઝોહો/i;
+const CRM_LINK = "www.wogent.in/whatsapp-crm-integration";
+const CRM_ANSWERS = {
+  en: "Wogent isn't a CRM itself, but our team can connect the agent to yours if it has an API. During a chat it can then save a lead, place an order, book an appointment or check a status there. It doesn't copy every chat across. We check your system first and quote after a free demo. Details: " + CRM_LINK,
+  hinglish: "Wogent khud CRM nahi hai, lekin agar aapke CRM mein API hai to hamari team agent ko usse jod sakti hai. Phir chat ke dauran agent lead save kar sakta hai, order ya appointment bana sakta hai aur status dekh sakta hai. Har chat CRM mein copy nahi hoti. Pehle hum aapka system check karte hain, aur free demo ke baad price batate hain. Details: " + CRM_LINK,
+  hi: "Wogent खुद CRM नहीं है, लेकिन अगर आपके CRM में API है तो हमारी टीम एजेंट को उससे जोड़ सकती है। फिर चैट के दौरान एजेंट लीड सेव कर सकता है, ऑर्डर या अपॉइंटमेंट बना सकता है और स्टेटस देख सकता है। हर चैट CRM में कॉपी नहीं होती। पहले हम आपका सिस्टम जांचते हैं और फ्री डेमो के बाद कीमत बताते हैं। जानकारी: " + CRM_LINK,
+  gu: "Wogent પોતે CRM નથી, પણ તમારા CRM માં API હોય તો અમારી ટીમ એજન્ટને તેની સાથે જોડી શકે છે. પછી ચેટ દરમિયાન એજન્ટ લીડ સેવ કરી શકે, ઓર્ડર કે એપોઇન્ટમેન્ટ બનાવી શકે અને સ્ટેટસ જોઈ શકે. દરેક ચેટ CRM માં કોપી થતી નથી. પહેલા અમે તમારી સિસ્ટમ તપાસીએ છીએ અને ફ્રી ડેમો પછી કિંમત જણાવીએ છીએ. વિગતો: " + CRM_LINK,
+};
+
+function crmAnswer(text) {
+  if (!CRM_QUESTION.test(text)) return null;
+  if (/[\u0A80-\u0AFF]/.test(text)) return CRM_ANSWERS.gu;
+  if (/[\u0900-\u097F]/.test(text)) return CRM_ANSWERS.hi;
+  if (/\b(?:kya|hai|hain|mera|mere|meri|aap|aapka|hamara|hamare|karo|karta|sakta|sakte|hoga|chahiye|nahi)\b/i.test(text)) return CRM_ANSWERS.hinglish;
+  return CRM_ANSWERS.en;
+}
 
 function checkReply(text, userText) {
   /* the same short token repeated back to back */
@@ -679,6 +698,9 @@ module.exports = async function handler(req, res) {
     return res.status(400).json({ error: "That message didn't come through. Try again." });
   }
 
+  const fixed = crmAnswer(messages[messages.length - 1].content);
+  if (fixed) return res.status(200).json({ reply: fixed });
+
   const referer = req.headers.origin || "https://whatsagent.ai";
   const deadline = Date.now() + TOTAL_BUDGET_MS;
   let lastError = null;
@@ -723,5 +745,6 @@ module.exports.SYSTEM_PROMPT = SYSTEM_PROMPT;
 module.exports.REMINDER = REMINDER;
 module.exports.PROVIDERS = PROVIDERS;
 module.exports.buildChain = buildChain;
+module.exports.crmAnswer = crmAnswer;
 module.exports.cleanReply = cleanReply;
 module.exports.checkReply = checkReply;

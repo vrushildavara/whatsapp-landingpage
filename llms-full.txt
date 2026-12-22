@@ -115,7 +115,7 @@ Full rate card: https://www.wogent.in/pricing/
 
 - Email: wogent7@gmail.com
 - Phone / WhatsApp: +91 79849 15842 (demo requests on WhatsApp: https://wa.me/917984915842)
-- Operator: Vrushilkumar Amitkumar Davra, trading as Wogent, 412 Aadinath Arcade, Honey Park Road, Adajan, Surat, Gujarat 395009, India
+- Operator: Vrushilkumar Amitkumar Davra, trading as Wogent, E-103, PNTC, Times of India Press Road, Vejalpur, Ahmedabad, Gujarat 380015, India
 - Contact page: https://www.wogent.in/contact/
 - Refund and Cancellation Policy: https://www.wogent.in/refund-policy/
 - Shipping and Delivery Policy: https://www.wogent.in/delivery-policy/
@@ -456,10 +456,10 @@ A: Pay as you go has no monthly fee (optional plans start at ₹999 a month with
 ### WhatsApp AI agent for businesses in Surat
 URL: https://www.wogent.in/whatsapp-ai-agent-surat/
 
-Wogent is a WhatsApp AI agent from Surat, Gujarat, for businesses such as textile and saree traders, retail shops, clinics and coaching classes. It answers customers, takes orders and books appointments 24/7 in Gujarati, Hindi and English, and is set up for you on the official WhatsApp Cloud API. The team works remotely, so setup and support happen online, for Surat and the rest of India.
+Wogent is a WhatsApp AI agent for Surat businesses such as textile and saree traders, retail shops, clinics and coaching classes. It answers customers, takes orders and books appointments 24/7 in Gujarati, Hindi and English, and is set up for you on the official WhatsApp Cloud API. The team works remotely, so setup and support happen online, for Surat and the rest of India.
 
 Q: Is Wogent based in Surat?
-A: Yes. Wogent is from Surat, Gujarat. The team works remotely, so setup and support happen online for businesses anywhere in India.
+A: Wogent started in Surat, and our office is now in Ahmedabad, Gujarat. The team works remotely, so setup and support happen online for businesses anywhere in India.
 
 Q: Does it reply in Gujarati?
 A: Yes. It understands Gujarati script and Gujarati typed in English letters, such as "ketla nu che?", and replies in the language the customer uses.

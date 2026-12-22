@@ -148,7 +148,7 @@ def footer():
 
 ORG = {"@type": "Organization", "@id": f"{SITE}/#organization", "name": "Wogent", "url": f"{SITE}/",
        "logo": {"@type": "ImageObject", "url": f"{SITE}/assets/logo-512.png", "width": 512, "height": 512},
-       "address": {"@type": "PostalAddress", "addressLocality": "Surat", "addressRegion": "Gujarat", "postalCode": "395009", "addressCountry": "IN"}}
+       "address": {"@type": "PostalAddress", "addressLocality": "Ahmedabad", "addressRegion": "Gujarat", "postalCode": "380015", "addressCountry": "IN"}}
 
 
 def chat_html(chat):
@@ -1066,11 +1066,11 @@ def pricing_page():
 # still a placeholder.
 # --------------------------------------------------------------------------
 
-LEGAL_UPDATED = ("2026-11-23", "23 November 2026")
+LEGAL_UPDATED = ("2026-12-22", "22 December 2026")
 LEGAL = {
     "entity": "Vrushilkumar Amitkumar Davra",
-    "address": "Shop/Office No. 412, 4th Floor, Aadinath Arcade, Near LP Savani Circle, Beside Honey Park, Honey Park Road, Pankaj Nagar, Adajan, Surat, Gujarat 395009, India",
-    "city": "Surat, Gujarat",
+    "address": "E-103, PNTC, Times of India Press Road, Vejalpur, Ahmedabad, Gujarat 380015, India",
+    "city": "Surat, Gujarat",  # only the courts named in the Terms, not the office
     "grievance_officer": "Vrushilkumar Amitkumar Davra",
     "email": "wogent7@gmail.com",
     "phone": "+91 79849 15842",
@@ -1411,7 +1411,7 @@ LEGAL_PAGES = [
         "path": "/contact/",
         "crumb": "Contact Us",
         "title": "Contact Us | Wogent",
-        "description": "Contact Wogent: business address in Surat, phone and WhatsApp, and email for sales, support, billing and refunds.",
+        "description": "Contact Wogent: business address in Ahmedabad, phone and WhatsApp, and email for sales, support, billing and refunds.",
         "h1": "Contact Us",
         "answer": f"Write to <a href=\"mailto:{LEGAL['email']}\">{esc(LEGAL['email'])}</a> or message us on WhatsApp at {esc(LEGAL['phone'])}. We reply within one working day, Monday to Saturday, 10 am to 7 pm IST.",
         "body": [
@@ -1577,14 +1577,14 @@ PAGES += [
     },
     # ---------------------------------------------------------------- surat
     {
-        "path": "/whatsapp-ai-agent-surat/", "published": NEW,
+        "path": "/whatsapp-ai-agent-surat/", "published": NEW, "modified": "2026-12-22",
         "title": "WhatsApp AI Agent in Surat for Shops & Businesses | Wogent",
         "og_title": "WhatsApp AI agent for businesses in Surat",
-        "description": "Wogent is a WhatsApp AI agent built in Surat for Surat businesses: textile and saree traders, retail shops, clinics and classes. It answers customers in Gujarati, Hindi and English 24/7 on the official WhatsApp Cloud API.",
+        "description": "Wogent is a WhatsApp AI agent for Surat businesses: textile and saree traders, retail shops, clinics and classes. It answers customers in Gujarati, Hindi and English 24/7 on the official WhatsApp Cloud API.",
         "h1": "WhatsApp AI agent for businesses in Surat",
         "crumb": "Surat", "tag": "Surat", "service": "WhatsApp AI agent for businesses in Surat",
         "audience": "Businesses in Surat, Gujarat",
-        "answer": "Wogent is a WhatsApp AI agent from Surat, Gujarat, for businesses such as textile and saree traders, retail shops, clinics and coaching classes. It answers customers, takes orders and books appointments 24/7 in Gujarati, Hindi and English, and is set up for you on the official WhatsApp Cloud API. The team works remotely, so setup and support happen online, for Surat and the rest of India.",
+        "answer": "Wogent is a WhatsApp AI agent for Surat businesses such as textile and saree traders, retail shops, clinics and coaching classes. It answers customers, takes orders and books appointments 24/7 in Gujarati, Hindi and English, and is set up for you on the official WhatsApp Cloud API. The team works remotely, so setup and support happen online, for Surat and the rest of India.",
         "body": [
             ("h2", "Surat does business on WhatsApp"),
             ("p", "A saree wholesaler sends catalog photos to buyers in other states. A shop in Adajan gets \"stock ma che?\" forty times a day. A dental clinic on Ghod Dod Road gets slot requests at midnight. Almost all of it comes in on WhatsApp, in Gujarati typed with English letters, and most of it waits until someone is free to reply."),
@@ -1603,9 +1603,9 @@ PAGES += [
                     "<strong>Sends festival offers:</strong> one Diwali or Uttarayan broadcast to your whole list, with every reply answered.",
                     "<strong>Your staff take over when needed:</strong> every chat sits in a shared inbox."]),
             ("h2", "A Gujarati-speaking team, online"),
-            ("p", "Wogent started in Surat and works remotely. We set the agent up for you over a call and WhatsApp, test it on your real chats and speak to you in Gujarati or Hindi, with no office visit needed. You can also sign up and try it yourself with free credits."),
+            ("p", "Wogent started in Surat, has its office in Ahmedabad and works remotely. We set the agent up for you over a call and WhatsApp, test it on your real chats and speak to you in Gujarati or Hindi, with no office visit needed. You can also sign up and try it yourself with free credits."),
         ],
-        "faq": [("Is Wogent based in Surat?", "Yes. Wogent is from Surat, Gujarat. The team works remotely, so setup and support happen online for businesses anywhere in India."),
+        "faq": [("Is Wogent based in Surat?", "Wogent started in Surat, and our office is now in Ahmedabad, Gujarat. The team works remotely, so setup and support happen online for businesses anywhere in India."),
                 ("Does it reply in Gujarati?", "Yes. It understands Gujarati script and Gujarati typed in English letters, such as \"ketla nu che?\", and replies in the language the customer uses."),
                 ("Which Surat businesses is it for?", "Any business that gets customers on WhatsApp: textile and saree traders, retail and wholesale shops, clinics, salons, restaurants, coaching classes and real estate."),
                 FAQ_TEAM, FAQ_SAFE, FAQ_COST],

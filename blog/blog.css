@@ -626,3 +626,14 @@
 [data-theme="dark"] .article-body mark {
   background: rgba(242, 184, 75, 0.24);
 }
+
+/* ---- Product screenshot ---- */
+
+.article-body .article-shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 1.75rem 0;
+  border: 1px solid var(--line, rgba(20,24,21,.09));
+  border-radius: 12px;
+}

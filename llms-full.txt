@@ -413,25 +413,31 @@ A: Pay as you go has no monthly fee (optional plans start at ₹999 a month with
 ### WhatsApp AI agent for travel agents and tour operators
 URL: https://www.wogent.in/whatsapp-ai-agent-for-travel-agents/
 
-Wogent is a WhatsApp AI agent for Indian travel agents and tour operators. It answers package enquiries from your own itineraries and price sheets, collects travel dates, number of travellers and budget, and hands the ready lead to your team to quote and book, 24/7 in Hindi, Gujarati or English.
+Wogent is a WhatsApp AI agent for Indian travel agents and tour operators. It answers tour enquiries from your own itineraries, collects dates, travellers and budget, and follows up when a customer goes quiet after the quotation. It works 24/7 in Hindi, Gujarati and English, on your own WhatsApp number.
+
+Q: Does it follow up after we send a quotation?
+A: Yes. Once your team hands the chat back, a customer who stays quiet gets a follow-up after a delay you set, within WhatsApp's template rules. It stops the moment they reply.
 
 Q: Can it answer tour package questions on WhatsApp?
-A: Yes. It answers from the itineraries, price sheets and brochures you share with us. If something isn't in your material, it brings in your team instead of guessing.
+A: Yes. It answers from the itineraries, price sheets and brochures you share. If something isn't in your material, it brings in your team instead of guessing.
 
-Q: Does it book flights or hotels?
-A: No. It collects the traveller's details and hands the lead to your team, who send the final quote and make the booking.
+Q: Can it handle fixed-date group tours?
+A: Yes. Share your departure dates, inclusions and prices in a PDF, and it answers from that. Live seat availability is confirmed by your team, unless your booking system is connected through an API.
 
-Q: Does it follow up with people who asked for a quote?
-A: Yes. After a delay you set it sends a nudge, within WhatsApp's template rules, and stops the moment the customer replies.
+Q: Does it book flights or hotels, or confirm fares?
+A: No. It collects the traveller's details and hands the lead to your team, who send the final quotation and make the booking.
+
+Q: Will it reply in Gujarati and Hindi?
+A: Yes. It replies in Gujarati, Hindi and English, including mixed messages such as "Kashmir tour ketla nu che?"
 
 Q: Can my staff still reply?
-A: Yes. Every chat is in a shared inbox. Anyone on your team can take over a conversation with one tap; the agent steps back until you hand it back.
+A: Yes. Every chat is in a shared inbox. Anyone on your team can take over a conversation with one tap, and the agent steps back until you hand it back.
 
 Q: Is my WhatsApp number safe?
-A: Yes. Wogent uses Meta's official WhatsApp Cloud API with your own business account, not unofficial automation tools. Your account still follows WhatsApp's Business and messaging policies.
+A: Wogent uses Meta's official WhatsApp Cloud API with your own business account, not unofficial automation tools. Your account still follows WhatsApp's Business and messaging policies.
 
 Q: How much does it cost?
-A: Pay as you go has no monthly fee (optional plans start at ₹999 a month with AI replies included). You recharge a prepaid wallet and pay per use: ₹0.80 per AI reply, 5 paise per utility template, 10 paise on top of Meta's charge per marketing template, and human replies are free. New accounts get 2,000 free credits. Full rate card at www.wogent.in/pricing.
+A: Pay as you go has no monthly fee and costs ₹0.80 per AI reply. Optional plans start at ₹999 a month with AI replies included, and replies from your team are free. New accounts get 2,000 free credits. Template messages are charged separately. See the full rate card at www.wogent.in/pricing/.
 
 ### WhatsApp AI agent for online stores and D2C brands
 URL: https://www.wogent.in/whatsapp-ai-agent-for-online-stores/

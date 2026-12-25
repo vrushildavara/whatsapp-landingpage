@@ -198,6 +198,9 @@ def render_block(b):
         return "      " + chat_html(b[1])
     if kind == "callout":
         return f'      <p class="callout">{b[1]}</p>'
+    if kind == "img":
+        src, alt, w, h = b[1:]
+        return f'      <img class="article-shot" src="{src}" alt="{esc(alt)}" width="{w}" height="{h}" loading="lazy" decoding="async" />'
     if kind == "table":
         head = "".join(f"<th scope=\"col\">{esc(h)}</th>" for h in b[1][0])
         body = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in row) + "</tr>" for row in b[1][1:])
@@ -247,11 +250,13 @@ def page(p):
         (f'        <li><a href="{u.replace(SITE, "") or "/"}">{esc(n)}</a></li>' if i < len(crumbs) - 1
          else f'        <li aria-current="page">{esc(n)}</li>') for i, (n, u) in enumerate(crumbs))
     body = "\n\n".join(render_block(b) for b in p["body"])
-    if p.get("steps", True) and not is_post:
-        body += "\n\n" + "\n\n".join(render_block(b) for b in STEPS)
+    steps = p.get("steps", STEPS)  # a page can bring its own steps, or False for none
+    if steps and not is_post:
+        body += "\n\n" + "\n\n".join(render_block(b) for b in steps)
     if p.get("faq"):
         body += "\n\n" + faq_html(p["faq"])
     related = "\n".join(f'          <li><a href="{u}">{esc(t)}</a></li>' for u, t in p["related"])
+    intro_cta = '\n\n      <p><a href="/#overview" class="btn btn-primary">Book a free demo</a></p>' if p.get("intro_cta") else ""
     meta = (f'<time datetime="{published}">{date_label(published)}</time>'
             f'\n        <span>{p["read"]} min read</span>') if is_post else f'<span>Updated <time datetime="{modified}">{date_label(modified)}</time></span>'
 
@@ -317,7 +322,7 @@ def page(p):
 
     <div class="article-body">
 
-      <p class="answer-first">{p["answer"]}</p>
+      <p class="answer-first">{p["answer"]}</p>{intro_cta}
 
 {body}
 
@@ -561,7 +566,8 @@ PAGES = [
                 ("Do I need my catalog in Gujarati?", "No. The agent can answer in Gujarati from a catalog or price list written in English."),
                 ("Which languages does Wogent support?", "Gujarati, Hindi and English, including any mix of the three."),
                 FAQ_SAFE, FAQ_COST],
-        "related": [("/whatsapp-ai-agent-hindi/", "WhatsApp AI agent that replies in Hindi"),
+        "related": [("/whatsapp-ai-agent-for-travel-agents/", "WhatsApp AI agent for travel agents"),
+                    ("/whatsapp-ai-agent-hindi/", "WhatsApp AI agent that replies in Hindi"),
                     ("/whatsapp-ai-agent-for-retail-shops/", "WhatsApp AI agent for retail shops")] + REL_COMMON[:1],
     },
     # ---------------------------------------------------------------- hindi
@@ -1513,36 +1519,54 @@ PAGES += [
     },
     # ---------------------------------------------------------------- travel
     {
-        "path": "/whatsapp-ai-agent-for-travel-agents/", "published": NEW,
+        "path": "/whatsapp-ai-agent-for-travel-agents/", "published": NEW, "modified": "2026-12-25",
         "title": "WhatsApp AI Agent for Travel Agents & Tour Operators | Wogent",
-        "og_title": "WhatsApp AI agent for travel agents",
-        "description": "A WhatsApp AI agent for Indian travel agents and tour operators: answers package enquiries from your itineraries, collects dates, travellers and budget, and hands ready leads to your team, 24/7 in Hindi, Gujarati and English.",
+        "og_title": "WhatsApp AI Agent for Travel Agents & Tour Operators",
+        "description": "Sent the quotation and the customer went quiet? Wogent answers tour enquiries on WhatsApp, collects dates and follows up, in Hindi, Gujarati and English.",
         "h1": "WhatsApp AI agent for travel agents and tour operators",
         "crumb": "Travel agents", "tag": "Travel", "service": "WhatsApp AI agent for travel agents and tour operators",
-        "audience": "Travel agents and tour operators",
-        "answer": "Wogent is a WhatsApp AI agent for Indian travel agents and tour operators. It answers package enquiries from your own itineraries and price sheets, collects travel dates, number of travellers and budget, and hands the ready lead to your team to quote and book, 24/7 in Hindi, Gujarati or English.",
+        "audience": "Travel agents and tour operators", "intro_cta": True,
+        "answer": "Wogent is a WhatsApp AI agent for Indian travel agents and tour operators. It answers tour enquiries from your own itineraries, collects dates, travellers and budget, and follows up when a customer goes quiet after the quotation. It works 24/7 in Hindi, Gujarati and English, on your own WhatsApp number.",
         "body": [
-            ("h2", "One enquiry, ten questions"),
-            ("p", "\"Dubai package ketla nu che?\" is never one message. It is dates, how many people, which hotel, is visa included, is Jain food available. Your team answers the same ten questions for every enquiry, and most of those people are comparing three agents at once."),
-            ("chat", {"title": "Safar Holidays (demo)", "caption": "A sample enquiry. Demo data, not a real traveller.",
-                      "messages": [("in", "Dubai 5 night package ketla nu che? December ma javu che", "8:30 PM"),
-                                   ("out", "Dubai 5 night package ni itinerary ane price niche mokli che. Ketla loko javana cho, ane kai tarikh?", "8:30 PM"),
-                                   ("in", "4 adults, 20 December. Jain food malse?", "8:32 PM"),
-                                   ("out", "Haan, Jain food ni vyavastha package ma che. 4 adults, 20 December ni detail amari team ne mokli didhi che. Te tamne final quote sathe message karse.", "8:32 PM"),
-                                   ("chip", "Lead ready for the team, details already collected")]}),
+            ("h2", "You sent the quotation. Then silence."),
+            ("p", "\"Ghar pe pooch ke batata hoon.\" You have heard it many times. The customer may be asking other agents too, and your team is already busy with the next enquiry. So nobody messages them again."),
+            # Follow-ups restart only when staff hand the chat back (backend: ConversationService.resolve).
+            ("p", "Wogent does. Send the quotation, hand the chat back, and it sends a polite follow-up after the delay you choose. It stops the moment the customer replies."),
+            ("chat", {"title": "Safar Holidays (demo)", "caption": "The customer is talking again, and the team has the chat. Sample chat with demo data, not a real traveller.",
+                      "messages": [("in", "Kashmir group tour ma May ni kai date che?", "8:30 PM"),
+                                   ("out", "May ma 2 batch che: 8 May ane 22 May", "8:30 PM"),
+                                   ("out", "Ketla loko javana cho?", "8:30 PM"),
+                                   ("in", "4 loko. jain food malse?", "8:32 PM"),
+                                   ("out", "Haan ji, Jain food package ma che. Tamari detail team ne mokli didhi che, te quotation moklse", "8:32 PM"),
+                                   ("chip", "Team sends the quotation and hands the chat back. Next day, no reply yet."),
+                                   ("out", "Namaste ji, Kashmir tour nu quotation joyu? Koi sawaal hoy to ahi puchho", "11:00 AM"),
+                                   ("in", "22 May wali batch ma jagya che?", "11:20 AM"),
+                                   ("out", "Team pase check karavi ne janavu chu ji", "11:20 AM")]}),
             ("h2", "What the agent does for a travel business"),
-            ("ul", ["<strong>Package questions:</strong> inclusions, hotels, meals, visa and what is not included, answered from the itineraries and price sheets you share.",
-                    "<strong>Collects the details:</strong> destination, dates, number of travellers, budget and special needs, asked naturally in the chat.",
-                    "<strong>Hands over a ready lead:</strong> your team opens the chat with everything already collected and sends the final quote.",
-                    "<strong>Reads documents and photos:</strong> a customer sends a passport photo or a payment screenshot; the agent reads it and keeps it with the chat.",
-                    "<strong>Follow-ups:</strong> a traveller who got a quote and went quiet gets a nudge after a delay you set, and it stops the moment they reply.",
-                    "<strong>Season offers:</strong> send a Diwali or summer-holiday package to your list in one broadcast; the agent answers every reply."]),
-            ("callout", "<strong>The agent doesn't issue tickets or confirm fares.</strong> Fares and availability change by the hour, so the final quote and the booking stay with your team. The agent does the answering, the collecting and the chasing."),
+            ("ul", ["<strong>Answers package questions:</strong> dates, inclusions, hotels, meals and visa, from the itineraries and price sheets you share.",
+                    "<strong>Collects the details:</strong> destination, dates, number of travellers, budget and special needs.",
+                    "<strong>Hands over a ready lead:</strong> your team opens the chat with the details already there and sends the quotation.",
+                    "<strong>Follows up on quotations:</strong> once your team hands the chat back, a customer who goes quiet gets a nudge after a delay you set. It stops when they reply.",
+                    "<strong>Understands voice notes and photos:</strong> a customer can speak their question or send a payment screenshot.",
+                    "<strong>Sends season offers:</strong> broadcast a summer or Diwali tour to customers who agreed to hear from you. The agent answers the replies."]),
+            ("img", "/assets/wogent-travel-agent-whatsapp-inbox.webp", "Wogent shared inbox showing a tour enquiry on WhatsApp with the traveller's dates and group size", 1471, 881),
+            ("h2", "What stays with your team"),
+            ("p", "The agent doesn't issue tickets, confirm fares or promise seats. Those change quickly, so your team sends the final quotation and makes the booking. The agent does the answering, the collecting and the following up."),
         ],
-        "faq": [("Can it answer tour package questions on WhatsApp?", "Yes. It answers from the itineraries, price sheets and brochures you share with us. If something isn't in your material, it brings in your team instead of guessing."),
-                ("Does it book flights or hotels?", "No. It collects the traveller's details and hands the lead to your team, who send the final quote and make the booking."),
-                ("Does it follow up with people who asked for a quote?", "Yes. After a delay you set it sends a nudge, within WhatsApp's template rules, and stops the moment the customer replies."),
-                FAQ_TEAM, FAQ_SAFE, FAQ_COST],
+        "steps": [("h2", "How it works"),
+                  ("ol", ["<strong>Connect your WhatsApp number.</strong> Your existing number, through Meta's official WhatsApp Cloud API.",
+                          "<strong>Send your tour PDFs.</strong> Itineraries, departure dates, price sheets and terms.",
+                          "<strong>We set it up in 24 hours.</strong> We test the agent before it goes live, and your team can take over any chat."])],
+        "faq": [("Does it follow up after we send a quotation?", "Yes. Once your team hands the chat back, a customer who stays quiet gets a follow-up after a delay you set, within WhatsApp's template rules. It stops the moment they reply."),
+                ("Can it answer tour package questions on WhatsApp?", "Yes. It answers from the itineraries, price sheets and brochures you share. If something isn't in your material, it brings in your team instead of guessing."),
+                ("Can it handle fixed-date group tours?", "Yes. Share your departure dates, inclusions and prices in a PDF, and it answers from that. Live seat availability is confirmed by your team, unless your booking system is connected through an API."),
+                ("Does it book flights or hotels, or confirm fares?", "No. It collects the traveller's details and hands the lead to your team, who send the final quotation and make the booking."),
+                ("Will it reply in Gujarati and Hindi?", "Yes. It replies in Gujarati, Hindi and English, including mixed messages such as \"Kashmir tour ketla nu che?\""),
+                ("Can my staff still reply?", "Yes. Every chat is in a shared inbox. Anyone on your team can take over a conversation with one tap, and the agent steps back until you hand it back."),
+                ("Is my WhatsApp number safe?", "Wogent uses Meta's official WhatsApp Cloud API with your own business account, not unofficial automation tools. Your account still follows WhatsApp's Business and messaging policies."),
+                ("How much does it cost?", "Pay as you go has no monthly fee and costs ₹0.80 per AI reply. Optional plans start at ₹999 a month with AI replies included, and replies from your team are free. New accounts get 2,000 free credits. Template messages are charged separately. See the full rate card at www.wogent.in/pricing/.")],
+        "cta_title": "See it answer your own tour enquiries",
+        "cta_text": "Send us one itinerary. We'll show you the agent answering questions about it in Hindi, Gujarati or English. The demo is free.",
         "related": [("/whatsapp-ai-agent-for-real-estate/", "WhatsApp AI agent for real estate"),
                     ("/whatsapp-ai-agent-gujarati/", "WhatsApp AI agent that replies in Gujarati")] + REL_COMMON,
     },
@@ -1615,7 +1639,8 @@ PAGES += [
                 ("Does it reply in Gujarati?", "Yes. It understands Gujarati script and Gujarati typed in English letters, such as \"ketla nu che?\", and replies in the language the customer uses."),
                 ("Which Surat businesses is it for?", "Any business that gets customers on WhatsApp: textile and saree traders, retail and wholesale shops, clinics, salons, restaurants, coaching classes and real estate."),
                 FAQ_TEAM, FAQ_SAFE, FAQ_COST],
-        "related": [("/whatsapp-ai-agent-gujarati/", "WhatsApp AI agent that replies in Gujarati"),
+        "related": [("/whatsapp-ai-agent-for-travel-agents/", "WhatsApp AI agent for travel agents"),
+                    ("/whatsapp-ai-agent-gujarati/", "WhatsApp AI agent that replies in Gujarati"),
                     ("/whatsapp-ai-agent-for-retail-shops/", "WhatsApp AI agent for retail shops")] + REL_COMMON,
     },
     # ---------------------------------------------------------------- ahmedabad
@@ -1651,7 +1676,8 @@ PAGES += [
                 ("Does it reply in Gujarati?", "Yes. It understands Gujarati script and Gujarati typed in English letters, such as \"ketla nu che?\", and replies in the language the customer uses."),
                 ("Which Ahmedabad businesses is it for?", "Any business that gets customers on WhatsApp: clinics, real estate offices, retail and wholesale shops, salons, gyms, restaurants, travel agents and coaching classes."),
                 FAQ_TEAM, FAQ_SAFE, FAQ_COST],
-        "related": [("/whatsapp-ai-agent-gujarati/", "WhatsApp AI agent that replies in Gujarati"),
+        "related": [("/whatsapp-ai-agent-for-travel-agents/", "WhatsApp AI agent for travel agents"),
+                    ("/whatsapp-ai-agent-gujarati/", "WhatsApp AI agent that replies in Gujarati"),
                     ("/whatsapp-ai-agent-surat/", "WhatsApp AI agent for businesses in Surat")] + REL_COMMON,
     },
     # ---------------------------------------------------------------- crm / dashboard connection
